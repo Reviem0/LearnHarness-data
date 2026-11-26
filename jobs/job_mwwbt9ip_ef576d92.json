@@ -1,0 +1,147 @@
+{
+	"id": "job_mwwbt9ip_ef576d92",
+	"kind": "plugin",
+	"chatId": "chat_mwv98cv0_f5cfea08",
+	"toolCallId": "toolu_01Gys5HwSUa2SKNNp4iybbf9",
+	"input": {
+		"title": "Unmixing a signal into its frequency list",
+		"brief": "Silent animation, about 35 s, clean dark or white background, large readable labels. Purpose: show what the Fourier transform produces. It takes a signal, splits it into its component sine waves, and records each wave's strength as a bar at its frequency.\n\nSignal: p(t) = 2·sin(t) + 1·sin(3t) + 0.5·sin(6t), plotted for t from 0 to 4π.\nColours: wave 1 = blue, wave 2 = orange, wave 3 = green; combined signal = white (on dark) or black (on white), thick.\n\nSequence:\n1. (0–5 s) Title at top: \"A signal\". Draw the combined p(t) on axes labelled \"time t\" (horizontal) and \"value\" (vertical, about −3.6 to 3.6). Caption: \"This is all we start with.\"\n2. (5–14 s) Caption: \"Hidden inside: three waves added together.\" Three copies of the signal move down into three stacked rows. Each copy morphs into one component wave:\n   - row 1: blue 2·sin(t), labelled \"frequency 1, strength 2\"\n   - row 2: orange 1·sin(3t), labelled \"frequency 3, strength 1\"\n   - row 3: green 0.5·sin(6t), labelled \"frequency 6, strength 0.5\"\n   Use the same vertical scale in every row so the visible heights differ: the blue wave is tallest, the green one shortest. On each wave, draw a small vertical double-arrow from 0 to its peak, labelled with its strength.\n3. (14–24 s) Caption: \"Fourier transform: write down how strong each wave is, at its frequency.\" To the right, draw a new axis: horizontal \"frequency ω\" with ticks 0 to 8, vertical \"strength\" 0 to 2.5. One at a time (blue, then orange, then green), collapse each wave into a single vertical bar of its colour: height 2 at ω = 1, height 1 at ω = 3, height 0.5 at ω = 6. Draw a dotted guide line from each wave's strength arrow to the top of its bar so the learner sees that the wave's height becomes the bar's height. The other frequencies (0, 2, 4, 5, 7, 8) visibly have no bar; put a small \"0\" under them.\n4. (24–29 s) Fade the three rows. Final layout: left panel \"time domain: p(t)\" showing the combined signal; right panel \"frequency domain: the Fourier transform\" showing the three bars. A double-headed arrow between them labelled \"same information, two descriptions\".\n5. (29–35 s) Reverse briefly. Caption: \"Inverse transform: turn each bar back into its wave and add them.\" The bars expand back into their three waves, which slide together and sum into the original p(t). Hold the final frame.\n\nDo not show any integrals. The only formula on screen is \"p(t) = 2 sin t + 1 sin 3t + 0.5 sin 6t\", shown near the top during steps 2–3."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-11-25T16:16:43.633Z",
+	"updatedAt": "2026-11-25T16:20:54.030Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_fb3bc545b4ca8c5d87dad7422f77fd5d79546dee0836f0bc0a88d26eaa3b4558",
+		"taskId": "1f3b3a39-e1c8-4ab7-b406-cf65cd296b4b",
+		"input": {
+			"title": "Unmixing a signal into its frequency list",
+			"brief": "Silent animation, about 35 s, clean dark or white background, large readable labels. Purpose: show what the Fourier transform produces. It takes a signal, splits it into its component sine waves, and records each wave's strength as a bar at its frequency.\n\nSignal: p(t) = 2·sin(t) + 1·sin(3t) + 0.5·sin(6t), plotted for t from 0 to 4π.\nColours: wave 1 = blue, wave 2 = orange, wave 3 = green; combined signal = white (on dark) or black (on white), thick.\n\nSequence:\n1. (0–5 s) Title at top: \"A signal\". Draw the combined p(t) on axes labelled \"time t\" (horizontal) and \"value\" (vertical, about −3.6 to 3.6). Caption: \"This is all we start with.\"\n2. (5–14 s) Caption: \"Hidden inside: three waves added together.\" Three copies of the signal move down into three stacked rows. Each copy morphs into one component wave:\n   - row 1: blue 2·sin(t), labelled \"frequency 1, strength 2\"\n   - row 2: orange 1·sin(3t), labelled \"frequency 3, strength 1\"\n   - row 3: green 0.5·sin(6t), labelled \"frequency 6, strength 0.5\"\n   Use the same vertical scale in every row so the visible heights differ: the blue wave is tallest, the green one shortest. On each wave, draw a small vertical double-arrow from 0 to its peak, labelled with its strength.\n3. (14–24 s) Caption: \"Fourier transform: write down how strong each wave is, at its frequency.\" To the right, draw a new axis: horizontal \"frequency ω\" with ticks 0 to 8, vertical \"strength\" 0 to 2.5. One at a time (blue, then orange, then green), collapse each wave into a single vertical bar of its colour: height 2 at ω = 1, height 1 at ω = 3, height 0.5 at ω = 6. Draw a dotted guide line from each wave's strength arrow to the top of its bar so the learner sees that the wave's height becomes the bar's height. The other frequencies (0, 2, 4, 5, 7, 8) visibly have no bar; put a small \"0\" under them.\n4. (24–29 s) Fade the three rows. Final layout: left panel \"time domain: p(t)\" showing the combined signal; right panel \"frequency domain: the Fourier transform\" showing the three bars. A double-headed arrow between them labelled \"same information, two descriptions\".\n5. (29–35 s) Reverse briefly. Caption: \"Inverse transform: turn each bar back into its wave and add them.\" The bars expand back into their three waves, which slide together and sum into the original p(t). Hold the final frame.\n\nDo not show any integrals. The only formula on screen is \"p(t) = 2 sin t + 1 sin 3t + 0.5 sin 6t\", shown near the top during steps 2–3."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 20,
+		"outputTokens": 21023,
+		"cacheReadTokens": 236930,
+		"cacheWriteTokens": 60566,
+		"cacheWrite1hTokens": 0,
+		"steps": 10,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 15037,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 3121,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 55,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 7485,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 2157,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 28799,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1562,
+				"cacheReadTokens": 29407,
+				"cacheWriteTokens": 2066,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 857,
+				"cacheReadTokens": 29407,
+				"cacheWriteTokens": 2299,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 68,
+				"cacheReadTokens": 32125,
+				"cacheWriteTokens": 352,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 595,
+				"cacheReadTokens": 29407,
+				"cacheWriteTokens": 7792,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 226,
+				"cacheReadTokens": 35453,
+				"cacheWriteTokens": 1895,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 90,
+				"cacheReadTokens": 35453,
+				"cacheWriteTokens": 4907,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 376,
+				"cacheReadTokens": 38613,
+				"cacheWriteTokens": 1850,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 376,
+			"cacheReadTokens": 38613,
+			"cacheWriteTokens": 1850,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Unmixing a signal into its frequency list",
+			"brief": "Silent animation, about 35 s, clean dark or white background, large readable labels. Purpose: show what the Fourier transform produces. It takes a signal, splits it into its component sine waves, and records each wave's strength as a bar at its frequency.\n\nSignal: p(t) = 2·sin(t) + 1·sin(3t) + 0.5·sin(6t), plotted for t from 0 to 4π.\nColours: wave 1 = blue, wave 2 = orange, wave 3 = green; combined signal = white (on dark) or black (on white), thick.\n\nSequence:\n1. (0–5 s) Title at top: \"A signal\". Draw the combined p(t) on axes labelled \"time t\" (horizontal) and \"value\" (vertical, about −3.6 to 3.6). Caption: \"This is all we start with.\"\n2. (5–14 s) Caption: \"Hidden inside: three waves added together.\" Three copies of the signal move down into three stacked rows. Each copy morphs into one component wave:\n   - row 1: blue 2·sin(t), labelled \"frequency 1, strength 2\"\n   - row 2: orange 1·sin(3t), labelled \"frequency 3, strength 1\"\n   - row 3: green 0.5·sin(6t), labelled \"frequency 6, strength 0.5\"\n   Use the same vertical scale in every row so the visible heights differ: the blue wave is tallest, the green one shortest. On each wave, draw a small vertical double-arrow from 0 to its peak, labelled with its strength.\n3. (14–24 s) Caption: \"Fourier transform: write down how strong each wave is, at its frequency.\" To the right, draw a new axis: horizontal \"frequency ω\" with ticks 0 to 8, vertical \"strength\" 0 to 2.5. One at a time (blue, then orange, then green), collapse each wave into a single vertical bar of its colour: height 2 at ω = 1, height 1 at ω = 3, height 0.5 at ω = 6. Draw a dotted guide line from each wave's strength arrow to the top of its bar so the learner sees that the wave's height becomes the bar's height. The other frequencies (0, 2, 4, 5, 7, 8) visibly have no bar; put a small \"0\" under them.\n4. (24–29 s) Fade the three rows. Final layout: left panel \"time domain: p(t)\" showing the combined signal; right panel \"frequency domain: the Fourier transform\" showing the three bars. A double-headed arrow between them labelled \"same information, two descriptions\".\n5. (29–35 s) Reverse briefly. Caption: \"Inverse transform: turn each bar back into its wave and add them.\" The bars expand back into their three waves, which slide together and sum into the original p(t). Hold the final frame.\n\nDo not show any integrals. The only formula on screen is \"p(t) = 2 sin t + 1 sin 3t + 0.5 sin 6t\", shown near the top during steps 2–3."
+		},
+		"outcome": {
+			"id": "1f3b3a39-e1c8-4ab7-b406-cf65cd296b4b",
+			"status": "succeeded",
+			"result": {
+				"notes": "The video runs 41.9 s, longer than the ~35 s you asked for: p(t) is drawn by ~4 s, splits into the blue, orange and green waves at 7.5–10.5 s, and the bars appear one at a time at ω = 1, 3, 6 (heights 2, 1, 0.5) at ~18 s, ~21 s and ~23 s. The two-panel time/frequency layout appears at ~27–31 s, and the bars turn back into waves that add up to p(t) at ~33–39 s; note that each strength arrow sits just to the right of its wave rather than on it."
+			}
+		},
+		"text": "The animation \"Unmixing a signal into its frequency list\" is rendered (41.9 s, silent), verified by storyboard inspection, and playing in the lesson. Maker notes: The video runs 41.9 s, longer than the ~35 s you asked for: p(t) is drawn by ~4 s, splits into the blue, orange and green waves at 7.5–10.5 s, and the bars appear one at a time at ω = 1, 3, 6 (heights 2, 1, 0.5) at ~18 s, ~21 s and ~23 s. The two-panel time/frequency layout appears at ~27–31 s, and the bars turn back into waves that add up to p(t) at ~33–39 s; note that each strength arrow sits just to the right of its wave rather than on it..\nThe video has no sound: narrate it in prose — tell the learner what to watch for and when, then reference its moments as you teach.",
+		"data": {
+			"chatId": "chat_mwv98cv0_f5cfea08",
+			"title": "Unmixing a signal into its frequency list",
+			"media": {
+				"id": "1f3b3a39-e1c8-4ab7-b406-cf65cd296b4b",
+				"width": 1280,
+				"height": 720,
+				"fps": 30,
+				"durationSec": 41.93333333333333,
+				"bytes": 1133731
+			},
+			"notes": "The video runs 41.9 s, longer than the ~35 s you asked for: p(t) is drawn by ~4 s, splits into the blue, orange and green waves at 7.5–10.5 s, and the bars appear one at a time at ω = 1, 3, 6 (heights 2, 1, 0.5) at ~18 s, ~21 s and ~23 s. The two-panel time/frequency layout appears at ~27–31 s, and the bars turn back into waves that add up to p(t) at ~33–39 s; note that each strength arrow sits just to the right of its wave rather than on it."
+		}
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

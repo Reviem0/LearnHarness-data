@@ -1,0 +1,50 @@
+{
+	"id": "job_mwwlfzqi_38810205",
+	"kind": "demo",
+	"chatId": "chat_mwwis0oc_7b92a9a9",
+	"toolCallId": "toolu_01A43Q8XRdF2HQrX1hzHpnrK",
+	"input": {
+		"title": "Repeating spectra and overlap",
+		"brief": "Build a single-file interactive HTML demo showing how sampling makes a signal's spectrum repeat, and when the copies overlap (aliasing).\n\nPlot: horizontal axis \"frequency (cycles per unit)\" from -25 to 25, ticks every 5. Vertical axis \"strength\", 0 to 1.2, no tick labels needed.\n\nOriginal spectrum: a triangle (band-limited) centered at 0, height 1 at frequency 0, falling linearly to 0 at -f_max and +f_max. Draw it filled solid blue, labelled \"original spectrum\".\n\nCopies: draw identical triangles centered at k*f_s for k = ±1, ±2, ±3, ... (all that fall within the visible range), filled semi-transparent light blue with a thin blue outline, each labelled small \"copy at k·f_s\" under its centre (e.g. \"+f_s\", \"+2f_s\", \"−f_s\").\n\nOverlap: wherever two neighbouring triangles overlap (i.e., when f_s < 2*f_max), shade the overlap region red (semi-transparent) and draw the summed curve (sum of overlapping triangles) as a thick dark red line on top. Label \"aliasing: copies overlap\".\n\nControls:\n- Slider \"sampling rate f_s\" from 2 to 20, step 0.1, default 10.\n- Slider \"highest frequency f_max\" from 1 to 8, step 0.1, default 3.\n- Readout text showing: \"f_s = X, 2·f_max = Y\", and a status line: if f_s > 2 f_max (by more than 0.05): green \"Copies separated: original can be recovered\"; if |f_s − 2 f_max| ≤ 0.05: orange \"Copies just touch: Nyquist rate (borderline)\"; else red \"Copies overlap: aliasing — original cannot be recovered\".\n- Also show the gap: \"gap between original and first copy = f_s − 2·f_max\".\n\nOptional: a dashed vertical green box from -f_s/2 to +f_s/2 labelled \"what you can recover\", drawn on top.\n\nStyle: clean white background, sans-serif, large readable labels, responsive canvas or SVG, no external libraries. Update live on slider input."
+	},
+	"status": "error",
+	"activity": "failed",
+	"createdAt": "2026-11-25T20:46:20.586Z",
+	"updatedAt": "2026-11-25T21:02:58.061Z",
+	"usage": {
+		"model": "claude-code:haiku",
+		"inputTokens": 2,
+		"outputTokens": 15226,
+		"cacheReadTokens": 0,
+		"cacheWriteTokens": 4197,
+		"cacheWrite1hTokens": 0,
+		"steps": 1,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 15226,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 4197,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 15226,
+			"cacheReadTokens": 0,
+			"cacheWriteTokens": 4197,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"error": "FAILED: the builder crashed — claude CLI compatibility error: MCP call does not match its streamed tool intent",
+	"result": {
+		"title": "Repeating spectra and overlap",
+		"html": "",
+		"tested": true,
+		"notes": "FAILED: the builder crashed — claude CLI compatibility error: MCP call does not match its streamed tool intent"
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

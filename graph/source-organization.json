@@ -1,0 +1,31 @@
+{
+	"version": 1,
+	"folders": [
+		{
+			"id": "folder_c64927c8-f9ef-4fae-a566-91e263d4c875",
+			"createdAt": "2026-11-17T20:16:42.226Z",
+			"name": "Robotics Kinematics and Dynamics",
+			"parentId": null
+		},
+		{
+			"id": "folder_9b1175d0-4fc9-46be-8a7d-ffb8411c6c19",
+			"createdAt": "2026-11-24T21:58:38.759Z",
+			"name": "Computer Vision",
+			"parentId": null
+		}
+	],
+	"placements": {
+		"chat_mwjsevo9_0a624d70": {
+			"folderId": "folder_c64927c8-f9ef-4fae-a566-91e263d4c875"
+		},
+		"chat_mwl4xum1_0661bcab": {
+			"folderId": "folder_c64927c8-f9ef-4fae-a566-91e263d4c875"
+		},
+		"chat_mwv98cv0_f5cfea08": {
+			"folderId": "folder_9b1175d0-4fc9-46be-8a7d-ffb8411c6c19"
+		},
+		"chat_mwwis0oc_7b92a9a9": {
+			"folderId": "folder_9b1175d0-4fc9-46be-8a7d-ffb8411c6c19"
+		}
+	}
+}

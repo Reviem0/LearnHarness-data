@@ -1,0 +1,33 @@
+{
+	"version": 1,
+	"claudeCode": {
+		"enabled": true
+	},
+	"agent": {},
+	"appearance": {
+		"theme": "default"
+	},
+	"models": {
+		"strong": {
+			"model": {
+				"provider": "claude-code",
+				"id": "opus"
+			},
+			"thinkingLevel": "medium"
+		},
+		"cheap": {
+			"model": {
+				"provider": "claude-code",
+				"id": "haiku"
+			},
+			"thinkingLevel": "medium"
+		},
+		"vision": {
+			"model": {
+				"provider": "claude-code",
+				"id": "opus"
+			},
+			"thinkingLevel": "medium"
+		}
+	}
+}

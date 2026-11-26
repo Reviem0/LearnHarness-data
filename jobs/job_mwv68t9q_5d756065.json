@@ -1,0 +1,143 @@
+{
+	"id": "job_mwv68t9q_5d756065",
+	"kind": "plugin",
+	"chatId": "chat_mwl4xum1_0661bcab",
+	"toolCallId": "toolu_0167zgRb8qvx8FnLFJP6yGRM",
+	"input": {
+		"title": "Why the offset is added: rotate, then add",
+		"brief": "A silent 2D animation, about 30 s, on a coordinate grid from x = -5 to 6 and y = -1 to 5 (1 unit grid squares, faint grid lines).\n\n1. (0–3 s) Draw frame {A} at the origin (0,0): a white arrow of length 1.5 along +x labelled \"x_A\" and a white arrow of length 1.5 along +y labelled \"y_A\". Put the label \"{A}\" near the origin.\n\n2. (3–7 s) Draw frame {B} with its origin at (3,1), rotated 90° counter-clockwise. Its x-axis is an orange arrow of length 1.5 pointing UP from (3,1), labelled \"x_B\". Its y-axis is an orange arrow of length 1.5 pointing LEFT from (3,1), labelled \"y_B\". Put the label \"{B}\" near (3,1). Show a small 90° arc from the +x direction to x_B at B's origin, labelled \"90°\".\n\n3. (7–11 s) Draw a GREEN arrow from (0,0) to (3,1), labelled \"^A P_{B,ORG} = (3,1)  (A's origin → B's origin)\". Caption at the top: \"Step 1: walk to B's origin\".\n\n4. (11–18 s) Caption: \"Step 2: ^B P = (2,1) means 2 along x_B, then 1 along y_B\". From (3,1), draw a RED arrow 2 units along x_B (up) to (3,3), labelled \"2·x_B = (0,2)\". Then from (3,3), a RED arrow 1 unit along y_B (left) to (2,3), labelled \"1·y_B = (-1,0)\". Then fade those two into one RED arrow from (3,1) to (2,3), labelled \"^A_B R ^B P = (-1,2)\". Put a dot at (2,3) labelled \"P\".\n\n5. (18–23 s) Draw a BLUE arrow from (0,0) to (2,3), labelled \"^A P = (2,3)\". Caption: \"Tip-to-tail: green + red = blue, so ^A P = ^A P_{B,ORG} + ^A_B R ^B P\".\n\n6. (23–30 s) Caption: \"Subtracting instead: (-1,2) − (3,1) = (-4,1)\". Show a grey dashed dot at (-4,1) with a red X through it, labelled \"not P\". Show no path leading to it. End with the green, red and blue arrows highlighted and the final caption \"B's numbers → A's numbers: rotate, then ADD the offset (the offset is never rotated)\".\n\nKeep the text legible. Use LaTeX for the labels where possible: ${}^AP_{B,ORG}$, ${}^A_BR\\,{}^BP$, ${}^AP$."
+	},
+	"status": "error",
+	"activity": "failed",
+	"createdAt": "2026-11-24T20:53:05.198Z",
+	"updatedAt": "2026-11-24T21:02:11.070Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_0510ac45a9179907ddbddfcdcfb0bb7816bc6913866727a371c4a622088bbc78",
+		"taskId": "008617c8-f640-4390-9e7d-976d6d4fe8fd",
+		"input": {
+			"title": "Why the offset is added: rotate, then add",
+			"brief": "A silent 2D animation, about 30 s, on a coordinate grid from x = -5 to 6 and y = -1 to 5 (1 unit grid squares, faint grid lines).\n\n1. (0–3 s) Draw frame {A} at the origin (0,0): a white arrow of length 1.5 along +x labelled \"x_A\" and a white arrow of length 1.5 along +y labelled \"y_A\". Put the label \"{A}\" near the origin.\n\n2. (3–7 s) Draw frame {B} with its origin at (3,1), rotated 90° counter-clockwise. Its x-axis is an orange arrow of length 1.5 pointing UP from (3,1), labelled \"x_B\". Its y-axis is an orange arrow of length 1.5 pointing LEFT from (3,1), labelled \"y_B\". Put the label \"{B}\" near (3,1). Show a small 90° arc from the +x direction to x_B at B's origin, labelled \"90°\".\n\n3. (7–11 s) Draw a GREEN arrow from (0,0) to (3,1), labelled \"^A P_{B,ORG} = (3,1)  (A's origin → B's origin)\". Caption at the top: \"Step 1: walk to B's origin\".\n\n4. (11–18 s) Caption: \"Step 2: ^B P = (2,1) means 2 along x_B, then 1 along y_B\". From (3,1), draw a RED arrow 2 units along x_B (up) to (3,3), labelled \"2·x_B = (0,2)\". Then from (3,3), a RED arrow 1 unit along y_B (left) to (2,3), labelled \"1·y_B = (-1,0)\". Then fade those two into one RED arrow from (3,1) to (2,3), labelled \"^A_B R ^B P = (-1,2)\". Put a dot at (2,3) labelled \"P\".\n\n5. (18–23 s) Draw a BLUE arrow from (0,0) to (2,3), labelled \"^A P = (2,3)\". Caption: \"Tip-to-tail: green + red = blue, so ^A P = ^A P_{B,ORG} + ^A_B R ^B P\".\n\n6. (23–30 s) Caption: \"Subtracting instead: (-1,2) − (3,1) = (-4,1)\". Show a grey dashed dot at (-4,1) with a red X through it, labelled \"not P\". Show no path leading to it. End with the green, red and blue arrows highlighted and the final caption \"B's numbers → A's numbers: rotate, then ADD the offset (the offset is never rotated)\".\n\nKeep the text legible. Use LaTeX for the labels where possible: ${}^AP_{B,ORG}$, ${}^A_BR\\,{}^BP$, ${}^AP$."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 20,
+		"outputTokens": 9945,
+		"cacheReadTokens": 210128,
+		"cacheWriteTokens": 57057,
+		"cacheWrite1hTokens": 0,
+		"steps": 10,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 4598,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 5366,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 69,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 6317,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1117,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 25307,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1110,
+				"cacheReadTokens": 25916,
+				"cacheWriteTokens": 1933,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 450,
+				"cacheReadTokens": 25916,
+				"cacheWriteTokens": 2095,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 73,
+				"cacheReadTokens": 28115,
+				"cacheWriteTokens": 497,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1441,
+				"cacheReadTokens": 25916,
+				"cacheWriteTokens": 6827,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 73,
+				"cacheReadTokens": 32869,
+				"cacheWriteTokens": 362,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 774,
+				"cacheReadTokens": 30997,
+				"cacheWriteTokens": 6440,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 240,
+				"cacheReadTokens": 35689,
+				"cacheWriteTokens": 1913,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 240,
+			"cacheReadTokens": 35689,
+			"cacheWriteTokens": 1913,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Why the offset is added: rotate, then add",
+			"brief": "A silent 2D animation, about 30 s, on a coordinate grid from x = -5 to 6 and y = -1 to 5 (1 unit grid squares, faint grid lines).\n\n1. (0–3 s) Draw frame {A} at the origin (0,0): a white arrow of length 1.5 along +x labelled \"x_A\" and a white arrow of length 1.5 along +y labelled \"y_A\". Put the label \"{A}\" near the origin.\n\n2. (3–7 s) Draw frame {B} with its origin at (3,1), rotated 90° counter-clockwise. Its x-axis is an orange arrow of length 1.5 pointing UP from (3,1), labelled \"x_B\". Its y-axis is an orange arrow of length 1.5 pointing LEFT from (3,1), labelled \"y_B\". Put the label \"{B}\" near (3,1). Show a small 90° arc from the +x direction to x_B at B's origin, labelled \"90°\".\n\n3. (7–11 s) Draw a GREEN arrow from (0,0) to (3,1), labelled \"^A P_{B,ORG} = (3,1)  (A's origin → B's origin)\". Caption at the top: \"Step 1: walk to B's origin\".\n\n4. (11–18 s) Caption: \"Step 2: ^B P = (2,1) means 2 along x_B, then 1 along y_B\". From (3,1), draw a RED arrow 2 units along x_B (up) to (3,3), labelled \"2·x_B = (0,2)\". Then from (3,3), a RED arrow 1 unit along y_B (left) to (2,3), labelled \"1·y_B = (-1,0)\". Then fade those two into one RED arrow from (3,1) to (2,3), labelled \"^A_B R ^B P = (-1,2)\". Put a dot at (2,3) labelled \"P\".\n\n5. (18–23 s) Draw a BLUE arrow from (0,0) to (2,3), labelled \"^A P = (2,3)\". Caption: \"Tip-to-tail: green + red = blue, so ^A P = ^A P_{B,ORG} + ^A_B R ^B P\".\n\n6. (23–30 s) Caption: \"Subtracting instead: (-1,2) − (3,1) = (-4,1)\". Show a grey dashed dot at (-4,1) with a red X through it, labelled \"not P\". Show no path leading to it. End with the green, red and blue arrows highlighted and the final caption \"B's numbers → A's numbers: rotate, then ADD the offset (the offset is never rotated)\".\n\nKeep the text legible. Use LaTeX for the labels where possible: ${}^AP_{B,ORG}$, ${}^A_BR\\,{}^BP$, ${}^AP$."
+		},
+		"outcome": {
+			"id": "008617c8-f640-4390-9e7d-976d6d4fe8fd",
+			"status": "failed",
+			"error": {
+				"code": "max_turns",
+				"message": "Worker exhausted maxTurns without an accepted result"
+			}
+		},
+		"text": "The animation \"Why the offset is added: rotate, then add\" could not be made: Worker exhausted maxTurns without an accepted result. Fall back to prose, a visual figure or mermaid; if the brief was the problem, re-call manimgx_animation with a tighter one.",
+		"data": {
+			"chatId": "chat_mwl4xum1_0661bcab",
+			"title": "Why the offset is added: rotate, then add",
+			"failed": true,
+			"status": "failed",
+			"notes": "FAILED: Worker exhausted maxTurns without an accepted result"
+		}
+	},
+	"error": "Worker exhausted maxTurns without an accepted result",
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

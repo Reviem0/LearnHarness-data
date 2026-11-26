@@ -1,0 +1,119 @@
+{
+	"id": "job_mwv6v7ac_6bb92065",
+	"kind": "plugin",
+	"chatId": "chat_mwl4xum1_0661bcab",
+	"toolCallId": "toolu_01FgyXcLQUSELPUjnH2Q7Ybb",
+	"input": {
+		"title": "Rotate, then add (tip to tail)",
+		"brief": "Silent 2D animation, about 15 s. Keep it simple: a NumberPlane with x from -5 to 5 and y from -1 to 4. Use plain-text labels only, no LaTeX.\n\n1. (0–2 s) Draw a white dot at the origin labelled \"A\".\n2. (2–4 s) Draw an orange dot at (3,1) labelled \"B\". From it, draw a short orange arrow pointing UP (length 1) labelled \"x_B\" and a short orange arrow pointing LEFT (length 1) labelled \"y_B\".\n3. (4–6 s) Draw a GREEN arrow from (0,0) to (3,1). Caption at top: \"1. A to B's origin: (3,1)\".\n4. (6–9 s) Draw a RED arrow from (3,1) to (3,3) (caption \"2. two steps along x_B\"), then a RED arrow from (3,3) to (2,3) (caption \"one step along y_B\"). Put a dot at (2,3) labelled \"P\".\n5. (9–12 s) Draw a BLUE arrow from (0,0) to (2,3). Caption: \"green + red = blue, so P = (3,1) + (-1,2) = (2,3)\".\n6. (12–15 s) Show a grey dot at (-4,1) with a red X through it, labelled \"subtracting gives (-4,1): not P\". Hold the final frame.\n\nExact coordinates matter; nothing else is needed."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-11-24T21:10:29.796Z",
+	"updatedAt": "2026-11-24T21:13:50.883Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_b273ff21258f2a8fccd5b507c2366d515887f80166b22133ca51c6102414fec9",
+		"taskId": "e50c7531-d128-4d7a-9e29-e30b8ae94136",
+		"input": {
+			"title": "Rotate, then add (tip to tail)",
+			"brief": "Silent 2D animation, about 15 s. Keep it simple: a NumberPlane with x from -5 to 5 and y from -1 to 4. Use plain-text labels only, no LaTeX.\n\n1. (0–2 s) Draw a white dot at the origin labelled \"A\".\n2. (2–4 s) Draw an orange dot at (3,1) labelled \"B\". From it, draw a short orange arrow pointing UP (length 1) labelled \"x_B\" and a short orange arrow pointing LEFT (length 1) labelled \"y_B\".\n3. (4–6 s) Draw a GREEN arrow from (0,0) to (3,1). Caption at top: \"1. A to B's origin: (3,1)\".\n4. (6–9 s) Draw a RED arrow from (3,1) to (3,3) (caption \"2. two steps along x_B\"), then a RED arrow from (3,3) to (2,3) (caption \"one step along y_B\"). Put a dot at (2,3) labelled \"P\".\n5. (9–12 s) Draw a BLUE arrow from (0,0) to (2,3). Caption: \"green + red = blue, so P = (3,1) + (-1,2) = (2,3)\".\n6. (12–15 s) Show a grey dot at (-4,1) with a red X through it, labelled \"subtracting gives (-4,1): not P\". Hold the final frame.\n\nExact coordinates matter; nothing else is needed."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 14,
+		"outputTokens": 4625,
+		"cacheReadTokens": 50270,
+		"cacheWriteTokens": 24721,
+		"cacheWrite1hTokens": 0,
+		"steps": 6,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 2590,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 2613,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 223,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 4611,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 509,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 8479,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 260,
+				"cacheReadTokens": 9088,
+				"cacheWriteTokens": 1889,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 554,
+				"cacheReadTokens": 9088,
+				"cacheWriteTokens": 4252,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 489,
+				"cacheReadTokens": 25029,
+				"cacheWriteTokens": 2877,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 4,
+			"outputTokens": 489,
+			"cacheReadTokens": 25029,
+			"cacheWriteTokens": 2877,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Rotate, then add (tip to tail)",
+			"brief": "Silent 2D animation, about 15 s. Keep it simple: a NumberPlane with x from -5 to 5 and y from -1 to 4. Use plain-text labels only, no LaTeX.\n\n1. (0–2 s) Draw a white dot at the origin labelled \"A\".\n2. (2–4 s) Draw an orange dot at (3,1) labelled \"B\". From it, draw a short orange arrow pointing UP (length 1) labelled \"x_B\" and a short orange arrow pointing LEFT (length 1) labelled \"y_B\".\n3. (4–6 s) Draw a GREEN arrow from (0,0) to (3,1). Caption at top: \"1. A to B's origin: (3,1)\".\n4. (6–9 s) Draw a RED arrow from (3,1) to (3,3) (caption \"2. two steps along x_B\"), then a RED arrow from (3,3) to (2,3) (caption \"one step along y_B\"). Put a dot at (2,3) labelled \"P\".\n5. (9–12 s) Draw a BLUE arrow from (0,0) to (2,3). Caption: \"green + red = blue, so P = (3,1) + (-1,2) = (2,3)\".\n6. (12–15 s) Show a grey dot at (-4,1) with a red X through it, labelled \"subtracting gives (-4,1): not P\". Hold the final frame.\n\nExact coordinates matter; nothing else is needed."
+		},
+		"outcome": {
+			"id": "e50c7531-d128-4d7a-9e29-e30b8ae94136",
+			"status": "succeeded",
+			"result": {
+				"notes": "On the grid, A appears at 0–2 s. B appears at 2–4 s with its x_B axis pointing up and its y_B axis pointing left, and the green A→(3,1) arrow is drawn at 4–5.5 s. The red steps (3,1)→(3,3)→(2,3) follow at 6–8.5 s, P appears at ~8.5 s, the blue arrow and the 'P = (3,1) + (-1,2) = (2,3)' caption at 9–10.5 s, and the grey (-4,1) point is crossed out at 12–13.5 s, holding to 16 s."
+			}
+		},
+		"text": "The animation \"Rotate, then add (tip to tail)\" is rendered (16.0 s, silent), verified by storyboard inspection, and playing in the lesson. Maker notes: On the grid, A appears at 0–2 s. B appears at 2–4 s with its x_B axis pointing up and its y_B axis pointing left, and the green A→(3,1) arrow is drawn at 4–5.5 s. The red steps (3,1)→(3,3)→(2,3) follow at 6–8.5 s, P appears at ~8.5 s, the blue arrow and the 'P = (3,1) + (-1,2) = (2,3)' caption at 9–10.5 s, and the grey (-4,1) point is crossed out at 12–13.5 s, holding to 16 s..\nThe video has no sound: narrate it in prose — tell the learner what to watch for and when, then reference its moments as you teach.",
+		"data": {
+			"chatId": "chat_mwl4xum1_0661bcab",
+			"title": "Rotate, then add (tip to tail)",
+			"media": {
+				"id": "e50c7531-d128-4d7a-9e29-e30b8ae94136",
+				"width": 1280,
+				"height": 720,
+				"fps": 30,
+				"durationSec": 16.033333333333335,
+				"bytes": 144733
+			},
+			"notes": "On the grid, A appears at 0–2 s. B appears at 2–4 s with its x_B axis pointing up and its y_B axis pointing left, and the green A→(3,1) arrow is drawn at 4–5.5 s. The red steps (3,1)→(3,3)→(2,3) follow at 6–8.5 s, P appears at ~8.5 s, the blue arrow and the 'P = (3,1) + (-1,2) = (2,3)' caption at 9–10.5 s, and the grey (-4,1) point is crossed out at 12–13.5 s, holding to 16 s."
+		}
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

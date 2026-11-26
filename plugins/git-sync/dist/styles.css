@@ -1,0 +1,6 @@
+.lh-git-sync-settings { display: flex; flex-direction: column; gap: 1rem; color: var(--card-foreground, var(--foreground)); }
+.lh-git-sync-status { font-size: 0.875rem; }
+.lh-git-sync-row { display: flex; gap: 0.5rem; }
+.lh-git-sync-hint { margin: 0; font-size: 0.8125rem; color: var(--muted-foreground); }
+.lh-git-sync-error:empty { display: none; }
+.lh-git-sync-error { margin: 0; font-size: 0.8125rem; color: var(--destructive, #dc2626); }

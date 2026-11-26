@@ -1,0 +1,13 @@
+{
+	"version": 1,
+	"title": "Sliding the spectrum copy to f_s = 8",
+	"media": {
+		"id": "8d8bd186-9d9b-44c5-b452-8556050b29fb",
+		"width": 1280,
+		"height": 720,
+		"fps": 30,
+		"durationSec": 31.533333333333335,
+		"bytes": 576681,
+		"sourceHash": "d16a0e80e0cc55827479f6f49bd71d92871168acc62b785c7510a669b10a8d1a"
+	}
+}

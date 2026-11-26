@@ -1,0 +1,74 @@
+{
+	"id": "job_mww9fmtz_63d4524c",
+	"kind": "visual",
+	"chatId": "chat_mwv98cv0_f5cfea08",
+	"toolCallId": "toolu_01RjRcyajJkAWYRor9kagM6m",
+	"input": {
+		"brief": "Clean static figure, white background, two stacked plots sharing the same horizontal axis labelled \"t (seconds)\" from 0 to 4. Top plot: y = sin(2π·t/2), i.e. a sine wave with period T = 2 s, amplitude 1 (y axis from -1.3 to 1.3, ticks at -1, 0, 1), drawn in blue. Mark one full cycle from t=0 to t=2 with a horizontal double-headed bracket above the curve labelled \"one period T = 2 s\". Mark the amplitude with a small vertical arrow from y=0 up to the peak at t=0.5 labelled \"amplitude = 1\". Title on the left of top plot: \"slow wave: repeats every 2 s\". Bottom plot: y = sin(2π·t/0.5), period T = 0.5 s, amplitude 1, drawn in orange, same axes. Bracket over t=0 to t=0.5 labelled \"one period T = 0.5 s\". Title: \"fast wave: repeats every 0.5 s\". Light grey gridlines at each integer t. No other annotations."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-11-25T15:10:08.471Z",
+	"updatedAt": "2026-11-25T15:13:38.784Z",
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 6,
+		"outputTokens": 9707,
+		"cacheReadTokens": 15545,
+		"cacheWriteTokens": 13800,
+		"cacheWrite1hTokens": 0,
+		"steps": 5,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 6418,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 4166,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 2716,
+				"cacheReadTokens": 8646,
+				"cacheWriteTokens": 3566,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 573,
+				"cacheReadTokens": 6899,
+				"cacheWriteTokens": 6068,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 573,
+			"cacheReadTokens": 6899,
+			"cacheWriteTokens": 6068,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"720\" viewBox=\"0 0 900 720\" font-family=\"Arial, Helvetica, sans-serif\">\n<rect width=\"900\" height=\"720\" fill=\"white\"/>\n<g stroke=\"#d6d6d6\" stroke-width=\"1\">\n<line x1=\"90\" y1=\"100\" x2=\"90\" y2=\"300\"/><line x1=\"280\" y1=\"100\" x2=\"280\" y2=\"300\"/><line x1=\"470\" y1=\"100\" x2=\"470\" y2=\"300\"/><line x1=\"660\" y1=\"100\" x2=\"660\" y2=\"300\"/><line x1=\"850\" y1=\"100\" x2=\"850\" y2=\"300\"/>\n<line x1=\"90\" y1=\"440\" x2=\"90\" y2=\"640\"/><line x1=\"280\" y1=\"440\" x2=\"280\" y2=\"640\"/><line x1=\"470\" y1=\"440\" x2=\"470\" y2=\"640\"/><line x1=\"660\" y1=\"440\" x2=\"660\" y2=\"640\"/><line x1=\"850\" y1=\"440\" x2=\"850\" y2=\"640\"/>\n</g>\n<g fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\">\n<rect x=\"90\" y=\"100\" width=\"760\" height=\"200\"/>\n<rect x=\"90\" y=\"440\" width=\"760\" height=\"200\"/>\n</g>\n<g stroke=\"#888\" stroke-width=\"1\"><line x1=\"90\" y1=\"200\" x2=\"850\" y2=\"200\"/><line x1=\"90\" y1=\"540\" x2=\"850\" y2=\"540\"/></g>\n<g stroke=\"#222\" stroke-width=\"1.5\">\n<line x1=\"84\" y1=\"123.08\" x2=\"90\" y2=\"123.08\"/><line x1=\"84\" y1=\"200\" x2=\"90\" y2=\"200\"/><line x1=\"84\" y1=\"276.92\" x2=\"90\" y2=\"276.92\"/>\n<line x1=\"84\" y1=\"463.08\" x2=\"90\" y2=\"463.08\"/><line x1=\"84\" y1=\"540\" x2=\"90\" y2=\"540\"/><line x1=\"84\" y1=\"616.92\" x2=\"90\" y2=\"616.92\"/>\n<line x1=\"90\" y1=\"640\" x2=\"90\" y2=\"646\"/><line x1=\"280\" y1=\"640\" x2=\"280\" y2=\"646\"/><line x1=\"470\" y1=\"640\" x2=\"470\" y2=\"646\"/><line x1=\"660\" y1=\"640\" x2=\"660\" y2=\"646\"/><line x1=\"850\" y1=\"640\" x2=\"850\" y2=\"646\"/>\n</g>\n<g font-size=\"16\" fill=\"#222\" text-anchor=\"end\">\n<text x=\"78\" y=\"128.5\">1</text><text x=\"78\" y=\"205.5\">0</text><text x=\"78\" y=\"282.5\">−1</text>\n<text x=\"78\" y=\"468.5\">1</text><text x=\"78\" y=\"545.5\">0</text><text x=\"78\" y=\"622.5\">−1</text>\n</g>\n<g font-size=\"16\" fill=\"#222\" text-anchor=\"middle\">\n<text x=\"90\" y=\"666\">0</text><text x=\"280\" y=\"666\">1</text><text x=\"470\" y=\"666\">2</text><text x=\"660\" y=\"666\">3</text><text x=\"850\" y=\"666\">4</text>\n<text x=\"470\" y=\"700\" font-size=\"18\">t (seconds)</text>\n</g>\n<path fill=\"none\" stroke=\"#1f6fd1\" stroke-width=\"3\" d=\"M90,200\nc31.67,-40.28 63.33,-76.92 95,-76.92 c31.67,0 63.33,36.64 95,76.92 c31.67,40.28 63.33,76.92 95,76.92 c31.67,0 63.33,-36.64 95,-76.92\nc31.67,-40.28 63.33,-76.92 95,-76.92 c31.67,0 63.33,36.64 95,76.92 c31.67,40.28 63.33,76.92 95,76.92 c31.67,0 63.33,-36.64 95,-76.92\"/>\n<path fill=\"none\" stroke=\"#e8800c\" stroke-width=\"3\" d=\"M90,540\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\nc7.92,-40.28 15.83,-76.92 23.75,-76.92 c7.92,0 15.83,36.64 23.75,76.92 c7.92,40.28 15.83,76.92 23.75,76.92 c7.92,0 15.83,-36.64 23.75,-76.92\"/>\n<text x=\"90\" y=\"40\" font-size=\"20\" font-weight=\"bold\" fill=\"#222\">slow wave: repeats every 2 s</text>\n<text x=\"90\" y=\"380\" font-size=\"20\" font-weight=\"bold\" fill=\"#222\">fast wave: repeats every 0.5 s</text>\n<g stroke=\"#222\" stroke-width=\"1.5\">\n<line x1=\"98\" y1=\"86\" x2=\"462\" y2=\"86\"/>\n<line x1=\"90\" y1=\"78\" x2=\"90\" y2=\"94\"/><line x1=\"470\" y1=\"78\" x2=\"470\" y2=\"94\"/>\n<line x1=\"98\" y1=\"426\" x2=\"177\" y2=\"426\"/>\n<line x1=\"90\" y1=\"418\" x2=\"90\" y2=\"434\"/><line x1=\"185\" y1=\"418\" x2=\"185\" y2=\"434\"/>\n</g>\n<g fill=\"#222\">\n<polygon points=\"90,86 101,81 101,91\"/><polygon points=\"470,86 459,81 459,91\"/>\n<polygon points=\"90,426 101,421 101,431\"/><polygon points=\"185,426 174,421 174,431\"/>\n<polygon points=\"185,124 180,136 190,136\"/>\n</g>\n<g font-size=\"16\" fill=\"#222\" text-anchor=\"middle\">\n<text x=\"280\" y=\"72\">one period T = 2 s</text>\n<text x=\"137.5\" y=\"410\">one period T = 0.5 s</text>\n</g>\n<line x1=\"185\" y1=\"200\" x2=\"185\" y2=\"134\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"196\" y=\"118\" font-size=\"15\" fill=\"#222\">amplitude = 1</text>\n</svg>",
+		"notes": "I've made the figure and checked the final render. It has two stacked plots that share the same t-axis from 0 to 4 s, with grey gridlines at each whole second. The top plot shows the blue slow wave (period 2 s), which completes 2 cycles. It has the \"one period T = 2 s\" bracket over t = 0–2 and an upward arrow from y = 0 to the peak at t = 0.5 labelled \"amplitude = 1\". The bottom plot shows the orange fast wave (period 0.5 s), which completes 8 cycles, with the \"one period T = 0.5 s\" bracket over t = 0–0.5.\n\nThe curves are built from smooth segments rather than plotted point by point. The peaks, troughs and zero crossings are at the exact positions, and the shape between them is very slightly off from a true sine, which isn't visible at this size."
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

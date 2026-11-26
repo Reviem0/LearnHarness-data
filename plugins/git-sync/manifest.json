@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "git-sync",
+  "name": "Git Sync",
+  "version": "0.1.0",
+  "minAppVersion": "0.7.0",
+  "description": "Syncs the learning-data folder with a git remote so the same lessons run on several devices.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}

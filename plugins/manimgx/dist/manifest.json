@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "manimgx",
+  "name": "ManimGX Animations",
+  "version": "0.1.0",
+  "minAppVersion": "0.7.0",
+  "description": "Lets the teacher dispatch short silent ManimGX animations that are inspected, verified by storyboard and rendered into the lesson.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}
