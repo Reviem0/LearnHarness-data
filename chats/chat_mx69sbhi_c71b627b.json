@@ -2,7 +2,7 @@
 	"id": "chat_mx69sbhi_c71b627b",
 	"title": "Point Operators",
 	"createdAt": "2026-12-02T15:17:42.054Z",
-	"updatedAt": "2026-12-02T18:38:28.353Z",
+	"updatedAt": "2026-12-02T18:41:13.487Z",
 	"messages": [
 		{
 			"id": "msg_mx69sbnb_6bdce337",
@@ -2541,6 +2541,179 @@
 			"durationMs": 7,
 			"thinkingLevel": "medium",
 			"id": "msg_mx6gyigx_f12d92ba"
+		},
+		{
+			"id": "msg_mx6h1lzu_53b4cf15",
+			"role": "toolResult",
+			"toolCallId": "toolu_01L2fnC8qCkgthNUMEvhfsRz",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":2,\"C\":3,\"D\":1},\"answers\":[{\"index\":4,\"label\":\"They all become $255$, so the differences between them are lost\",\"letter\":\"D\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "An 8-bit image covers $100$–$200$. You apply $N = 3O - 300$, then clip to $0$–$255$. What happens to the original pixels with values $185$ to $200$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "They stay unchanged, since only values outside $100$–$200$ are affected"
+					},
+					{
+						"index": 2,
+						"label": "They map to $255$–$300$ and keep their differences"
+					},
+					{
+						"index": 3,
+						"label": "They wrap around to low values such as $0$–$44$"
+					},
+					{
+						"index": 4,
+						"label": "They all become $255$, so the differences between them are lost"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 2,
+					"C": 3,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "They all become $255$, so the differences between them are lost",
+						"value": "a",
+						"index": 4
+					}
+				],
+				"answeredAt": "2026-12-02T18:40:52.877Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "$3\\times185-300 = 255$ and $3\\times200-300 = 300$. Anything above $255$ is clipped to $255$, so all of $185$–$200$ ends up at the single value $255$, and the detail among those bright pixels is gone.\n\n- $255$–$300$ ignores clipping: an 8-bit display can't show 300.\n- Wrapping around is what raw integer overflow does in some code (for example $300 \\bmod 256 = 44$). It is a bug, not the clipping shown on slide p. 6, and it's one reason to convert to float before processing.\n- A point operator applies the same $f$ to **every** pixel, so no pixel stays unchanged just because of its value.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796236852890
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_0149Na4LaBNfXUHDPRiETpiU",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. Clipping merges every value past $255$ into one, and those differences can't be recovered.\n\n## Curved operators: log and exp\n\nA straight line multiplies **every** gap by the same factor $k$. A curved $f$ stretches gaps in some parts of the range and squeezes them in others. The steepness of the curve at a value is how much it stretches gaps there.\n\nSlide p. 7 shows two curves:\n\n| operator | shape | effect |\n|---|---|---|\n| **log compression** $N = \\log(O)$ | steep at low values, flattens at high values | spreads the **dark** values apart and **squeezes the bright** ones together |\n| **exp expansion** $N = \\exp(O)$ | flat at low values, steep at high values | squeezes the darks together and **spreads the bright** values apart |\n\nNumbers make this clear. Using $\\log_{10}$:\n- going from $1$ to $10$ adds $1$;\n- going from $10$ to $100$ adds $1$;\n- going from $100$ to $1000$ adds $1$.\n\nEach tenfold step gets the same amount of output range, so a value of a million ends up only about 6 units above a value of 1. Log takes values that differ enormously and makes them comparable.\n\nTwo practical points:\n- The outputs are tiny ($\\log_{10} 255 \\approx 2.4$) or huge ($e^{255}$), so the result always has to be **rescaled to $0$–$255$** before it's displayed. That rescaling is the next step, normalisation.\n- $\\log 0$ is undefined, so in practice you take $\\log(1 + O)$.\n\n### Where you've seen log already: the Fourier spectrum\nThe lecturer brought this up. In the earlier lecture, the spectrum images of the pineapple were shown **after taking a log**. Here is why that was needed. The zero-frequency coefficient (the sum of all the pixel values) is enormous compared with the others. Suppose the magnitudes are about $1{,}000{,}000$ at the centre and about $100$ everywhere else.\n\n- **Linear display:** scale so that the largest value becomes $255$. Then $100$ becomes $255 \\times 100/1{,}000{,}000 \\approx 0.03$, which is black. You see one bright dot and nothing else.\n- **Log display:** $\\log_{10}$ gives $6$ and $2$. Rescale so that $6$ becomes $255$, and $2$ becomes $85$, a visible grey. The structure of the spectrum appears.\n\nOn the eye image (slide p. 7) log makes things **worse**: it looks washed out. Its values don't span a huge range in the first place, so squeezing the bright end just flattens the skin tones. The lecturer's advice was \"you need to try\": these operators suit particular histograms, not every image. On the eye, exp gives more contrast, with darker hair and brighter skin."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2045,
+				"cacheRead": 51227,
+				"cacheWrite": 1756,
+				"totalTokens": 55030,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796236852904,
+			"cliContextWindow": 400000,
+			"durationMs": 20572,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6h21vz_1c77520c"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_0149Na4LaBNfXUHDPRiETpiU",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796236873476,
+			"id": "msg_mx6h21vz_fede28bd"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01NKE2RuxTfjGSKGtksE8fz9",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "log-exp",
+						"question": "A night photo is mostly very dark. The important detail is in the shadows, at values $0$–$30$, and these all look nearly black. There is also a bright street lamp at around $250$. Which operator (followed by rescaling to $0$–$255$) best reveals the shadow detail?",
+						"options": [
+							{
+								"label": "Log, because it is steep at low values and spreads the dark values apart",
+								"value": "a"
+							},
+							{
+								"label": "Exp, because it is steep at low values and spreads the dark values apart",
+								"value": "b"
+							},
+							{
+								"label": "Exp, because it brightens the whole image the most",
+								"value": "c"
+							},
+							{
+								"label": "Either one, because both stretch every gap by the same factor",
+								"value": "d"
+							}
+						],
+						"explanation": "Log rises fastest at small values, so the gaps between the shadow values $0$–$30$ get stretched over a large part of the output range. It is flat at high values, so the lamp around 250 is squeezed into a small part of the output range at the top. After rescaling, the shadows spread out into visible greys.\n\n- Exp is the opposite shape: flat at the low end, so it squeezes the shadows even closer together, and steep at the high end.\n- \"Same factor for every gap\" describes a straight line, $kO + l$, not a curve.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796236873478,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6h21vz_59386604"
 		}
 	],
 	"version": 2,
@@ -2879,6 +3052,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "48dd7147-a607-4c49-aa3f-34e451107fd2",
+			"messageId": "msg_mx6h21vz_1c77520c",
+			"at": "2026-12-02T18:41:13.509Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2045,
+					"cacheReadTokens": 51227,
+					"cacheWriteTokens": 1756,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -3027,5 +3224,44 @@
 			}
 		],
 		"version": 1
-	}
+	},
+	"extractions": [
+		{
+			"startedAt": 1796236873523,
+			"at": "2026-12-02T18:41:28.247Z",
+			"durationMs": 14723,
+			"stats": {
+				"nodes": 7,
+				"chains": 4
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 2329,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 9727,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 637,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 10202,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		}
+	]
 }
