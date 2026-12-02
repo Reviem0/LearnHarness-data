@@ -66,3 +66,12 @@
 {"id":"arg_75c7b12ee121","premises":["n_9a2ebe65d561","n_9a849374d3d0"],"conclusion":"n_ac9668c4a918","createdAt":"2026-12-02T18:41:28.147Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
 {"id":"arg_55cb7e120636","premises":["n_1b1ae807e76d","n_2fa6c45a890b"],"conclusion":"n_12bf40ebca7e","createdAt":"2026-12-02T18:41:44.126Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
 {"id":"arg_2c5f3c655aa0","premises":["n_12bf40ebca7e","n_aa0064ff1136","n_9a2ebe65d561"],"conclusion":"n_4115b554173d","createdAt":"2026-12-02T18:41:44.126Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_d8f2d1ae04f6","premises":["n_9a2ebe65d561","n_9a849374d3d0"],"conclusion":"n_5ce7cbcd4996","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_37dc8d312aba","premises":["n_5ce7cbcd4996"],"conclusion":"n_9a2ebe65d561","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_a23e0f2ac046","premises":["n_0f5e140346a8"],"conclusion":"n_a2e270fabde6","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_569df7bf746a","premises":["n_89baa70481ef"],"conclusion":"n_15db2225fb56","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_32a0cea9f289","premises":["n_a2e270fabde6","n_15db2225fb56","n_89baa70481ef"],"conclusion":"n_3c238cdefa2b","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_b0c07508b404","premises":["n_3c238cdefa2b","n_89baa70481ef"],"conclusion":"n_cd5cc69bf3c9","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_95f378e3f7fe","premises":["n_cd5cc69bf3c9"],"conclusion":"n_a0cbcef967e0","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_3e3874baf304","premises":["n_3c238cdefa2b","n_89baa70481ef"],"conclusion":"n_d166f2fac112","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
+{"id":"arg_10ede4e3461d","premises":["n_f233d71706cf","n_3c238cdefa2b"],"conclusion":"n_db1d225aef0c","createdAt":"2026-12-02T20:28:39.071Z","provenance":[{"chatId":"chat_mx69sbhi_c71b627b","messageId":""}]}
