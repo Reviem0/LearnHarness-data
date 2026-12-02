@@ -2,7 +2,7 @@
 	"id": "chat_mx69sbhi_c71b627b",
 	"title": "Point Operators",
 	"createdAt": "2026-12-02T15:17:42.054Z",
-	"updatedAt": "2026-12-02T18:44:39.108Z",
+	"updatedAt": "2026-12-02T18:46:50.974Z",
 	"messages": [
 		{
 			"id": "msg_mx69sbnb_6bdce337",
@@ -2887,6 +2887,180 @@
 			"durationMs": 7,
 			"thinkingLevel": "medium",
 			"id": "msg_mx6h6gjo_2a277df1"
+		},
+		{
+			"id": "msg_mx6h8xdx_cb61dd6e",
+			"role": "toolResult",
+			"toolCallId": "toolu_017yZWzAbUb7h37jSnc2bM6W",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":1,\"label\":\"$k = 2.55,\\\\ l = -255$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":90,\"thinking\":\"simultaneous equations\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Which $k$ and $l$ in $N = kO + l$ map $100 \\to 0$ and $200 \\to 255$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$k = 2.55,\\ l = -255$"
+					},
+					{
+						"index": 2,
+						"label": "$k = 1,\\ l = -100$"
+					},
+					{
+						"index": 3,
+						"label": "$k = 2.55,\\ l = 0$"
+					},
+					{
+						"index": 4,
+						"label": "$k = 2.55,\\ l = -100$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$k = 2.55,\\ l = -255$",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"thinking": "simultaneous equations",
+				"answeredAt": "2026-12-02T18:46:34.232Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "The old width is $100$ and the new width is $255$, so $k = 255/100 = 2.55$. To send $100 \\to 0$ you need $2.55\\times100 + l = 0$, so $l = -255$. Check the other end: $2.55\\times200 - 255 = 255$.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796237194245
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01ASZNU3nZW9ZsS6K9vXBqgX",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. You solved the two end-point equations simultaneously. The lecture's formula does the same calculation as two steps that are easier to picture.\n\n## Intensity normalisation: shift, then stretch\n\nSlide p. 9 shows three histograms for the eye image:\n\n1. **Shift the origin to zero.** Subtract the old minimum: $O_{x,y} - O_{\\min}$. The range $100$–$200$ becomes $0$–$100$, and the darkest pixel is now exactly $0$.\n2. **Stretch to the new width.** Multiply by $\\dfrac{\\text{new width}}{\\text{old width}} = \\dfrac{N_{\\max}-N_{\\min}}{O_{\\max}-O_{\\min}}$. The range $0$–$100$ becomes $0$–$255$.\n3. **Move it to where the new range starts.** Add $N_{\\min}$. For $0$–$255$ this is zero, but it matters when you're targeting some other range, such as $0$–$1$.\n\nPut together:\n\n> [!IMPORTANT]\n> **Intensity normalisation** (slide p. 9)\n> $$N_{x,y} = \\frac{N_{\\max}-N_{\\min}}{O_{\\max}-O_{\\min}}\\,\\bigl(O_{x,y} - O_{\\min}\\bigr) + N_{\\min}$$\n> Here $O_{\\min}$ and $O_{\\max}$ are the darkest and brightest values **actually present** in the old image, and $N_{\\min}$ and $N_{\\max}$ are the target range you choose.\n\nMultiply it out and it is just $N = kO + l$, with $k = 2.55$ and $l = -255$ for the eye. So it is the linear operator with $k$ and $l$ chosen so that the old minimum and maximum land exactly on the new ones. Nothing gets clipped, and no level outside the image's own range is wasted.\n\n**Ratios between gaps are preserved** (slide p. 8). Every gap is multiplied by the same $k$, so if two pixels were twice as far apart as two others, they still are. The histogram keeps its shape, only stretched.\n\n### Why the lecturer says to do it every time\nWhen you load an image:\n- **convert it to float first.** Integer arithmetic rounds after every operation and can overflow or wrap, which gives wrong results;\n- **normalise to a range you control**, often $0$–$1$. Methods written for a known input range can behave strangely on an image whose range is something else.\n\nMatlab's `imagesc` (slide p. 12) normalises automatically before it displays an image."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1731,
+				"cacheRead": 55205,
+				"cacheWrite": 933,
+				"totalTokens": 57871,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796237194258,
+			"cliContextWindow": 400000,
+			"durationMs": 16704,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6h9aal_a1216262"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01ASZNU3nZW9ZsS6K9vXBqgX",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796237210963,
+			"id": "msg_mx6h9aal_6be9998d"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01TxHDHQpNW4GRQG5vBwZmP8",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "normalisation",
+						"question": "A float image has values from $40$ to $240$. You normalise it to the range $0$–$1$ ($N_{\\min}=0,\\ N_{\\max}=1$). What does a pixel of value $90$ become?",
+						"options": [
+							{
+								"label": "$0.25$",
+								"value": "a"
+							},
+							{
+								"label": "$0.45$",
+								"value": "b"
+							},
+							{
+								"label": "$0.375$",
+								"value": "c"
+							},
+							{
+								"label": "$0.353$",
+								"value": "d"
+							}
+						],
+						"explanation": "Shift: $90 - 40 = 50$. Stretch: $\\frac{1-0}{240-40} = \\frac{1}{200}$, so $50/200 = 0.25$. Then add $N_{\\min} = 0$. A pixel a quarter of the way up the old range ends up a quarter of the way up the new one.\n\n- $0.45 = 90/200$ skips the shift: it uses the old value instead of its distance above $O_{\\min}$.\n- $0.375 = 90/240$ divides by the maximum and ignores the minimum completely.\n- $0.353 \\approx 90/255$ assumes the image used the full 8-bit range. The formula uses the image's **actual** minimum and maximum.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796237210965,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6h9aal_24ace64f"
 		}
 	],
 	"version": 2,
@@ -3261,6 +3435,30 @@
 					"outputTokens": 746,
 					"cacheReadTokens": 52983,
 					"cacheWriteTokens": 2222,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "7d6b4f37-74ce-4aca-80db-e8225c28f0a3",
+			"messageId": "msg_mx6h9aal_a1216262",
+			"at": "2026-12-02T18:46:50.983Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1731,
+					"cacheReadTokens": 55205,
+					"cacheWriteTokens": 933,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
