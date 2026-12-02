@@ -2,7 +2,7 @@
 	"id": "chat_mx69sbhi_c71b627b",
 	"title": "Point Operators",
 	"createdAt": "2026-12-02T15:17:42.054Z",
-	"updatedAt": "2026-12-02T19:24:41.995Z",
+	"updatedAt": "2026-12-02T19:47:53.708Z",
 	"messages": [
 		{
 			"id": "msg_mx69sbnb_6bdce337",
@@ -4289,6 +4289,180 @@
 			"durationMs": 11,
 			"thinkingLevel": "medium",
 			"id": "msg_mx6ilymi_77d9ec6c"
+		},
+		{
+			"id": "msg_mx6jfaok_d042eaf5",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Gk6HsuBBgX3H1mMuBTnebf",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":4,\"C\":1,\"D\":3},\"answers\":[{\"index\":4,\"label\":\"$85$\",\"letter\":\"D\"}],\"correct\":false,\"confidence\":90,\"thinking\":\"show me your working out as I did simultaneous equations to find it\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "A $10 \\times 10$ image uses only the levels $0$–$3$:\n\n| level $p$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| $O(p)$ | $10$ | $50$ | $30$ | $10$ |\n\nIt is equalised into $N_{\\min}=0$, $N_{\\max}=255$. What is $E(1)$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$127.5$"
+					},
+					{
+						"index": 2,
+						"label": "$15{,}300$"
+					},
+					{
+						"index": 3,
+						"label": "$153$"
+					},
+					{
+						"index": 4,
+						"label": "$85$"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 4,
+					"C": 1,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$85$",
+						"value": "c",
+						"index": 4
+					}
+				],
+				"thinking": "show me your working out as I did simultaneous equations to find it",
+				"answeredAt": "2026-12-02T19:47:30.630Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "$N^2 = 100$. The cumulative count is $\\sum_{l=0}^{1} O(l) = 10 + 50 = 60$, so $60\\%$ of the pixels are at or below level 1. Then\n$$E(1) = \\frac{255-0}{100}\\times 60 + 0 = 153.$$\nLevel 1 goes $60\\%$ of the way up the range.\n\n- $127.5$ uses $O(1)=50$ by itself. It needs the cumulative sum, so the 10 pixels at level 0 belong in the count too.\n- $85$ comes from **normalisation**: level 1 is a third of the way through the old range $0$–$3$, and $\\tfrac13 \\times 255 = 85$. That uses the position of the value and ignores how many pixels are there.\n- $15{,}300 = 255 \\times 60$ forgets to divide by $N^2$.",
+				"correct": false,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796240850644
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_018GfAEnnppiMsyMNKPRFMRd",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "The answer is $153$. Your $85$ is the **normalisation** answer, and your note about simultaneous equations shows why you got it.\n\n## What the simultaneous equations assumed\n\nSolving simultaneous equations means you assumed $E(p) = kp + l$ and fixed $k$ and $l$ from the two ends, $0 \\to 0$ and $3 \\to 255$:\n$$k = 85,\\ l = 0 \\quad\\Rightarrow\\quad E(1) = 85$$\nThat is a **straight line through the endpoints**, which is exactly normalisation. It only looks at **where level 1 sits among the values** (a third of the way from 0 to 3). It never uses the histogram, so the fact that 50 pixels sit at level 1 has no effect on it.\n\nEqualisation is **not** a straight line in $p$. Its slope changes from level to level depending on how tall each bar is, so two endpoints can't determine it. You have to put each level into the formula.\n\n## Working it out level by level\n\n$N^2 = 100$, and the width is $255 - 0 = 255$, so the multiplier is $\\frac{255}{100} = 2.55$:\n$$E(p) = 2.55 \\times C(p)$$\n\n| level $p$ | $O(p)$ | $C(p) = \\sum_{l \\le p} O(l)$ | $E(p) = 2.55\\,C(p)$ | normalisation $85p$ |\n|---|---|---|---|---|\n| $0$ | $10$ | $10$ | $25.5$ | $0$ |\n| $1$ | $50$ | $10+50 = 60$ | $\\mathbf{153}$ | $85$ |\n| $2$ | $30$ | $60+30 = 90$ | $229.5$ | $170$ |\n| $3$ | $10$ | $90+10=100$ | $255$ | $255$ |\n\nLook at the **gaps** between the new values:\n\n| step | gap after equalisation | gap after normalisation |\n|---|---|---|\n| level $0 \\to 1$ | $153 - 25.5 = 127.5$ | $85$ |\n| level $1 \\to 2$ | $229.5 - 153 = 76.5$ | $85$ |\n| level $2 \\to 3$ | $255 - 229.5 = 25.5$ | $85$ |\n\nNormalisation gives every step the same gap, $85$. Equalisation makes each gap $2.55 \\times$ the number of pixels being passed: level 1's crowd of $50$ produces a gap of $2.55 \\times 50 = 127.5$, and level 3's $10$ pixels produce only $25.5$. This is \"a crowded level gets spread out\" turned into numbers.\n\nOne more detail: $E(0) = 25.5$, not $0$. Level 0 counts its own 10 pixels ($C(0) = 10$, so 10% of the image), which puts it 10% of the way up the range. Only the top level is guaranteed to land exactly on an endpoint, because $C$ always reaches $N^2$ there.\n\n> [!IMPORTANT]\n> To apply equalisation, **build the cumulative column, then multiply each entry by $\\frac{N_{\\max}-N_{\\min}}{N^2}$ and add $N_{\\min}$.** Never fit a line through the endpoints, because that gives normalisation."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2258,
+				"cacheRead": 58798,
+				"cacheWrite": 3656,
+				"totalTokens": 64714,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796240850660,
+			"cliContextWindow": 400000,
+			"durationMs": 23027,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6jfsh8_181fd50b"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_018GfAEnnppiMsyMNKPRFMRd",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796240873688,
+			"id": "msg_mx6jfsh8_53aea61c"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_013qPS75C3yv5KyXQ5inEYm4",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "eq-formula",
+						"question": "A different $10 \\times 10$ image uses only the levels $0$–$3$:\n\n| level $p$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| $O(p)$ | $40$ | $10$ | $10$ | $40$ |\n\nIt is equalised into $N_{\\min}=0$, $N_{\\max}=255$. What is $E(1)$?",
+						"options": [
+							{
+								"label": "$127.5$",
+								"value": "a"
+							},
+							{
+								"label": "$85$",
+								"value": "b"
+							},
+							{
+								"label": "$25.5$",
+								"value": "c"
+							},
+							{
+								"label": "$102$",
+								"value": "d"
+							}
+						],
+						"explanation": "$C(1) = 40 + 10 = 50$, so half the image is at or below level 1. Then\n$$E(1) = \\frac{255 - 0}{100} \\times 50 + 0 = 127.5.$$\n\n- $85$ is the straight line through the endpoints, which is normalisation: $\\tfrac13 \\times 255$. It ignores the bar heights.\n- $25.5 = 2.55 \\times O(1)$ uses only the pixels **at** level 1 and leaves out the 40 below it.\n- $102 = 2.55 \\times 40$ counts only the pixels **below** level 1. The cumulative sum includes level $p$ itself.\n\nNotice that level 1 here holds only 10 pixels but still lands in the middle, because the 40 pixels at level 0 come before it. The big crowd at level 0 pushes everything above it far up the range.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796240873691,
+			"cliContextWindow": 400000,
+			"durationMs": 14,
+			"thinkingLevel": "medium",
+			"id": "msg_mx6jfsh8_13f7596e"
 		}
 	],
 	"version": 2,
@@ -4895,6 +5069,30 @@
 					"outputTokens": 2400,
 					"cacheReadTokens": 21311,
 					"cacheWriteTokens": 39235,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "05394870-f23e-4c69-9ca8-4105a97b0a2f",
+			"messageId": "msg_mx6jfsh8_181fd50b",
+			"at": "2026-12-02T19:47:53.722Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2258,
+					"cacheReadTokens": 58798,
+					"cacheWriteTokens": 3656,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
