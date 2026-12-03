@@ -2,7 +2,7 @@
 	"id": "chat_mx69sbhi_c71b627b",
 	"title": "Point Operators",
 	"createdAt": "2026-12-02T15:17:42.054Z",
-	"updatedAt": "2026-12-03T18:18:14.809Z",
+	"updatedAt": "2026-12-03T18:19:40.431Z",
 	"messages": [
 		{
 			"id": "msg_mx69sbnb_6bdce337",
@@ -5107,6 +5107,180 @@
 			"durationMs": 11823,
 			"thinkingLevel": "medium",
 			"id": "msg_mx7vocrd_8371cdaf"
+		},
+		{
+			"id": "msg_mx7vpr7f_68cf09e7",
+			"role": "toolResult",
+			"toolCallId": "toolu_01YN4w4PaD6Sz7y5dCZovWER",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":1,\"label\":\"Only A\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100,\"thinking\":\"Only A as normalisation stretches histogram apart while equalisation merges values together\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "You have two processed images, and the originals are deleted:\n- **Image A** was normalised from $100$–$200$ to $0$–$255$, and you still know $k = 2.55,\\ l = -255$.\n- **Image B** was histogram-equalised to $0$–$255$, with rounding.\n\nFrom the processed images alone, which originals can you recover exactly?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Only A"
+					},
+					{
+						"index": 2,
+						"label": "Neither A nor B"
+					},
+					{
+						"index": 3,
+						"label": "Both A and B"
+					},
+					{
+						"index": 4,
+						"label": "Only B"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Only A",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"thinking": "Only A as normalisation stretches histogram apart while equalisation merges values together",
+				"answeredAt": "2026-12-03T18:19:20.170Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "A is a straight line with a known $k$ and $l$. Run it backwards, $O = (N - l)/k$, and every pixel comes back. B can't be undone: levels that rounded to the same value have merged, and nothing in the output says which old level each of those pixels came from.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1796321960187
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_012wXtvt9E2wVRfyf6ZYFWM9",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct, and your reason is right too: normalisation stretches the histogram, and equalisation can merge levels together. (Before your prediction I meant to say: in the last check, levels 3 and 4 differ by less than one output level, so both round to $7$. That merging is what decides this question.)\n\n## Why normalisation can be undone\n\nNormalisation is $N = kO + l$ with one fixed $k$ and $l$. A straight line with $k \\neq 0$ never sends two different inputs to the same output, so you can run it backwards:\n$$O = \\frac{N - l}{k}$$\nFor image A, a pixel of $127.5$ gives $(127.5 + 255)/2.55 = 150$, the original value. Every pixel works the same way. This is what the lecturer meant by \"if you know the scalar and the constant, you can totally recover the original image\".\n\nOne condition applies. It only works if nothing was destroyed along the way: no clipping, and no squeezing a wide range into fewer integer levels (that is, $k < 1$ with rounding). Stretching $100$–$200$ to $0$–$255$ does neither of these.\n\n## Why equalisation can't be undone\n\nThere are two separate reasons:\n\n1. **Merged levels are many-to-one.** In the last example, old levels 3 and 4 both became $7$. Given a $7$, nothing tells you whether it was a $3$ or a $4$. An operation that sends two inputs to one output can never be reversed.\n2. **The mapping isn't a fixed formula.** $E(p)$ was built from **this image's own histogram**. To reverse it you would need that histogram, and it belongs to the original you no longer have. With normalisation, two numbers ($k$, $l$) describe the whole mapping.\n\nHence the lecturer's practical rule: **if you'll need the original, save a copy before equalising.**\n\n## How the two compare (slide p. 12)\n\n| | intensity normalisation | histogram equalisation |\n|---|---|---|\n| mapping | straight line, $N_{\\min} + \\frac{p - O_{\\min}}{O_{\\max}-O_{\\min}}\\times$width | curve built from the cumulative histogram, $N_{\\min} + \\frac{C(p)}{N^2}\\times$width |\n| histogram shape | kept, only stretched | flattened on average |\n| gaps between levels | all multiplied by the same $k$, so grey levels \"weigh the same\" | proportional to pixel count, so grey levels \"have different weights\" |\n| invertible? | yes, given $k, l$ and no clipping | no |\n| used for | routinely, every time you load an image, and for display (`imagesc`) | display only, \"aimed for human vision\" |\n\nThat last row is the lecturer's conclusion. Equalisation is for **looking at** an image so you can see what's in it. You normally don't put it inside a computer vision algorithm, because it distorts the values in an image-dependent, irreversible way.\n\n### How the exam may ask about it\nThe lecturer said a question might give you a poorly visible image and ask how you'd improve it. \"Histogram equalisation\" alone won't get good marks. A full answer gives:\n- **the purpose:** spread the crowded grey levels so that every display level carries an equal share of pixels, for human viewing;\n- **the derivation:** order is kept, so the count $\\le p$ before equals the count $\\le E(p)$ after; that count equals the area of the flat target, $\\frac{N^2}{N_{\\max}-N_{\\min}}(E(p)-N_{\\min})$; solve for $E(p)$;\n- **the formula:** $E(p) = \\frac{N_{\\max}-N_{\\min}}{N^2}\\sum_{l=0}^{p}O(l) + N_{\\min}$;\n- **the caveat:** it isn't invertible, so keep the original."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2000,
+				"cacheRead": 68248,
+				"cacheWrite": 1191,
+				"totalTokens": 71441,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796321960206,
+			"cliContextWindow": 400000,
+			"durationMs": 20209,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7vq6tq_562df50a"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_012wXtvt9E2wVRfyf6ZYFWM9",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796321980416,
+			"id": "msg_mx7vq6tq_a4690ad8"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01W3Gvqt1AA4LDqJJCgi1TpG",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "norm-vs-eq",
+						"question": "You are building a vision pipeline that measures how bright cells are under a microscope, and you also want to look at the images on screen. Which choice follows the lecture's advice?",
+						"options": [
+							{
+								"label": "Normalise the images for the measurement pipeline; equalise a separate copy only for viewing",
+								"value": "a"
+							},
+							{
+								"label": "Equalise the images for the measurement pipeline, since it uses the display levels most efficiently",
+								"value": "b"
+							},
+							{
+								"label": "Equalise for both, since you can undo it later using the target range $N_{\\min}, N_{\\max}$",
+								"value": "c"
+							},
+							{
+								"label": "Normalise for viewing only, since normalisation changes the histogram shape and distorts measurements",
+								"value": "d"
+							}
+						],
+						"explanation": "Normalisation is a single linear map: it keeps the order and the ratios of gaps, and it can be undone. That makes it safe to use routinely before an algorithm. Equalisation spreads levels apart by amounts that depend on this image's own histogram, so brightness comparisons get distorted, and merged levels can't be recovered. Use it on a copy for human viewing.\n\n- \"Uses display levels efficiently\" is a reason to use equalisation for **viewing**, not for measurement.\n- The target range alone doesn't reverse equalisation. You'd need the original histogram, and merged levels are lost anyway.\n- Normalisation **keeps** the histogram shape. Equalisation is the one that changes it.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796321980420,
+			"cliContextWindow": 400000,
+			"durationMs": 8,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7vq6tq_e2149d50"
 		}
 	],
 	"version": 2,
@@ -5833,6 +6007,30 @@
 					"outputTokens": 979,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 68248,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "6637f591-51c2-4f07-bcc1-c1626407c842",
+			"messageId": "msg_mx7vq6tq_562df50a",
+			"at": "2026-12-03T18:19:40.443Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2000,
+					"cacheReadTokens": 68248,
+					"cacheWriteTokens": 1191,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
