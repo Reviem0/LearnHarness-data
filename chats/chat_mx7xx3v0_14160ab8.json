@@ -1,0 +1,590 @@
+{
+	"id": "chat_mx7xx3v0_14160ab8",
+	"title": "Group Operators",
+	"createdAt": "2026-12-03T19:21:02.412Z",
+	"updatedAt": "2026-12-03T19:22:17.072Z",
+	"messages": [
+		{
+			"id": "msg_mx7xx3x7_c16ade7d",
+			"role": "user",
+			"content": "`C:\\Users\\iftee\\Downloads\\COMP3204_Lecture_5.pdf`Using the following lecture and captions. Teach me this lecture. Assume i have no prior knowledge about the topic outside of our other lectures found in the graph.\n`C:\\Users\\iftee\\Desktop\\caption.txt`",
+			"timestamp": 1796325662491
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01TnHXdLsgMK3EXE8PdjV72r",
+					"name": "read",
+					"arguments": {
+						"path": "C:\\Users\\iftee\\Desktop\\caption.txt"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 322,
+				"cacheRead": 0,
+				"cacheWrite": 13025,
+				"totalTokens": 13349,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325662503,
+			"cliContextWindow": 400000,
+			"durationMs": 5222,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_b6a4d365"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01TnHXdLsgMK3EXE8PdjV72r",
+			"toolName": "read",
+			"content": [
+				{
+					"type": "text",
+					"text": "Yeah. Okay. So.\r\n0:03\r\nI see that. Yes.\r\n0:12\r\nThat's what I do. I know, I know.\r\n0:17\r\nDo you know what to expect? I don't.\r\n0:25\r\nKnow. What are you going to do? Yes. What are you going to do?\r\n0:35\r\nIt's just a point. I just want to say. So I spent the whole of my last lecture.\r\n0:41\r\nSo it's my favourite part. About people who might volunteer as well.\r\n0:46\r\nDoes that mean that. I got it this night? Oh, no.\r\n0:59\r\nOh. It's after. The material.\r\n1:07\r\nDespite. The. Fact that it's none of these things.\r\n1:11\r\nThat. I need to write the picture of.\r\n1:26\r\nWhat's the matter? Can you.\r\n1:31\r\nBe quiet. No, I probably shouldn't be, though.\r\n1:43\r\nI was the only one. Who loved.\r\n1:53\r\nNow everybody is like, yeah, that's.\r\n1:58\r\nRight. I was just. Like, oh.\r\n2:11\r\nYeah. So what are the scales? Scale of weight.\r\n2:21\r\nOkay. Um, great. Um. Good afternoon everyone.\r\n2:28\r\nLet's get started. Uh, okay. Let's let's continue our discussion on new approaches.\r\n2:32\r\nUh, so here the, uh, measurement code is 399177. Okay.\r\n2:40\r\nSo before we go to the content of the, uh, mode of this lecture,\r\n2:45\r\nwe I want to quickly mention something about exam format because some student emailed me about the email format.\r\n2:49\r\nSome. So next. Next week I think I'll give you the revision lecture.\r\n2:56\r\nI'll give the usual lecture. During the lecture, I'll give you the details about exam format, exam questions and stuff.\r\n3:00\r\nOkay. Uh, but, uh, the important thing I want to highlight is, uh, all the exam questions will come from the module lectures.\r\n3:06\r\nOkay. So it's basically the content that we covered.\r\n3:17\r\nSo during the lecture we'll give you very, very specific guideline and suggestions on the areas you may need to revise and things.\r\n3:20\r\nSo I will give you the rough exam questions.\r\n3:32\r\nOkay. But the question is are pretty general. That's also, you know, the format we used in the final exam.\r\n3:36\r\nSo we will give you four four exam questions. Two questions will come from me.\r\n3:41\r\nUh. And the other two questions will come from hands down.\r\n3:46\r\nUh, uh, you know, the second part of the module, Um, so the two questions for me and two questions on campaign level, quite general.\r\n3:50\r\nOkay. Basically, like your, uh, will give you more details on kind of how we will ask you the questions.\r\n4:04\r\nIt's very clear. Okay. If you, you know, do these questions about, uh, you would do well in your final exam.\r\n4:11\r\nOkay. So don't worry. I told you, unless you don't care.\r\n4:20\r\nYou know, if you don't care, if you don't want to, you know, have good marks or something, it's totally fine.\r\n4:25\r\nAnd you do, of course, as well, if you kind of revise your model.\r\n4:31\r\nWell, uh, there should be no problem for you to pass them.\r\n4:35\r\nOkay. Um, uh, the formula will be, uh, closed book written exam.\r\n4:38\r\nSo that means you need to write a lot. Sometimes you need to write lots of things in detail.\r\n4:46\r\nSomething like that. Okay. It's not Competency. Is that all right?\r\n4:52\r\nUm, yeah. That's, uh, something for the exam question.\r\n4:57\r\nIt's just, uh, when I came here for this lecture, I quickly share how someone emailed me.\r\n5:02\r\nOkay, maybe I should mention it here. All right. Um, okay.\r\n5:08\r\nSo before we go to today's, uh, uh, this lecture content, uh, I want to show you some demos that, you know, we have Matlab demos, right?\r\n5:14\r\nUh, and you don't need to install Matlab because, uh, you know, if you want to find a lab a lot, uh, of course, install Matlab on your own laptop.\r\n5:24\r\nIt's easier, but otherwise you can use online Matlab to check the demos.\r\n5:34\r\nRight. Okay. Okay.\r\n5:40\r\nHere I upload the whole demo files here.\r\n5:52\r\nOkay, then you can select the specific ones for every lecture we have.\r\n5:56\r\nSo the first part is the module. So for example we uh for the lecture three we talk about the sampling right.\r\n6:03\r\nAnd if you run it. Then you can see something right.\r\n6:12\r\nThis is the original image. That's the three questions we got using the 2D discrete Fourier transform.\r\n6:22\r\nRight. Yeah. So as I mentioned uh to show this uh three coefficients we use the point operator called logarithm.\r\n6:33\r\nRight. Yeah. Otherwise if you didn't use the logarithm you will see the frequency.\r\n6:47\r\nIt looked like. Only the centre area is very bright. The other area is like totally dark because the value is very large.\r\n6:52\r\nThere are some of them. Okay. And then you can also show the magnitude of change and the face of the flames.\r\n7:00\r\nUm. Okay. So this one, if you rotate the image look like this.\r\n7:15\r\nYou can also show different versions. You can see, uh, the, uh, method fluctuations.\r\n7:21\r\nAfter the rotation it's like also rotating. Yeah.\r\n7:28\r\nMhm. So this is one image. This is a uh the shift the content and the information on the image.\r\n7:33\r\nFor example the this part the bottom some left right to the left.\r\n7:41\r\nSometimes that shifted in the image. Afterwards we show the coefficients of the image and the image, you can see basically the same.\r\n7:47\r\nRight. So this means Fourier transform is a shift invariant.\r\n7:59\r\nSo it's worked with property. And then for lecture four we just had in the in the morning.\r\n8:03\r\nIt's about port operators right. So for example this is a game image.\r\n8:14\r\nOkay. And this is the histogram of the image.\r\n8:18\r\nHistogram basically shows the you know the number of pixels in the image corresponding to the brightness level like the pixel intensity right.\r\n8:20\r\nIt looks something like this. Um, and then this is the original image.\r\n8:32\r\nThis is a normalised image. We use the normalisation. Right.\r\n8:40\r\nUh, and then this is the normalised image.\r\n8:45\r\nThis is the image obtained by using the histogram equalisation equalised image.\r\n8:49\r\nSo you can see the difference right here. So yeah.\r\n8:55\r\nSo using the histogram selection we want to have the image a little bit better for our imaging system right.\r\n9:02\r\nUm so this is the gamma image. This is a colourful example that we got the better image.\r\n9:12\r\nWe just use a randomly selected one threshold. Okay.\r\n9:20\r\nLet's see if that holding you can change the larger image of binary one okay.\r\n9:24\r\nYeah. That's basically it for uh, the lectures the, the previous two lectures, the demo.\r\n9:31\r\nOkay. For today's lecture I'll show you this later. All right.\r\n9:38\r\nSo you can quickly check, you know, these demos, um, just usually unlike Matlab, it puts this What I think you said in the comment box.\r\n9:43\r\nYou don't need to, you know, pay any money to register Matlab.\r\n9:54\r\nOkay. Okay.\r\n9:59\r\nSo for group operators, uh, we want to, um, process the, uh, get the image by using the group information of the, uh, image pixels.\r\n10:05\r\nOkay. But then individual ones, uh, because we believe the image pixel and pixel around it could give us,\r\n10:20\r\nyou know, much richer information to help us get a better image, something like that.\r\n10:31\r\nMhm. After today's lecture then we will have four lectures left.\r\n10:37\r\nIt's a you know for the first part it modules Basically focus on edge detection.\r\n10:45\r\nThe edge. Normally we will regard it as a low level feature.\r\n10:50\r\nThe edge information that our actual human brain system prefers. We prefer edges if in the given image it doesn't contain clear edge information.\r\n10:55\r\nOur human vision system will help us enhance some areas.\r\n11:04\r\nOkay. Just like, you know, the Mark band or something, right?\r\n11:08\r\nYou create something. So we'll focus on edge features.\r\n11:12\r\nEdge detection techniques using two lectures. And afterwards we'll focus on some object detection techniques to detect the objects inside the image.\r\n11:17\r\nOkay. And then the second part of the module there will be more techniques to extract useful features and stuff.\r\n11:27\r\nAll right. Um, okay. So, uh, for group object has, uh, we will look at some wines That can collect points as a group and then how to apply,\r\n11:35\r\nyou know, the process to that kind of group. Uh, of of pixels.\r\n11:50\r\nUm, there are so many, uh, the number of group operators and also, you know, the individual, uh, the operators, the point operators.\r\n11:55\r\nUh, but because of the, you know, length of our lectures, we can only cover some of them, the basic operators.\r\n12:06\r\nBut the main thing is the the idea. Okay.\r\n12:14\r\nThe idea behind the number, the design of these operators are very, very useful.\r\n12:18\r\nOkay. So with the ideas, if you have a great image, if you have a problem then you may design some more appropriate operations.\r\n12:24\r\nOkay. Uh, to process the image. Okay. Yeah.\r\n12:31\r\nAll right. So firstly, through the group operators, we need a template.\r\n12:36\r\nRight. The template will restrict the the region inside the image that we look at.\r\n12:43\r\nRight? Yeah. Uh, so, for example, if this is a three by three template.\r\n12:51\r\nOkay. It contain weights okay. Inside a three by three template.\r\n12:57\r\nOkay. Sometimes we also call it a kernel.\r\n13:02\r\nOkay. Uh, it's basically, you know, a fixed size template.\r\n13:07\r\nAll right. So in this lecture, when we say the inverse of this, uh, template, it's not, you know, you take the matrix inverse or something.\r\n13:12\r\nSo when we say the inverse of the template is basically we flip the templates horizontally and vertically.\r\n13:20\r\nAll right. So that's when we say oh we take the inverse of the template.\r\n13:27\r\nAll right. We flip corresponding to both directions. You know if for this 2D template sometimes we call it the kernel.\r\n13:32\r\nOkay. If you find people familiar with an unconventional network, something they always say is kernel or something.\r\n13:41\r\nOkay. Um. So you can see if you flip it basically the value here, you know, and here I moved here, the value here.\r\n13:48\r\nMoved here. Right. Yeah. So in your course of one okay.\r\n14:00\r\nYou're asking to use some sample, some kernels, you know, on both images.\r\n14:05\r\nOkay. Um, so, uh.\r\n14:11\r\nYou may need to flip your kernel in some way. Yeah, we'll mention that later, but, uh, for the template, okay.\r\n14:17\r\nIf it's symmetric, if you flip it, it will be the same.\r\n14:26\r\nRight. But you still need to apply that kind of function. But because you don't know, uh.\r\n14:31\r\nWhether, you know, some templates, uh, uh.\r\n14:39\r\nyou know, is symmetric. Note. Maybe, you know, asymmetric ones to make your code and something more general.\r\n14:44\r\nAll right, all right. So the templates. Um, with that we can do the template convolution, the convolution.\r\n14:50\r\nWe also mentioned in, uh, you know some property of the Fourier transform.\r\n14:57\r\nRight. We need to use the convolution to the convolution here. Uh this is a continuous uh definition of the convolution function f and g.\r\n15:02\r\nThis is the convolution operator okay.\r\n15:12\r\nIt is basically the integral integral uh, that that actually goes through the whole values of a function f okay.\r\n15:15\r\nAnd for g is a t minus delta actually a tau t minus tau.\r\n15:25\r\nSo t is fixed to tau go to minus infinity to infinity.\r\n15:31\r\nIt means you actually go through the whole uh values for function f,\r\n15:36\r\nyou also go through the whole values of the function g, but the direction you go is a little bit different, right?\r\n15:45\r\nIt's totally opposite, right. If you go, for example from minus infinity to infinity for function f,\r\n15:50\r\nactually for function g you actually go from uh infinity to minus infinity, something like that.\r\n15:57\r\nRight. That means if we did different sizes we got the template convolution.\r\n16:04\r\nOkay. For example I f I the game image. Uh, so uh w here let's say it's the window okay.\r\n16:09\r\nIt's fixed the region that we will look at inside the image okay.\r\n16:17\r\nAnd then T is the template okay. So that's template convolution the definition.\r\n16:22\r\nYou will see if we do this kind of like uh point multiplication something like that.\r\n16:28\r\nUh we need to actually flip the template okay.\r\n16:36\r\nWe need to flip the template because this implies we need to go through the templates.\r\n16:40\r\nIt's the template ways we go through from the end to, you know, the first right.\r\n16:44\r\nThat's the definition when we do convolution. Okay. So when we do convolution the template is actually flipped around both axis.\r\n16:50\r\nUh for the symmetric one is the same. But in many cases the template itself is not symmetric.\r\n17:00\r\nOkay. Yeah. So in in deep learning deep neural networks you have the template.\r\n17:07\r\nYou have the kernel and the kernel. Uh the weights is learned through training.\r\n17:13\r\nRight. You have the training data set the weights learned from training.\r\n17:19\r\nUm, maybe, uh, in the setting this is called convolution or something, but they just,\r\n17:23\r\nyou know, because the weights and learned automatically so they don't flip the kernel.\r\n17:29\r\nBut according to the definition here, if you do convolution,\r\n17:35\r\nyou need to flip the kernel because the kernel here, the weights inside the kernel are handmade.\r\n17:39\r\nSo we fix the values right. So if you follow the definition of the convolution you need to flip your kernel.\r\n17:45\r\nThat's very important that you need to do in your course one. Okay.\r\n17:52\r\nIf you didn't flip the kernel you actually are implementing a different operator, not a convolution.\r\n17:56\r\nYou will lose a max. Okay. Speaking that thing you cross one you don't.\r\n18:02\r\nYou're not allowed to use the builtin functions okay.\r\n18:09\r\nIs that for the arithmetic like addition minus uh, division and multiplication stuff you can use.\r\n18:12\r\nBut for example for the functions like flip, okay, or padding and stuff, you need to do it yourself.\r\n18:21\r\nAll right. It's not hard at all. It's pretty straightforward. But you need to call it yourself.\r\n18:28\r\nAll right. Uh okay. Let's see some example for template convolution.\r\n18:33\r\nThe number we it will actually go through all the regions and we get the image okay.\r\n18:39\r\nSuppose for this value we want to do the convolution using this template okay.\r\n18:49\r\nYou choose the region with the same size of the template okay you do pointwise multiplication.\r\n18:54\r\nBut before you do that you need to flip your template okay.\r\n19:02\r\nSo for example is 48 times one is 41 times two.\r\n19:06\r\nBasically you flip the template and then do point multiplication.\r\n19:11\r\nYou got the value uh here okay.\r\n19:15\r\nFor the convolution process. All right. And then you will do it in the rest manner for all.\r\n19:19\r\nUh, you go through the whole image. Okay.\r\n19:25\r\nAnd then for the border area, of course there's no value because if you open up 43 by three template here, you will actually calculate the value here.\r\n19:27\r\nRight. So for the border. Okay, it becomes empty here.\r\n19:36\r\nSo that means the size of the result. The result image is smaller compared to the original image.\r\n19:42\r\nOkay. Yeah, but we have some way to make it the same.\r\n19:52\r\nOkay. We'll talk about that later. All right. So the key point here is that when you do template convolution,\r\n19:56\r\nyou need to flip your template and then do the convolution kind of 0.1 multiplication okay.\r\n20:03\r\nIn the rest manner. All right. Okay.\r\n20:11\r\nHere's one example. The number. This is the template okay.\r\n20:15\r\nYou do template convolution. What you do is like uh for the border of course there's no value.\r\n20:20\r\nAll right. Uh, then you will do it in a rest manner.\r\n20:26\r\nOkay. So that's the results that you got using left hand given template.\r\n20:38\r\nAll right. Suppose you have another template. You do template conversion again.\r\n20:43\r\nOkay. The board area. There's no value. Okay. Uh.\r\n20:49\r\nOkay. That's the conversion result. You got using that tonight, uh, template.\r\n21:04\r\nAll right. So, uh, actually what you've done is if you template, uh, the weights of it is selected very well, it can achieve many things.\r\n21:11\r\nOkay. For example, find edges in your given image or something that we will talk about in the next lecture about edge detection.\r\n21:23\r\nUh, so here it's like we actually got some edge information, you know, through the convolution process.\r\n21:31\r\nOkay. We'll mention a little bit more next time.\r\n21:39\r\nSo you see the template the convolution this kind of things right.\r\n21:43\r\nOne thing important is when you do convolution you flip the kernel. The other thing is like the weights okay.\r\n21:52\r\nInside the template it's very very important. Okay. The weights are important.\r\n21:58\r\nAnd the weights here um, we talk about handcrafted is like we design, uh, we set, you know, the weights for the templates.\r\n22:02\r\nOkay. But if the weights are decided by training in the neural networks, okay,\r\n22:14\r\nit may help you to get a better result or something, but you see the difference.\r\n22:24\r\nOkay. If you use neural network to learn the weights of your template.\r\n22:31\r\nUh. One limitation is, is not understandable.\r\n22:36\r\nIt's not interpretable. Something that we don't know. You know, the role, the template play or something.\r\n22:42\r\nWe just know it can help you to get good results. Right? But for the handmade.\r\n22:49\r\nWays for the template we can design, you know, the template based on our needs.\r\n22:57\r\nWhen you want to find the edges in the image, we will define the template.\r\n23:05\r\nIn that way we will smooth the image. We'll define the template in that way.\r\n23:11\r\nSomething in this way or something like that. Okay. So the ways are very important. Okay.\r\n23:15\r\nSo basically the process we just say we can also um regarded as a weighted sum okay a weighted sum of um The others in the game image.\r\n23:19\r\nOkay. In the rest manner. All right. So the weights are very important.\r\n23:35\r\nOkay. Let's see how can we define, you know, the weights, meaningful ways.\r\n23:39\r\nUm, uh, based on our needs. Okay.\r\n23:44\r\nUh, so, for example, starting from the easiest case.\r\n23:50\r\nAll right. If we said all the way to the same, it's also, uh, normalised so that all the weights.\r\n23:54\r\nSum up together is one. Okay. We normalise it. Uh, if we set all the weights in the template, the same.\r\n24:01\r\nIf we follow the template convolution process, it's basically the average right in the fixed, uh, region.\r\n24:12\r\nRight. The number three by three region. Right. Yeah.\r\n24:22\r\nAnd then we've got something like this. Right.\r\n24:26\r\nwe use the average operator. We've got something like this. If you compare to the original image, this becomes smoother.\r\n24:31\r\nIt actually seems like some noise or something is removed, right?\r\n24:39\r\nYeah. So this average operator is very straightforward, very simple.\r\n24:46\r\nUm, it's actually helped to.\r\n24:50\r\nMake the older image smoother. Okay.\r\n24:57\r\nIn that way, actually, you know, this average operator actually can help to remove the high frequency information in the image.\r\n25:01\r\nRight. We can also say this is a smoothing operator, something like that.\r\n25:10\r\nOkay. You can see. Okay. So normally the number in the first lecture two and three we talk about sampling right.\r\n25:14\r\nIf the frequency information in the given image is pretty high, if you want to use a smaller version to Interrupting an image.\r\n25:22\r\nBefore you do that, you can use a low pass filter to make to remove or you know, the high frequency information to get a smoother image.\r\n25:31\r\nAnd then you can use a smaller size representative. Okay.\r\n25:39\r\nThat's so like the one of the easiest low pass filter that you can use to smooth the image and remove some high frequency information.\r\n25:43\r\nOkay. Um, of course you can leave a different size for your template.\r\n25:52\r\nYou can use three by three, five by five, seven by seven, something like that.\r\n26:00\r\nRight. You can try which size. Maybe it's best for your case, right?\r\n26:04\r\nYeah. Uh, some example here.\r\n26:10\r\nIf you different size, uh, for the average operator, you got something like that.\r\n26:14\r\nOf course, if the size of the template is larger, uh, the result you got is smoother and the border may be wider.\r\n26:20\r\nSomething like that, right? Yeah. So, uh, another very, very popular, uh, smoothing operator is Gaussian operator.\r\n26:28\r\nOkay. Gaussian operator is also a low pass filter. It can help to remove the high frequency information requirements as well.\r\n26:41\r\nUm, so for the Gaussian operator is generated using the Gaussian function.\r\n26:47\r\nSo we know this is a Gaussian function for a 2D case.\r\n26:53\r\nOkay. So x y you can say it's the location of the pixel like that or the location of the weights in your template okay.\r\n26:57\r\nYou can use this function to generate your template. Okay.\r\n27:07\r\nUm so you can also, you know, specify uh, different window size with different uh, uh, standard deviation sigma here.\r\n27:12\r\nAll right. Yeah. So for example, if we fix the window size to five by five.\r\n27:21\r\nThe junction operator we get using this function is this okay.\r\n27:28\r\nYou can see in the sensor the weight is larger and away from the centre.\r\n27:35\r\nThe way is smaller. Is something like that okay. Yeah.\r\n27:41\r\nThat's the um Gaussian low pass filter. Okay.\r\n27:45\r\nUh, that's a result we got using the Gaussian operator with different size.\r\n27:50\r\nOkay. Of course if you use a larger size with Gaussian template so your result is smoother okay.\r\n28:00\r\nBut the border area is also larger. Something like that okay. Yeah.\r\n28:07\r\nPretty straightforward.\r\n28:11\r\nIf you make some comparison between the average operator and the Gaussian average operator you can see okay, the difference uh,\r\n28:11\r\nvisually the Gaussian operator gives some better result because if you remove the noise, something like that.\r\n28:20\r\nBut at the same time the details is capped a little bit better than just using the average operator, right?\r\n28:27\r\nSeems like okay in the template, if you use different weights in your template for template convolution, it can get different results.\r\n28:32\r\nOkay. So the weights in your templates are very very important. Okay. Yeah.\r\n28:42\r\nSo deep learning is so powerful. It's because through learning it can learn really really useful weights for the template for your kernel.\r\n28:46\r\nAll right. Yeah. Uh, okay.\r\n28:55\r\nSo we also, um, mentioned the border.\r\n29:01\r\nOkay. We directly follow the template convolution. The border area is empty, right.\r\n29:06\r\nBut sometimes we want to have the result image the same with the same size as the original image.\r\n29:11\r\nSo we can do something. Firstly, um, if you don't care about the border, we can just set the border area right to zero or some other values,\r\n29:19\r\nor we can do some, um, using this stretch edge that called padding on the original image.\r\n29:29\r\nSo the padding, basically you enlarge your original image a bit, okay.\r\n29:37\r\nAnd the border area so that after the template convolution you go a smaller size, but the smaller size is the same as the original image size.\r\n29:42\r\nOkay. Because when you do the template convolution you enlarge your original image will be okay.\r\n29:52\r\nUm, so to do padding different ways, you can then just use the constant boundary condition.\r\n29:59\r\nYou basically, you know, you set all the um, extended area, the pixel values the same.\r\n30:06\r\nOr you can use some other ways, then apply the symmetric technique or periodic or cyclic way okay.\r\n30:12\r\nSo for the theoretical cyclic So for example, when we do, um, use the, um.\r\n30:22\r\nYeah, we'll talk about that. Okay. For the if you use transfer transfer I'll mention that later.\r\n30:31\r\nIf you use Fourier transform, it actually implicitly uses a periodic boundary condition to do the padding so that\r\n30:37\r\nyou got the result after the convolution the same size as the original image.\r\n30:44\r\nOkay. Uh all right. Yeah. There's some techniques.\r\n30:50\r\nOkay. So for example, if I ask you in the final exam how your, um, uh, how the, the border condition affects your, your result or something, right.\r\n30:54\r\nYou may consider these kind of conditions, okay. If you, you know, use padding.\r\n31:07\r\nIf you didn't use padding, the size of the image is a, you know, the difference compared to the original image.\r\n31:12\r\nSomething like that. Okay. Um, Now let's go back to the Fourier transform again.\r\n31:19\r\nYeah, we mentioned a lot about free time because it's indeed pretty useful. Uh, because, you know, it's linked to convolution.\r\n31:26\r\nOkay. So for template convolution we know following the uh definition.\r\n31:33\r\nRight. We can do a rest manner in the original image, you know, patch by patch.\r\n31:42\r\nRight. And then flip the template and then do point line multiplication.\r\n31:47\r\nBut it's very very slow basically. So we can use the Fourier transform speed up okay.\r\n31:53\r\nWhat it is it's like for example this is the convolution between the given image p and the temperature t okay.\r\n31:59\r\nSo if we use follow the um definition we just saw is like in the rest manner.\r\n32:09\r\nIt's very time consuming. But for the Fourier transform.\r\n32:19\r\nOkay. What we can do is like for the image p, we do the first transfer of image p.\r\n32:27\r\nAnd for the template we do the Fourier transform on the template okay.\r\n32:34\r\nAnd then we just do the pointwise multiplication okay.\r\n32:40\r\nWhich is the point in between the two uh all coefficients of the image and the template.\r\n32:45\r\nAll right. And then we do inverse Fourier transform.\r\n32:52\r\nAnd then that's the the result of the. Convolution okay.\r\n32:59\r\nSo you see the difference here. If you use template convolution okay.\r\n33:07\r\nYou need to, you know follow the concept to it in the rest manner and something.\r\n33:11\r\nBut if you use Fourier transform it pretty straightforward. Okay.\r\n33:18\r\nBasically we just do the Fourier transform on the template and the image and then pointwise multiplication between the three coefficients of them.\r\n33:22\r\nAnd then take the inverse Fourier transform. You got the result.\r\n33:29\r\nOkay. So we know the we transform the causes.\r\n33:33\r\nAnd then if we say n is the number of pixels in the image okay.\r\n33:38\r\nUh, so basically the whole uh, course is also the analogue size.\r\n33:43\r\nOkay. But if the original if you use follow the original way, it will be and uh, times the, uh, the template size.\r\n33:52\r\nOkay. The image size times the time size. Okay. It will be much larger compared to n log because the log of the size is.\r\n34:10\r\nquite small. Okay, so, uh, here you can do some derivation.\r\n34:20\r\nOkay. You can see the details in the book. You can do some quickly do some derivation if you.\r\n34:25\r\nFor example, your template size is larger than seven by seven. Then the transform is a is larger earthquake.\r\n34:31\r\nAll right. And also uh, if the image size is very large okay.\r\n34:39\r\nIt's also will affect the, uh, efficiency.\r\n34:46\r\nOkay. So here um, when we do the Fourier transform on the template,\r\n34:51\r\nwe need to do some padding on the template so that the template size is the same as the image, so that you can do point wise multiplication okay.\r\n34:57\r\nThat's something you also need to do. Uh any questions so far.\r\n35:04\r\nOkay. Maybe it's useful to remember this way right.\r\n35:12\r\nTo do. Complex convolution using the Fourier transform.\r\n35:17\r\nYou don't need to remember the details of transform. You just need to know.\r\n35:22\r\nOkay. If you want to transform to do convolution, you can, you know,\r\n35:25\r\ndo Fourier transform on both the image and the template and then pointwise the three positions and then take the image.\r\n35:30\r\nOkay. Um this is one example here.\r\n35:37\r\nThis is the image. This is the template palette okay. With the same size as the original image.\r\n35:42\r\nNow you can take the Fourier transform on the image and take the transform on the palette template.\r\n35:47\r\nAnd then do possible multiplication between the three coefficients of the two.\r\n35:54\r\nYou got this. And then take the inverse. You got the result.\r\n35:59\r\nThat's the um convolution without using the free transform.\r\n36:02\r\nOkay. Uh, so uh, here you can see we didn't flip the kernel.\r\n36:07\r\nWe didn't flip the template. Okay. So the Fourier transform actually implicitly does that.\r\n36:17\r\nOkay. And the size of the result is the same as the given image.\r\n36:23\r\nOkay. The full transform also implicitly uses periodic boundary condition.\r\n36:28\r\nOkay. So that the result is inside the image. All right. Um, okay.\r\n36:33\r\nThat's basically the, uh, operators we look at.\r\n36:40\r\nUh, it's like using the template. If you've got a good values, good voice for your template, then you can just do the template convolution.\r\n36:45\r\nThe, you know, all the image, um, that actually uh, will process the image, the information.\r\n36:54\r\nRight. Group by group. Okay. Uh, there are also many other Google says here we just mentioned some that, you know, very effective ones.\r\n37:08\r\nUh, well, it's, you know, your own interest to see how deep you can you want to go.\r\n37:21\r\nAll right. So, uh, one group is, uh, here is, uh, called the median filter.\r\n37:27\r\nOkay. So the median filter device is forward. Basically, you just need to fix the size of the template, okay?\r\n37:34\r\nYou fix the size of the samples. You look at the size error in the image.\r\n37:41\r\nOkay. In the rest of the manner. Okay.\r\n37:49\r\nSo for example, if you say your diffusion size is three by three, you look at the three by three area in your image,\r\n37:51\r\nand then you look at all the pixel values within that three by three window.\r\n38:01\r\nOkay. You just order these values and then take the value in the middle as the result.\r\n38:09\r\nOkay, so median filter. Basically you take the window size okay.\r\n38:19\r\nSource the pixel values in that window size and then take the median value.\r\n38:26\r\nAnd the result that's you know the name come from. Um so from this you can see.\r\n38:32\r\nIf you know the values the largest values and the smallest values.\r\n38:43\r\nRight. So that means if there's a noise in your given image, the noise could be either very large, very small or something like that.\r\n38:49\r\nIf you use this kind of filter, it will be it will be very effective because it's ignored.\r\n38:59\r\nThe large value, the small value, something like that.\r\n39:05\r\nRight. It's not like the averaging operator if you use average operator.\r\n39:10\r\nIt will give some weights. Right? To every pixel values in that window.\r\n39:14\r\nRight. But for me diffusion is ignore these values. Right.\r\n39:20\r\nThe largest and smallest values. Right. So that means it's very effective for a specific noise code.\r\n39:23\r\nThen salt and pepper noise. The salt and pepper noise.\r\n39:31\r\nSolid white. Okay.\r\n39:35\r\nThe pepper is black. Normally we say the white is you know the value.\r\n39:38\r\nThe pixel take the largest value in your, uh, intensity range.\r\n39:43\r\nUh, the pepper is black, which says pepper. Basically, the pixel takes the smallest value in your intensity range.\r\n39:49\r\nSo if your image annoys by the salt and pepper noise corrupted by salt and pepper noise using the medium filter, it can be very, very effective.\r\n39:57\r\nAll right. Yeah. Uh, okay.\r\n40:06\r\nThere are many other, Um, ways to design your, uh, your filter, the templates.\r\n40:10\r\nBut, um, two main, um, important ways is like you either use the.\r\n40:17\r\nValue right intensity information on the pixel values, or you can also use the distance right between the value,\r\n40:28\r\nthe the position of the value you care and its neighbour.\r\n40:38\r\nYou also, you know, for example, for the um, the Gaussian filter.\r\n40:43\r\nRight. The Gaussian template is the weights away from the centre of the template.\r\n40:47\r\nYou the weight is smaller, right. So that means they actually care about the distance right, of the pixels.\r\n40:55\r\nUh, to the sensor, I mean, to the, the pixel and neighbours actually carry, you know, use the decent information, right?\r\n41:06\r\nIf the number for one you want to calculate the value for this.\r\n41:17\r\nOkay. If the information you use for its neighbour pixel, if that is away from it you use a smaller weight, something like that.\r\n41:22\r\nThat's always what you see in the Gaussian filter, right?\r\n41:34\r\nWe can use that information as well in our design. Basically the template convolution or something is weighted sum right.\r\n41:38\r\nSo for example how to define the weights. Here is the key right.\r\n41:45\r\nSo the non-local mean uh they define the ways.\r\n41:49\r\nIt's like they use the quite symmetric Gaussian function. Right.\r\n41:53\r\nBut here they use the um so for number if they want to calculate the pixel value here.\r\n41:57\r\nAll right. So the kernel small group get a small group of its neighbour pixel, right?\r\n42:04\r\nThey take the average of them and then use the difference of the two averages in that way to define the weights.\r\n42:10\r\nOkay. For its neighbour pixel Q here, right?\r\n42:20\r\nFor every neighbour pixel you calculate the mean, you collect the mean around that pixel and then use this way to calculate weights.\r\n42:24\r\nRight. This is the non-local mean okay. Of course you can also directly use the value.\r\n42:31\r\nYou don't need to use the mean of these pixels.\r\n42:37\r\nYou can also try how good it is.\r\n42:42\r\nBut if it's not good you can use the mean. Let's see if the result can be improved in some way.\r\n42:46\r\nOf course, if you use the mean, the cost is higher, right?\r\n42:52\r\nBut it may give you better results. So sometimes you need to try for your for your case.\r\n42:56\r\nAll right. Um let's learn local mean.\r\n43:00\r\nYou can see it's very, very good to remove noise or something and keep the details.\r\n43:05\r\nBut of course the competition is high. You can also, um, uh, make some comparison between the different way.\r\n43:09\r\nThis is the one you've got using the average operator. Use the median.\r\n43:18\r\nOkay. Gaussian smooth. Something non-local mean something.\r\n43:22\r\nSo far, I think, uh, you know, between these kind of techniques. And that document can give you very, very good results.\r\n43:26\r\nAll right. Um, you can also consider the number, the non-local mean.\r\n43:32\r\nThey design the weights, right. They use the, um, basically the average value of the set, the pixel and also the pixel near the sensor pixel.\r\n43:38\r\nThis neighbour basically uses the value okay to carry the weights.\r\n43:50\r\nOkay. Um, you can also consider both.\r\n43:55\r\nYou can also consider using the value of the centre pixel and its neighbour.\r\n44:02\r\nOkay. You can also consider the distance between the.\r\n44:10\r\nAll right and this way to calculate the weights to do the weighted sum.\r\n44:15\r\nOkay. The weights actually are the one for in your in your template. All right.\r\n44:20\r\nSomething that of course even this way the weights in your template is not fixed.\r\n44:24\r\nOkay. It's actually for every you know window you calculate the weights for every when you calculate the weighted sum.\r\n44:29\r\nThis is the main idea. All right. To use in the as a group operator.\r\n44:37\r\nOkay. So the values the distance and I mean other things to help you to design some very effective group of features.\r\n44:43\r\nAll right. All right. So the thing is, um, um, the extension of the median filter, the non-local mean, uh, by natural features and things.\r\n44:54\r\nIt's just for you to, um, to think normally.\r\n45:06\r\nWhat kind of way? That we can use. Information we can use to design your group.\r\n45:11\r\nOperator. Okay, but the details, if you're not interesting, you don't need to, uh, you know, remember the details.\r\n45:16\r\nBut, uh, the important thing is like, um, in the template, okay?\r\n45:23\r\nThe weights affect the effectiveness of the template.\r\n45:28\r\nOkay. Um, and we will, you know, continue to learn how what kind of template we can, uh, design so that it can achieve different tasks.\r\n45:33\r\nAll right. So, um, this time we will see how can we design some templates so that it can help detect edges.\r\n45:46\r\nBefore we go, uh, I'll quickly show you some.\r\n45:56\r\nResult. It's pretty straightforward.\r\n46:03\r\nI want to show you the result. And. For today's lecture remember this lecture five.\r\n46:09\r\nRight. So if you run it. You see this original image.\r\n46:18\r\nThis is the result after applying the average operation size is a nine by nine.\r\n46:27\r\nThis is a noisy image after applying the nine by nine operator.\r\n46:35\r\nYou can see indeed it can remove some noise in that image, right?\r\n46:40\r\nThis is the result using larger capital size 15 by 15 2021.\r\n46:48\r\nIt becomes smaller smoother if you use larger templates. Right.\r\n46:55\r\nOkay. This is the result using the Fourier transform to help you to do the template convolution.\r\n47:03\r\nOkay. This is the uh after using the Fourier transform for the derived averaging.\r\n47:17\r\nThis is the unitary transform on the Gaussian operator.\r\n47:25\r\nYou can see the result. Okay this is salt and pepper crop data image.\r\n47:30\r\nThis is the result after applying the salt and pepper operator.\r\n47:40\r\nSo it's like the immediate future. All right. You can see it's very very flat.\r\n47:44\r\nOkay. For certain terpenoids the diffuser. This noise is, uh, using the local mean only in the image.\r\n47:48\r\nJust hold it out. The main thing here at the end of the highlight is if you look at the number here.\r\n48:06\r\nThis is a 2.48 seconds. This is 0.079 seconds.\r\n48:12\r\nSo what does it mean. So the first time is quoted by using the thread template convolution.\r\n48:18\r\nRight. So this is the time used for uh by using the Fourier transform.\r\n48:26\r\nSo if I take the full transform can indeed speed up the convolution processor significantly.\r\n48:32\r\nOkay. If the template size is large. All right. So any final questions.\r\n48:38\r\nOkay. Great. Um have that now. See you next time.\r\n48:44\r\nOkay. Yeah.\r\n48:48"
+				}
+			],
+			"details": "Yeah. Okay. So.\r\n0:03\r\nI see that. Yes.\r\n0:12\r\nThat's what I do. I know, I know.\r\n0:17\r\nDo you know what to expect? I don't.\r\n0:25\r\nKnow. What are you going to do? Yes. What are you going to do?\r\n0:35\r\nIt's just a point. I just want to say. So I spent the whole of my last lecture.\r\n0:41\r\nSo it's my favourite part. About people who might volunteer as well.\r\n0:46\r\nDoes that mean that. I got it this night? Oh, no.\r\n0:59\r\nOh. It's after. The material.\r\n1:07\r\nDespite. The. Fact that it's none of these things.\r\n1:11\r\nThat. I need to write the picture of.\r\n1:26\r\nWhat's the matter? Can you.\r\n1:31\r\nBe quiet. No, I probably shouldn't be, though.\r\n1:43\r\nI was the only one. Who loved.\r\n1:53\r\nNow everybody is like, yeah, that's.\r\n1:58\r\nRight. I was just. Like, oh.\r\n2:11\r\nYeah. So what are the scales? Scale of weight.\r\n2:21\r\nOkay. Um, great. Um. Good afternoon everyone.\r\n2:28\r\nLet's get started. Uh, okay. Let's let's continue our discussion on new approaches.\r\n2:32\r\nUh, so here the, uh, measurement code is 399177. Okay.\r\n2:40\r\nSo before we go to the content of the, uh, mode of this lecture,\r\n2:45\r\nwe I want to quickly mention something about exam format because some student emailed me about the email format.\r\n2:49\r\nSome. So next. Next week I think I'll give you the revision lecture.\r\n2:56\r\nI'll give the usual lecture. During the lecture, I'll give you the details about exam format, exam questions and stuff.\r\n3:00\r\nOkay. Uh, but, uh, the important thing I want to highlight is, uh, all the exam questions will come from the module lectures.\r\n3:06\r\nOkay. So it's basically the content that we covered.\r\n3:17\r\nSo during the lecture we'll give you very, very specific guideline and suggestions on the areas you may need to revise and things.\r\n3:20\r\nSo I will give you the rough exam questions.\r\n3:32\r\nOkay. But the question is are pretty general. That's also, you know, the format we used in the final exam.\r\n3:36\r\nSo we will give you four four exam questions. Two questions will come from me.\r\n3:41\r\nUh. And the other two questions will come from hands down.\r\n3:46\r\nUh, uh, you know, the second part of the module, Um, so the two questions for me and two questions on campaign level, quite general.\r\n3:50\r\nOkay. Basically, like your, uh, will give you more details on kind of how we will ask you the questions.\r\n4:04\r\nIt's very clear. Okay. If you, you know, do these questions about, uh, you would do well in your final exam.\r\n4:11\r\nOkay. So don't worry. I told you, unless you don't care.\r\n4:20\r\nYou know, if you don't care, if you don't want to, you know, have good marks or something, it's totally fine.\r\n4:25\r\nAnd you do, of course, as well, if you kind of revise your model.\r\n4:31\r\nWell, uh, there should be no problem for you to pass them.\r\n4:35\r\nOkay. Um, uh, the formula will be, uh, closed book written exam.\r\n4:38\r\nSo that means you need to write a lot. Sometimes you need to write lots of things in detail.\r\n4:46\r\nSomething like that. Okay. It's not Competency. Is that all right?\r\n4:52\r\nUm, yeah. That's, uh, something for the exam question.\r\n4:57\r\nIt's just, uh, when I came here for this lecture, I quickly share how someone emailed me.\r\n5:02\r\nOkay, maybe I should mention it here. All right. Um, okay.\r\n5:08\r\nSo before we go to today's, uh, uh, this lecture content, uh, I want to show you some demos that, you know, we have Matlab demos, right?\r\n5:14\r\nUh, and you don't need to install Matlab because, uh, you know, if you want to find a lab a lot, uh, of course, install Matlab on your own laptop.\r\n5:24\r\nIt's easier, but otherwise you can use online Matlab to check the demos.\r\n5:34\r\nRight. Okay. Okay.\r\n5:40\r\nHere I upload the whole demo files here.\r\n5:52\r\nOkay, then you can select the specific ones for every lecture we have.\r\n5:56\r\nSo the first part is the module. So for example we uh for the lecture three we talk about the sampling right.\r\n6:03\r\nAnd if you run it. Then you can see something right.\r\n6:12\r\nThis is the original image. That's the three questions we got using the 2D discrete Fourier transform.\r\n6:22\r\nRight. Yeah. So as I mentioned uh to show this uh three coefficients we use the point operator called logarithm.\r\n6:33\r\nRight. Yeah. Otherwise if you didn't use the logarithm you will see the frequency.\r\n6:47\r\nIt looked like. Only the centre area is very bright. The other area is like totally dark because the value is very large.\r\n6:52\r\nThere are some of them. Okay. And then you can also show the magnitude of change and the face of the flames.\r\n7:00\r\nUm. Okay. So this one, if you rotate the image look like this.\r\n7:15\r\nYou can also show different versions. You can see, uh, the, uh, method fluctuations.\r\n7:21\r\nAfter the rotation it's like also rotating. Yeah.\r\n7:28\r\nMhm. So this is one image. This is a uh the shift the content and the information on the image.\r\n7:33\r\nFor example the this part the bottom some left right to the left.\r\n7:41\r\nSometimes that shifted in the image. Afterwards we show the coefficients of the image and the image, you can see basically the same.\r\n7:47\r\nRight. So this means Fourier transform is a shift invariant.\r\n7:59\r\nSo it's worked with property. And then for lecture four we just had in the in the morning.\r\n8:03\r\nIt's about port operators right. So for example this is a game image.\r\n8:14\r\nOkay. And this is the histogram of the image.\r\n8:18\r\nHistogram basically shows the you know the number of pixels in the image corresponding to the brightness level like the pixel intensity right.\r\n8:20\r\nIt looks something like this. Um, and then this is the original image.\r\n8:32\r\nThis is a normalised image. We use the normalisation. Right.\r\n8:40\r\nUh, and then this is the normalised image.\r\n8:45\r\nThis is the image obtained by using the histogram equalisation equalised image.\r\n8:49\r\nSo you can see the difference right here. So yeah.\r\n8:55\r\nSo using the histogram selection we want to have the image a little bit better for our imaging system right.\r\n9:02\r\nUm so this is the gamma image. This is a colourful example that we got the better image.\r\n9:12\r\nWe just use a randomly selected one threshold. Okay.\r\n9:20\r\nLet's see if that holding you can change the larger image of binary one okay.\r\n9:24\r\nYeah. That's basically it for uh, the lectures the, the previous two lectures, the demo.\r\n9:31\r\nOkay. For today's lecture I'll show you this later. All right.\r\n9:38\r\nSo you can quickly check, you know, these demos, um, just usually unlike Matlab, it puts this What I think you said in the comment box.\r\n9:43\r\nYou don't need to, you know, pay any money to register Matlab.\r\n9:54\r\nOkay. Okay.\r\n9:59\r\nSo for group operators, uh, we want to, um, process the, uh, get the image by using the group information of the, uh, image pixels.\r\n10:05\r\nOkay. But then individual ones, uh, because we believe the image pixel and pixel around it could give us,\r\n10:20\r\nyou know, much richer information to help us get a better image, something like that.\r\n10:31\r\nMhm. After today's lecture then we will have four lectures left.\r\n10:37\r\nIt's a you know for the first part it modules Basically focus on edge detection.\r\n10:45\r\nThe edge. Normally we will regard it as a low level feature.\r\n10:50\r\nThe edge information that our actual human brain system prefers. We prefer edges if in the given image it doesn't contain clear edge information.\r\n10:55\r\nOur human vision system will help us enhance some areas.\r\n11:04\r\nOkay. Just like, you know, the Mark band or something, right?\r\n11:08\r\nYou create something. So we'll focus on edge features.\r\n11:12\r\nEdge detection techniques using two lectures. And afterwards we'll focus on some object detection techniques to detect the objects inside the image.\r\n11:17\r\nOkay. And then the second part of the module there will be more techniques to extract useful features and stuff.\r\n11:27\r\nAll right. Um, okay. So, uh, for group object has, uh, we will look at some wines That can collect points as a group and then how to apply,\r\n11:35\r\nyou know, the process to that kind of group. Uh, of of pixels.\r\n11:50\r\nUm, there are so many, uh, the number of group operators and also, you know, the individual, uh, the operators, the point operators.\r\n11:55\r\nUh, but because of the, you know, length of our lectures, we can only cover some of them, the basic operators.\r\n12:06\r\nBut the main thing is the the idea. Okay.\r\n12:14\r\nThe idea behind the number, the design of these operators are very, very useful.\r\n12:18\r\nOkay. So with the ideas, if you have a great image, if you have a problem then you may design some more appropriate operations.\r\n12:24\r\nOkay. Uh, to process the image. Okay. Yeah.\r\n12:31\r\nAll right. So firstly, through the group operators, we need a template.\r\n12:36\r\nRight. The template will restrict the the region inside the image that we look at.\r\n12:43\r\nRight? Yeah. Uh, so, for example, if this is a three by three template.\r\n12:51\r\nOkay. It contain weights okay. Inside a three by three template.\r\n12:57\r\nOkay. Sometimes we also call it a kernel.\r\n13:02\r\nOkay. Uh, it's basically, you know, a fixed size template.\r\n13:07\r\nAll right. So in this lecture, when we say the inverse of this, uh, template, it's not, you know, you take the matrix inverse or something.\r\n13:12\r\nSo when we say the inverse of the template is basically we flip the templates horizontally and vertically.\r\n13:20\r\nAll right. So that's when we say oh we take the inverse of the template.\r\n13:27\r\nAll right. We flip corresponding to both directions. You know if for this 2D template sometimes we call it the kernel.\r\n13:32\r\nOkay. If you find people familiar with an unconventional network, something they always say is kernel or something.\r\n13:41\r\nOkay. Um. So you can see if you flip it basically the value here, you know, and here I moved here, the value here.\r\n13:48\r\nMoved here. Right. Yeah. So in your course of one okay.\r\n14:00\r\nYou're asking to use some sample, some kernels, you know, on both images.\r\n14:05\r\nOkay. Um, so, uh.\r\n14:11\r\nYou may need to flip your kernel in some way. Yeah, we'll mention that later, but, uh, for the template, okay.\r\n14:17\r\nIf it's symmetric, if you flip it, it will be the same.\r\n14:26\r\nRight. But you still need to apply that kind of function. But because you don't know, uh.\r\n14:31\r\nWhether, you know, some templates, uh, uh.\r\n14:39\r\nyou know, is symmetric. Note. Maybe, you know, asymmetric ones to make your code and something more general.\r\n14:44\r\nAll right, all right. So the templates. Um, with that we can do the template convolution, the convolution.\r\n14:50\r\nWe also mentioned in, uh, you know some property of the Fourier transform.\r\n14:57\r\nRight. We need to use the convolution to the convolution here. Uh this is a continuous uh definition of the convolution function f and g.\r\n15:02\r\nThis is the convolution operator okay.\r\n15:12\r\nIt is basically the integral integral uh, that that actually goes through the whole values of a function f okay.\r\n15:15\r\nAnd for g is a t minus delta actually a tau t minus tau.\r\n15:25\r\nSo t is fixed to tau go to minus infinity to infinity.\r\n15:31\r\nIt means you actually go through the whole uh values for function f,\r\n15:36\r\nyou also go through the whole values of the function g, but the direction you go is a little bit different, right?\r\n15:45\r\nIt's totally opposite, right. If you go, for example from minus infinity to infinity for function f,\r\n15:50\r\nactually for function g you actually go from uh infinity to minus infinity, something like that.\r\n15:57\r\nRight. That means if we did different sizes we got the template convolution.\r\n16:04\r\nOkay. For example I f I the game image. Uh, so uh w here let's say it's the window okay.\r\n16:09\r\nIt's fixed the region that we will look at inside the image okay.\r\n16:17\r\nAnd then T is the template okay. So that's template convolution the definition.\r\n16:22\r\nYou will see if we do this kind of like uh point multiplication something like that.\r\n16:28\r\nUh we need to actually flip the template okay.\r\n16:36\r\nWe need to flip the template because this implies we need to go through the templates.\r\n16:40\r\nIt's the template ways we go through from the end to, you know, the first right.\r\n16:44\r\nThat's the definition when we do convolution. Okay. So when we do convolution the template is actually flipped around both axis.\r\n16:50\r\nUh for the symmetric one is the same. But in many cases the template itself is not symmetric.\r\n17:00\r\nOkay. Yeah. So in in deep learning deep neural networks you have the template.\r\n17:07\r\nYou have the kernel and the kernel. Uh the weights is learned through training.\r\n17:13\r\nRight. You have the training data set the weights learned from training.\r\n17:19\r\nUm, maybe, uh, in the setting this is called convolution or something, but they just,\r\n17:23\r\nyou know, because the weights and learned automatically so they don't flip the kernel.\r\n17:29\r\nBut according to the definition here, if you do convolution,\r\n17:35\r\nyou need to flip the kernel because the kernel here, the weights inside the kernel are handmade.\r\n17:39\r\nSo we fix the values right. So if you follow the definition of the convolution you need to flip your kernel.\r\n17:45\r\nThat's very important that you need to do in your course one. Okay.\r\n17:52\r\nIf you didn't flip the kernel you actually are implementing a different operator, not a convolution.\r\n17:56\r\nYou will lose a max. Okay. Speaking that thing you cross one you don't.\r\n18:02\r\nYou're not allowed to use the builtin functions okay.\r\n18:09\r\nIs that for the arithmetic like addition minus uh, division and multiplication stuff you can use.\r\n18:12\r\nBut for example for the functions like flip, okay, or padding and stuff, you need to do it yourself.\r\n18:21\r\nAll right. It's not hard at all. It's pretty straightforward. But you need to call it yourself.\r\n18:28\r\nAll right. Uh okay. Let's see some example for template convolution.\r\n18:33\r\nThe number we it will actually go through all the regions and we get the image okay.\r\n18:39\r\nSuppose for this value we want to do the convolution using this template okay.\r\n18:49\r\nYou choose the region with the same size of the template okay you do pointwise multiplication.\r\n18:54\r\nBut before you do that you need to flip your template okay.\r\n19:02\r\nSo for example is 48 times one is 41 times two.\r\n19:06\r\nBasically you flip the template and then do point multiplication.\r\n19:11\r\nYou got the value uh here okay.\r\n19:15\r\nFor the convolution process. All right. And then you will do it in the rest manner for all.\r\n19:19\r\nUh, you go through the whole image. Okay.\r\n19:25\r\nAnd then for the border area, of course there's no value because if you open up 43 by three template here, you will actually calculate the value here.\r\n19:27\r\nRight. So for the border. Okay, it becomes empty here.\r\n19:36\r\nSo that means the size of the result. The result image is smaller compared to the original image.\r\n19:42\r\nOkay. Yeah, but we have some way to make it the same.\r\n19:52\r\nOkay. We'll talk about that later. All right. So the key point here is that when you do template convolution,\r\n19:56\r\nyou need to flip your template and then do the convolution kind of 0.1 multiplication okay.\r\n20:03\r\nIn the rest manner. All right. Okay.\r\n20:11\r\nHere's one example. The number. This is the template okay.\r\n20:15\r\nYou do template convolution. What you do is like uh for the border of course there's no value.\r\n20:20\r\nAll right. Uh, then you will do it in a rest manner.\r\n20:26\r\nOkay. So that's the results that you got using left hand given template.\r\n20:38\r\nAll right. Suppose you have another template. You do template conversion again.\r\n20:43\r\nOkay. The board area. There's no value. Okay. Uh.\r\n20:49\r\nOkay. That's the conversion result. You got using that tonight, uh, template.\r\n21:04\r\nAll right. So, uh, actually what you've done is if you template, uh, the weights of it is selected very well, it can achieve many things.\r\n21:11\r\nOkay. For example, find edges in your given image or something that we will talk about in the next lecture about edge detection.\r\n21:23\r\nUh, so here it's like we actually got some edge information, you know, through the convolution process.\r\n21:31\r\nOkay. We'll mention a little bit more next time.\r\n21:39\r\nSo you see the template the convolution this kind of things right.\r\n21:43\r\nOne thing important is when you do convolution you flip the kernel. The other thing is like the weights okay.\r\n21:52\r\nInside the template it's very very important. Okay. The weights are important.\r\n21:58\r\nAnd the weights here um, we talk about handcrafted is like we design, uh, we set, you know, the weights for the templates.\r\n22:02\r\nOkay. But if the weights are decided by training in the neural networks, okay,\r\n22:14\r\nit may help you to get a better result or something, but you see the difference.\r\n22:24\r\nOkay. If you use neural network to learn the weights of your template.\r\n22:31\r\nUh. One limitation is, is not understandable.\r\n22:36\r\nIt's not interpretable. Something that we don't know. You know, the role, the template play or something.\r\n22:42\r\nWe just know it can help you to get good results. Right? But for the handmade.\r\n22:49\r\nWays for the template we can design, you know, the template based on our needs.\r\n22:57\r\nWhen you want to find the edges in the image, we will define the template.\r\n23:05\r\nIn that way we will smooth the image. We'll define the template in that way.\r\n23:11\r\nSomething in this way or something like that. Okay. So the ways are very important. Okay.\r\n23:15\r\nSo basically the process we just say we can also um regarded as a weighted sum okay a weighted sum of um The others in the game image.\r\n23:19\r\nOkay. In the rest manner. All right. So the weights are very important.\r\n23:35\r\nOkay. Let's see how can we define, you know, the weights, meaningful ways.\r\n23:39\r\nUm, uh, based on our needs. Okay.\r\n23:44\r\nUh, so, for example, starting from the easiest case.\r\n23:50\r\nAll right. If we said all the way to the same, it's also, uh, normalised so that all the weights.\r\n23:54\r\nSum up together is one. Okay. We normalise it. Uh, if we set all the weights in the template, the same.\r\n24:01\r\nIf we follow the template convolution process, it's basically the average right in the fixed, uh, region.\r\n24:12\r\nRight. The number three by three region. Right. Yeah.\r\n24:22\r\nAnd then we've got something like this. Right.\r\n24:26\r\nwe use the average operator. We've got something like this. If you compare to the original image, this becomes smoother.\r\n24:31\r\nIt actually seems like some noise or something is removed, right?\r\n24:39\r\nYeah. So this average operator is very straightforward, very simple.\r\n24:46\r\nUm, it's actually helped to.\r\n24:50\r\nMake the older image smoother. Okay.\r\n24:57\r\nIn that way, actually, you know, this average operator actually can help to remove the high frequency information in the image.\r\n25:01\r\nRight. We can also say this is a smoothing operator, something like that.\r\n25:10\r\nOkay. You can see. Okay. So normally the number in the first lecture two and three we talk about sampling right.\r\n25:14\r\nIf the frequency information in the given image is pretty high, if you want to use a smaller version to Interrupting an image.\r\n25:22\r\nBefore you do that, you can use a low pass filter to make to remove or you know, the high frequency information to get a smoother image.\r\n25:31\r\nAnd then you can use a smaller size representative. Okay.\r\n25:39\r\nThat's so like the one of the easiest low pass filter that you can use to smooth the image and remove some high frequency information.\r\n25:43\r\nOkay. Um, of course you can leave a different size for your template.\r\n25:52\r\nYou can use three by three, five by five, seven by seven, something like that.\r\n26:00\r\nRight. You can try which size. Maybe it's best for your case, right?\r\n26:04\r\nYeah. Uh, some example here.\r\n26:10\r\nIf you different size, uh, for the average operator, you got something like that.\r\n26:14\r\nOf course, if the size of the template is larger, uh, the result you got is smoother and the border may be wider.\r\n26:20\r\nSomething like that, right? Yeah. So, uh, another very, very popular, uh, smoothing operator is Gaussian operator.\r\n26:28\r\nOkay. Gaussian operator is also a low pass filter. It can help to remove the high frequency information requirements as well.\r\n26:41\r\nUm, so for the Gaussian operator is generated using the Gaussian function.\r\n26:47\r\nSo we know this is a Gaussian function for a 2D case.\r\n26:53\r\nOkay. So x y you can say it's the location of the pixel like that or the location of the weights in your template okay.\r\n26:57\r\nYou can use this function to generate your template. Okay.\r\n27:07\r\nUm so you can also, you know, specify uh, different window size with different uh, uh, standard deviation sigma here.\r\n27:12\r\nAll right. Yeah. So for example, if we fix the window size to five by five.\r\n27:21\r\nThe junction operator we get using this function is this okay.\r\n27:28\r\nYou can see in the sensor the weight is larger and away from the centre.\r\n27:35\r\nThe way is smaller. Is something like that okay. Yeah.\r\n27:41\r\nThat's the um Gaussian low pass filter. Okay.\r\n27:45\r\nUh, that's a result we got using the Gaussian operator with different size.\r\n27:50\r\nOkay. Of course if you use a larger size with Gaussian template so your result is smoother okay.\r\n28:00\r\nBut the border area is also larger. Something like that okay. Yeah.\r\n28:07\r\nPretty straightforward.\r\n28:11\r\nIf you make some comparison between the average operator and the Gaussian average operator you can see okay, the difference uh,\r\n28:11\r\nvisually the Gaussian operator gives some better result because if you remove the noise, something like that.\r\n28:20\r\nBut at the same time the details is capped a little bit better than just using the average operator, right?\r\n28:27\r\nSeems like okay in the template, if you use different weights in your template for template convolution, it can get different results.\r\n28:32\r\nOkay. So the weights in your templates are very very important. Okay. Yeah.\r\n28:42\r\nSo deep learning is so powerful. It's because through learning it can learn really really useful weights for the template for your kernel.\r\n28:46\r\nAll right. Yeah. Uh, okay.\r\n28:55\r\nSo we also, um, mentioned the border.\r\n29:01\r\nOkay. We directly follow the template convolution. The border area is empty, right.\r\n29:06\r\nBut sometimes we want to have the result image the same with the same size as the original image.\r\n29:11\r\nSo we can do something. Firstly, um, if you don't care about the border, we can just set the border area right to zero or some other values,\r\n29:19\r\nor we can do some, um, using this stretch edge that called padding on the original image.\r\n29:29\r\nSo the padding, basically you enlarge your original image a bit, okay.\r\n29:37\r\nAnd the border area so that after the template convolution you go a smaller size, but the smaller size is the same as the original image size.\r\n29:42\r\nOkay. Because when you do the template convolution you enlarge your original image will be okay.\r\n29:52\r\nUm, so to do padding different ways, you can then just use the constant boundary condition.\r\n29:59\r\nYou basically, you know, you set all the um, extended area, the pixel values the same.\r\n30:06\r\nOr you can use some other ways, then apply the symmetric technique or periodic or cyclic way okay.\r\n30:12\r\nSo for the theoretical cyclic So for example, when we do, um, use the, um.\r\n30:22\r\nYeah, we'll talk about that. Okay. For the if you use transfer transfer I'll mention that later.\r\n30:31\r\nIf you use Fourier transform, it actually implicitly uses a periodic boundary condition to do the padding so that\r\n30:37\r\nyou got the result after the convolution the same size as the original image.\r\n30:44\r\nOkay. Uh all right. Yeah. There's some techniques.\r\n30:50\r\nOkay. So for example, if I ask you in the final exam how your, um, uh, how the, the border condition affects your, your result or something, right.\r\n30:54\r\nYou may consider these kind of conditions, okay. If you, you know, use padding.\r\n31:07\r\nIf you didn't use padding, the size of the image is a, you know, the difference compared to the original image.\r\n31:12\r\nSomething like that. Okay. Um, Now let's go back to the Fourier transform again.\r\n31:19\r\nYeah, we mentioned a lot about free time because it's indeed pretty useful. Uh, because, you know, it's linked to convolution.\r\n31:26\r\nOkay. So for template convolution we know following the uh definition.\r\n31:33\r\nRight. We can do a rest manner in the original image, you know, patch by patch.\r\n31:42\r\nRight. And then flip the template and then do point line multiplication.\r\n31:47\r\nBut it's very very slow basically. So we can use the Fourier transform speed up okay.\r\n31:53\r\nWhat it is it's like for example this is the convolution between the given image p and the temperature t okay.\r\n31:59\r\nSo if we use follow the um definition we just saw is like in the rest manner.\r\n32:09\r\nIt's very time consuming. But for the Fourier transform.\r\n32:19\r\nOkay. What we can do is like for the image p, we do the first transfer of image p.\r\n32:27\r\nAnd for the template we do the Fourier transform on the template okay.\r\n32:34\r\nAnd then we just do the pointwise multiplication okay.\r\n32:40\r\nWhich is the point in between the two uh all coefficients of the image and the template.\r\n32:45\r\nAll right. And then we do inverse Fourier transform.\r\n32:52\r\nAnd then that's the the result of the. Convolution okay.\r\n32:59\r\nSo you see the difference here. If you use template convolution okay.\r\n33:07\r\nYou need to, you know follow the concept to it in the rest manner and something.\r\n33:11\r\nBut if you use Fourier transform it pretty straightforward. Okay.\r\n33:18\r\nBasically we just do the Fourier transform on the template and the image and then pointwise multiplication between the three coefficients of them.\r\n33:22\r\nAnd then take the inverse Fourier transform. You got the result.\r\n33:29\r\nOkay. So we know the we transform the causes.\r\n33:33\r\nAnd then if we say n is the number of pixels in the image okay.\r\n33:38\r\nUh, so basically the whole uh, course is also the analogue size.\r\n33:43\r\nOkay. But if the original if you use follow the original way, it will be and uh, times the, uh, the template size.\r\n33:52\r\nOkay. The image size times the time size. Okay. It will be much larger compared to n log because the log of the size is.\r\n34:10\r\nquite small. Okay, so, uh, here you can do some derivation.\r\n34:20\r\nOkay. You can see the details in the book. You can do some quickly do some derivation if you.\r\n34:25\r\nFor example, your template size is larger than seven by seven. Then the transform is a is larger earthquake.\r\n34:31\r\nAll right. And also uh, if the image size is very large okay.\r\n34:39\r\nIt's also will affect the, uh, efficiency.\r\n34:46\r\nOkay. So here um, when we do the Fourier transform on the template,\r\n34:51\r\nwe need to do some padding on the template so that the template size is the same as the image, so that you can do point wise multiplication okay.\r\n34:57\r\nThat's something you also need to do. Uh any questions so far.\r\n35:04\r\nOkay. Maybe it's useful to remember this way right.\r\n35:12\r\nTo do. Complex convolution using the Fourier transform.\r\n35:17\r\nYou don't need to remember the details of transform. You just need to know.\r\n35:22\r\nOkay. If you want to transform to do convolution, you can, you know,\r\n35:25\r\ndo Fourier transform on both the image and the template and then pointwise the three positions and then take the image.\r\n35:30\r\nOkay. Um this is one example here.\r\n35:37\r\nThis is the image. This is the template palette okay. With the same size as the original image.\r\n35:42\r\nNow you can take the Fourier transform on the image and take the transform on the palette template.\r\n35:47\r\nAnd then do possible multiplication between the three coefficients of the two.\r\n35:54\r\nYou got this. And then take the inverse. You got the result.\r\n35:59\r\nThat's the um convolution without using the free transform.\r\n36:02\r\nOkay. Uh, so uh, here you can see we didn't flip the kernel.\r\n36:07\r\nWe didn't flip the template. Okay. So the Fourier transform actually implicitly does that.\r\n36:17\r\nOkay. And the size of the result is the same as the given image.\r\n36:23\r\nOkay. The full transform also implicitly uses periodic boundary condition.\r\n36:28\r\nOkay. So that the result is inside the image. All right. Um, okay.\r\n36:33\r\nThat's basically the, uh, operators we look at.\r\n36:40\r\nUh, it's like using the template. If you've got a good values, good voice for your template, then you can just do the template convolution.\r\n36:45\r\nThe, you know, all the image, um, that actually uh, will process the image, the information.\r\n36:54\r\nRight. Group by group. Okay. Uh, there are also many other Google says here we just mentioned some that, you know, very effective ones.\r\n37:08\r\nUh, well, it's, you know, your own interest to see how deep you can you want to go.\r\n37:21\r\nAll right. So, uh, one group is, uh, here is, uh, called the median filter.\r\n37:27\r\nOkay. So the median filter device is forward. Basically, you just need to fix the size of the template, okay?\r\n37:34\r\nYou fix the size of the samples. You look at the size error in the image.\r\n37:41\r\nOkay. In the rest of the manner. Okay.\r\n37:49\r\nSo for example, if you say your diffusion size is three by three, you look at the three by three area in your image,\r\n37:51\r\nand then you look at all the pixel values within that three by three window.\r\n38:01\r\nOkay. You just order these values and then take the value in the middle as the result.\r\n38:09\r\nOkay, so median filter. Basically you take the window size okay.\r\n38:19\r\nSource the pixel values in that window size and then take the median value.\r\n38:26\r\nAnd the result that's you know the name come from. Um so from this you can see.\r\n38:32\r\nIf you know the values the largest values and the smallest values.\r\n38:43\r\nRight. So that means if there's a noise in your given image, the noise could be either very large, very small or something like that.\r\n38:49\r\nIf you use this kind of filter, it will be it will be very effective because it's ignored.\r\n38:59\r\nThe large value, the small value, something like that.\r\n39:05\r\nRight. It's not like the averaging operator if you use average operator.\r\n39:10\r\nIt will give some weights. Right? To every pixel values in that window.\r\n39:14\r\nRight. But for me diffusion is ignore these values. Right.\r\n39:20\r\nThe largest and smallest values. Right. So that means it's very effective for a specific noise code.\r\n39:23\r\nThen salt and pepper noise. The salt and pepper noise.\r\n39:31\r\nSolid white. Okay.\r\n39:35\r\nThe pepper is black. Normally we say the white is you know the value.\r\n39:38\r\nThe pixel take the largest value in your, uh, intensity range.\r\n39:43\r\nUh, the pepper is black, which says pepper. Basically, the pixel takes the smallest value in your intensity range.\r\n39:49\r\nSo if your image annoys by the salt and pepper noise corrupted by salt and pepper noise using the medium filter, it can be very, very effective.\r\n39:57\r\nAll right. Yeah. Uh, okay.\r\n40:06\r\nThere are many other, Um, ways to design your, uh, your filter, the templates.\r\n40:10\r\nBut, um, two main, um, important ways is like you either use the.\r\n40:17\r\nValue right intensity information on the pixel values, or you can also use the distance right between the value,\r\n40:28\r\nthe the position of the value you care and its neighbour.\r\n40:38\r\nYou also, you know, for example, for the um, the Gaussian filter.\r\n40:43\r\nRight. The Gaussian template is the weights away from the centre of the template.\r\n40:47\r\nYou the weight is smaller, right. So that means they actually care about the distance right, of the pixels.\r\n40:55\r\nUh, to the sensor, I mean, to the, the pixel and neighbours actually carry, you know, use the decent information, right?\r\n41:06\r\nIf the number for one you want to calculate the value for this.\r\n41:17\r\nOkay. If the information you use for its neighbour pixel, if that is away from it you use a smaller weight, something like that.\r\n41:22\r\nThat's always what you see in the Gaussian filter, right?\r\n41:34\r\nWe can use that information as well in our design. Basically the template convolution or something is weighted sum right.\r\n41:38\r\nSo for example how to define the weights. Here is the key right.\r\n41:45\r\nSo the non-local mean uh they define the ways.\r\n41:49\r\nIt's like they use the quite symmetric Gaussian function. Right.\r\n41:53\r\nBut here they use the um so for number if they want to calculate the pixel value here.\r\n41:57\r\nAll right. So the kernel small group get a small group of its neighbour pixel, right?\r\n42:04\r\nThey take the average of them and then use the difference of the two averages in that way to define the weights.\r\n42:10\r\nOkay. For its neighbour pixel Q here, right?\r\n42:20\r\nFor every neighbour pixel you calculate the mean, you collect the mean around that pixel and then use this way to calculate weights.\r\n42:24\r\nRight. This is the non-local mean okay. Of course you can also directly use the value.\r\n42:31\r\nYou don't need to use the mean of these pixels.\r\n42:37\r\nYou can also try how good it is.\r\n42:42\r\nBut if it's not good you can use the mean. Let's see if the result can be improved in some way.\r\n42:46\r\nOf course, if you use the mean, the cost is higher, right?\r\n42:52\r\nBut it may give you better results. So sometimes you need to try for your for your case.\r\n42:56\r\nAll right. Um let's learn local mean.\r\n43:00\r\nYou can see it's very, very good to remove noise or something and keep the details.\r\n43:05\r\nBut of course the competition is high. You can also, um, uh, make some comparison between the different way.\r\n43:09\r\nThis is the one you've got using the average operator. Use the median.\r\n43:18\r\nOkay. Gaussian smooth. Something non-local mean something.\r\n43:22\r\nSo far, I think, uh, you know, between these kind of techniques. And that document can give you very, very good results.\r\n43:26\r\nAll right. Um, you can also consider the number, the non-local mean.\r\n43:32\r\nThey design the weights, right. They use the, um, basically the average value of the set, the pixel and also the pixel near the sensor pixel.\r\n43:38\r\nThis neighbour basically uses the value okay to carry the weights.\r\n43:50\r\nOkay. Um, you can also consider both.\r\n43:55\r\nYou can also consider using the value of the centre pixel and its neighbour.\r\n44:02\r\nOkay. You can also consider the distance between the.\r\n44:10\r\nAll right and this way to calculate the weights to do the weighted sum.\r\n44:15\r\nOkay. The weights actually are the one for in your in your template. All right.\r\n44:20\r\nSomething that of course even this way the weights in your template is not fixed.\r\n44:24\r\nOkay. It's actually for every you know window you calculate the weights for every when you calculate the weighted sum.\r\n44:29\r\nThis is the main idea. All right. To use in the as a group operator.\r\n44:37\r\nOkay. So the values the distance and I mean other things to help you to design some very effective group of features.\r\n44:43\r\nAll right. All right. So the thing is, um, um, the extension of the median filter, the non-local mean, uh, by natural features and things.\r\n44:54\r\nIt's just for you to, um, to think normally.\r\n45:06\r\nWhat kind of way? That we can use. Information we can use to design your group.\r\n45:11\r\nOperator. Okay, but the details, if you're not interesting, you don't need to, uh, you know, remember the details.\r\n45:16\r\nBut, uh, the important thing is like, um, in the template, okay?\r\n45:23\r\nThe weights affect the effectiveness of the template.\r\n45:28\r\nOkay. Um, and we will, you know, continue to learn how what kind of template we can, uh, design so that it can achieve different tasks.\r\n45:33\r\nAll right. So, um, this time we will see how can we design some templates so that it can help detect edges.\r\n45:46\r\nBefore we go, uh, I'll quickly show you some.\r\n45:56\r\nResult. It's pretty straightforward.\r\n46:03\r\nI want to show you the result. And. For today's lecture remember this lecture five.\r\n46:09\r\nRight. So if you run it. You see this original image.\r\n46:18\r\nThis is the result after applying the average operation size is a nine by nine.\r\n46:27\r\nThis is a noisy image after applying the nine by nine operator.\r\n46:35\r\nYou can see indeed it can remove some noise in that image, right?\r\n46:40\r\nThis is the result using larger capital size 15 by 15 2021.\r\n46:48\r\nIt becomes smaller smoother if you use larger templates. Right.\r\n46:55\r\nOkay. This is the result using the Fourier transform to help you to do the template convolution.\r\n47:03\r\nOkay. This is the uh after using the Fourier transform for the derived averaging.\r\n47:17\r\nThis is the unitary transform on the Gaussian operator.\r\n47:25\r\nYou can see the result. Okay this is salt and pepper crop data image.\r\n47:30\r\nThis is the result after applying the salt and pepper operator.\r\n47:40\r\nSo it's like the immediate future. All right. You can see it's very very flat.\r\n47:44\r\nOkay. For certain terpenoids the diffuser. This noise is, uh, using the local mean only in the image.\r\n47:48\r\nJust hold it out. The main thing here at the end of the highlight is if you look at the number here.\r\n48:06\r\nThis is a 2.48 seconds. This is 0.079 seconds.\r\n48:12\r\nSo what does it mean. So the first time is quoted by using the thread template convolution.\r\n48:18\r\nRight. So this is the time used for uh by using the Fourier transform.\r\n48:26\r\nSo if I take the full transform can indeed speed up the convolution processor significantly.\r\n48:32\r\nOkay. If the template size is large. All right. So any final questions.\r\n48:38\r\nOkay. Great. Um have that now. See you next time.\r\n48:44\r\nOkay. Yeah.\r\n48:48",
+			"isError": false,
+			"durationMs": 36,
+			"timestamp": 1796325667763,
+			"id": "msg_mx7xxjj1_dac4a381"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_013uTjhP1YfnBUTHyk4zE9Wa",
+					"name": "list_sessions",
+					"arguments": {}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325667764,
+			"cliContextWindow": 400000,
+			"durationMs": 11,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_7346f063"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_013uTjhP1YfnBUTHyk4zE9Wa",
+			"toolName": "list_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "5 session(s) in the knowledge graph, most recent first:\n1. Point Operators (chat, 35 propositions, born 2026-12-02T15:17:42.054Z, last active 2026-12-03T19:11:00.770Z) — id: chat_mx69sbhi_c71b627b\n2. Image Sampling (chat, 19 propositions, born 2026-11-25T19:31:42.828Z, last active 2026-12-01T22:18:10.675Z) — id: chat_mwwis0oc_7b92a9a9\n3. Image Formation (chat, 44 propositions, born 2026-11-24T22:16:42.780Z, last active 2026-11-25T16:44:39.137Z) — id: chat_mwv98cv0_f5cfea08\n4. Robotics Transformation 2D (chat, 23 propositions, born 2026-11-17T20:18:52.345Z, last active 2026-11-24T21:44:24.689Z) — id: chat_mwl4xum1_0661bcab\n5. Robotics Terminology (chat, 43 propositions, born 2026-11-16T21:40:25.689Z, last active 2026-11-17T20:03:18.680Z) — id: chat_mwjsevo9_0a624d70"
+				}
+			],
+			"details": "5 session(s) in the knowledge graph, most recent first:\n1. Point Operators (chat, 35 propositions, born 2026-12-02T15:17:42.054Z, last active 2026-12-03T19:11:00.770Z) — id: chat_mx69sbhi_c71b627b\n2. Image Sampling (chat, 19 propositions, born 2026-11-25T19:31:42.828Z, last active 2026-12-01T22:18:10.675Z) — id: chat_mwwis0oc_7b92a9a9\n3. Image Formation (chat, 44 propositions, born 2026-11-24T22:16:42.780Z, last active 2026-11-25T16:44:39.137Z) — id: chat_mwv98cv0_f5cfea08\n4. Robotics Transformation 2D (chat, 23 propositions, born 2026-11-17T20:18:52.345Z, last active 2026-11-24T21:44:24.689Z) — id: chat_mwl4xum1_0661bcab\n5. Robotics Terminology (chat, 43 propositions, born 2026-11-16T21:40:25.689Z, last active 2026-11-17T20:03:18.680Z) — id: chat_mwjsevo9_0a624d70",
+			"isError": false,
+			"durationMs": 9,
+			"timestamp": 1796325667784,
+			"id": "msg_mx7xxjj1_58128e4a"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_017Xcs8YVPfgNEvfXRTF7i4E",
+					"name": "pdf",
+					"arguments": {
+						"path": "C:\\Users\\iftee\\Downloads\\COMP3204_Lecture_5.pdf",
+						"question": "Give a slide-by-slide outline of this lecture: topic, every concept, definition, equation, algorithm and diagram, with page citations. List the prerequisite ideas the lecture assumes (e.g. linear algebra, image representation, convolution, etc.)."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325667784,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_3ac195b0"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_017Xcs8YVPfgNEvfXRTF7i4E",
+			"toolName": "pdf",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched (job job_mx7xx80n_3853d3c3). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages."
+				}
+			],
+			"details": "Dispatched (job job_mx7xx80n_3853d3c3). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages.",
+			"isError": false,
+			"durationMs": 25,
+			"timestamp": 1796325667816,
+			"id": "msg_mx7xxjj1_ad235ca7"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Sg6v7j6TV6gi2nzrCLh2aT",
+					"name": "list_propositions",
+					"arguments": {
+						"session": "chat_mx69sbhi_c71b627b"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 216,
+				"cacheRead": 13025,
+				"cacheWrite": 13298,
+				"totalTokens": 26541,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325667817,
+			"cliContextWindow": 400000,
+			"durationMs": 4663,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_c3664ac3"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Sg6v7j6TV6gi2nzrCLh2aT",
+			"toolName": "list_propositions",
+			"content": [
+				{
+					"type": "text",
+					"text": "35 proposition(s) covered in this session:\n- Many-to-one maps are not invertible\n- Image histogram\n- Point operators cannot use neighbourhoods\n- Log compression effect\n- Order-preserving mapping keeps counts\n- Iterative threshold update\n- Rounding merges sparse levels\n- Local stretch by steepness\n- Log equal-ratio steps\n- Histogram equalisation formula\n- Otsu inter-class variance\n- Operator suits particular histograms\n- Normalised cumulative histogram\n- Log of one plus value\n- Equalisation cannot be undone\n- Equalise only a display copy\n- Cumulative histogram\n- Linear point operator effects\n- Clipping loses information\n- Equalisation is not linear\n- Flat target histogram height\n- Thresholding cannot remove isolated specks\n- Thresholding merges levels irreversibly\n- Rescaling after non-linear operator\n- Contrast as histogram width\n- Equalised histogram is only flat on average\n- Threshold belongs in histogram valley\n- Thresholding is a point operator\n- Invertible linear map\n- Equalisation gap proportional to level count\n- Threshold rule\n- Equalisation top level maps to maximum\n- Equalisation is a point operator\n- Group mean from histogram\n- Exp expansion effect"
+				}
+			],
+			"details": "35 proposition(s) covered in this session:\n- Many-to-one maps are not invertible\n- Image histogram\n- Point operators cannot use neighbourhoods\n- Log compression effect\n- Order-preserving mapping keeps counts\n- Iterative threshold update\n- Rounding merges sparse levels\n- Local stretch by steepness\n- Log equal-ratio steps\n- Histogram equalisation formula\n- Otsu inter-class variance\n- Operator suits particular histograms\n- Normalised cumulative histogram\n- Log of one plus value\n- Equalisation cannot be undone\n- Equalise only a display copy\n- Cumulative histogram\n- Linear point operator effects\n- Clipping loses information\n- Equalisation is not linear\n- Flat target histogram height\n- Thresholding cannot remove isolated specks\n- Thresholding merges levels irreversibly\n- Rescaling after non-linear operator\n- Contrast as histogram width\n- Equalised histogram is only flat on average\n- Threshold belongs in histogram valley\n- Thresholding is a point operator\n- Invertible linear map\n- Equalisation gap proportional to level count\n- Threshold rule\n- Equalisation top level maps to maximum\n- Equalisation is a point operator\n- Group mean from histogram\n- Exp expansion effect",
+			"isError": false,
+			"durationMs": 1,
+			"timestamp": 1796325672481,
+			"id": "msg_mx7xxjj1_75a02d52"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01NugBazystC6ryuE7qi4u2V",
+					"name": "list_propositions",
+					"arguments": {
+						"session": "chat_mwwis0oc_7b92a9a9"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325672482,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_5113649d"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01NugBazystC6ryuE7qi4u2V",
+			"toolName": "list_propositions",
+			"content": [
+				{
+					"type": "text",
+					"text": "19 proposition(s) covered in this session:\n- Anti-aliasing by blur before subsampling\n- Nyquist sampling theorem\n- FFT cost\n- Log display of spectra\n- Intensity normalisation formula\n- Sampling rate periodicity of frequency\n- Cyclic shift leaves spectrum magnitude unchanged\n- Subsampling is sampling\n- Aliasing\n- Samples per cycle equals f_s over f\n- N samples need N coefficients\n- Two-dimensional coefficient count\n- Spectrum of a signal\n- Rotation covariance of the spectrum\n- Discrete Fourier transform pair\n- Sampling keeps only point values\n- Frequency from distance to spectrum centre\n- Point operator\n- Half-cycle step criterion"
+				}
+			],
+			"details": "19 proposition(s) covered in this session:\n- Anti-aliasing by blur before subsampling\n- Nyquist sampling theorem\n- FFT cost\n- Log display of spectra\n- Intensity normalisation formula\n- Sampling rate periodicity of frequency\n- Cyclic shift leaves spectrum magnitude unchanged\n- Subsampling is sampling\n- Aliasing\n- Samples per cycle equals f_s over f\n- N samples need N coefficients\n- Two-dimensional coefficient count\n- Spectrum of a signal\n- Rotation covariance of the spectrum\n- Discrete Fourier transform pair\n- Sampling keeps only point values\n- Frequency from distance to spectrum centre\n- Point operator\n- Half-cycle step criterion",
+			"isError": false,
+			"durationMs": 1,
+			"timestamp": 1796325672490,
+			"id": "msg_mx7xxjj1_1c6d5dda"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_013MvsHk3kEGHDmw788VtbxE",
+					"name": "list_propositions",
+					"arguments": {
+						"session": "chat_mwv98cv0_f5cfea08"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325672490,
+			"cliContextWindow": 400000,
+			"durationMs": 6,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_f2ec7a90"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_013MvsHk3kEGHDmw788VtbxE",
+			"toolName": "list_propositions",
+			"content": [
+				{
+					"type": "text",
+					"text": "44 proposition(s) covered in this session:\n- Fine detail is high frequency\n- Time and frequency descriptions are equivalent\n- Slow waves give shape, fast waves give edges\n- Magnitude and phase of a Fourier coefficient\n- Fourier transform\n- Frequency as reciprocal of period\n- Transform as coefficients over building blocks\n- Localised blocks sparsify edges\n- Float conversion before processing\n- Spatial frequency in two directions\n- Truncated frequency sum gives approximation\n- Sine wave description\n- Jump width set by fastest wave\n- Angular frequency\n- Spectrum reveals high-frequency detail\n- Eight bits give 0 to 255\n- Phase carries image structure\n- Downsampling averages away detail\n- Random phase gives noise\n- Greyscale image as a grid of numbers\n- Spectrum of a sum of sine waves\n- Natural image coefficients are sparse\n- Compression by keeping largest coefficients\n- Frequency and strength are independent\n- Image storage cost\n- Fourier sum of waves\n- Quarter period rise\n- Wavelets are localised building blocks\n- 8-bit pixel range\n- Doubling per bit\n- Required pixel count depends on content\n- Compressed images store sparse coefficients\n- Bit-plane\n- Spatial waves\n- Most and least significant bit\n- Strength and shift per frequency reconstruct signal\n- Single wave cannot make a square wave\n- Most significant bit plane shows coarse structure\n- Discrete cosine transform\n- Single sharp edge needs many full-length waves\n- Resolution trade-off\n- JPEG2000 uses wavelets\n- Positional binary weights\n- Each frequency component spans the whole signal"
+				}
+			],
+			"details": "44 proposition(s) covered in this session:\n- Fine detail is high frequency\n- Time and frequency descriptions are equivalent\n- Slow waves give shape, fast waves give edges\n- Magnitude and phase of a Fourier coefficient\n- Fourier transform\n- Frequency as reciprocal of period\n- Transform as coefficients over building blocks\n- Localised blocks sparsify edges\n- Float conversion before processing\n- Spatial frequency in two directions\n- Truncated frequency sum gives approximation\n- Sine wave description\n- Jump width set by fastest wave\n- Angular frequency\n- Spectrum reveals high-frequency detail\n- Eight bits give 0 to 255\n- Phase carries image structure\n- Downsampling averages away detail\n- Random phase gives noise\n- Greyscale image as a grid of numbers\n- Spectrum of a sum of sine waves\n- Natural image coefficients are sparse\n- Compression by keeping largest coefficients\n- Frequency and strength are independent\n- Image storage cost\n- Fourier sum of waves\n- Quarter period rise\n- Wavelets are localised building blocks\n- 8-bit pixel range\n- Doubling per bit\n- Required pixel count depends on content\n- Compressed images store sparse coefficients\n- Bit-plane\n- Spatial waves\n- Most and least significant bit\n- Strength and shift per frequency reconstruct signal\n- Single wave cannot make a square wave\n- Most significant bit plane shows coarse structure\n- Discrete cosine transform\n- Single sharp edge needs many full-length waves\n- Resolution trade-off\n- JPEG2000 uses wavelets\n- Positional binary weights\n- Each frequency component spans the whole signal",
+			"isError": false,
+			"durationMs": 1,
+			"timestamp": 1796325672497,
+			"id": "msg_mx7xxjj1_345734cf"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_013UQDbpDVfSEmVnyy5Sr8d7",
+					"name": "probe",
+					"arguments": {
+						"question": "A greyscale image region is flat at value $10$, except one pixel that a noise spike set to $255$. Look at the $3\\times3$ neighbourhood centred on that spike (the spike plus its 8 neighbours, all $10$). We replace the centre pixel by some summary of those 9 values. Which pair is right?",
+						"options": [
+							{
+								"label": "Mean of the 9 values ≈ $37$; median of the 9 values $=10$",
+								"value": "a"
+							},
+							{
+								"label": "Mean of the 9 values ≈ $37$; median of the 9 values ≈ $132$",
+								"value": "b"
+							},
+							{
+								"label": "Mean of the 9 values ≈ $132$; median of the 9 values $=10$",
+								"value": "c"
+							},
+							{
+								"label": "Mean of the 9 values $=10$; median of the 9 values ≈ $37$",
+								"value": "d"
+							}
+						],
+						"explanation": "Mean: $\\frac{8\\cdot10+255}{9}=\\frac{335}{9}\\approx37.2$ — the spike is diluted but still leaks into the result (and also into every neighbour whose window contains it). Median: sort the 9 values $10,10,10,10,10,10,10,10,255$; the 5th is $10$ — the outlier is discarded entirely. ($132$ is the midpoint of $10$ and $255$, which is neither statistic here.)",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 928,
+				"cacheRead": 26323,
+				"cacheWrite": 1600,
+				"totalTokens": 28853,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325672498,
+			"cliContextWindow": 400000,
+			"durationMs": 10217,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xxjj1_05c95ee7"
+		},
+		{
+			"id": "msg_mx7xyl2m_10a9f864",
+			"role": "toolResult",
+			"toolCallId": "toolu_013UQDbpDVfSEmVnyy5Sr8d7",
+			"toolName": "probe",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"dontKnow\":true,\"optionOrder\":{\"A\":1,\"B\":2,\"C\":3,\"D\":4}}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "probe",
+				"questionText": "A greyscale image region is flat at value $10$, except one pixel that a noise spike set to $255$. Look at the $3\\times3$ neighbourhood centred on that spike (the spike plus its 8 neighbours, all $10$). We replace the centre pixel by some summary of those 9 values. Which pair is right?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Mean of the 9 values ≈ $37$; median of the 9 values $=10$"
+					},
+					{
+						"index": 2,
+						"label": "Mean of the 9 values ≈ $37$; median of the 9 values ≈ $132$"
+					},
+					{
+						"index": 3,
+						"label": "Mean of the 9 values ≈ $132$; median of the 9 values $=10$"
+					},
+					{
+						"index": 4,
+						"label": "Mean of the 9 values $=10$; median of the 9 values ≈ $37$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 3,
+					"D": 4
+				},
+				"dontKnow": true,
+				"answers": [],
+				"answeredAt": "2026-12-03T19:22:11.363Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Mean: $\\frac{8\\cdot10+255}{9}=\\frac{335}{9}\\approx37.2$ — the spike is diluted but still leaks into the result (and also into every neighbour whose window contains it). Median: sort the 9 values $10,10,10,10,10,10,10,10,255$; the 5th is $10$ — the outlier is discarded entirely. ($132$ is the midpoint of $10$ and $255$, which is neither statistic here.)",
+				"correct": false
+			},
+			"isError": false,
+			"timestamp": 1796325731374
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01LojPMcJLLyrLTLZqDrH6Uv",
+					"name": "probe",
+					"arguments": {
+						"question": "Suppose you replace every pixel of an image by the average of itself and its neighbours. In terms of the image's Fourier spectrum, what does this mostly do?",
+						"options": [
+							{
+								"label": "Weakens the high-frequency components, keeps the low-frequency ones",
+								"value": "a"
+							},
+							{
+								"label": "Weakens the low-frequency components, keeps the high-frequency ones",
+								"value": "b"
+							},
+							{
+								"label": "Scales all frequency components down by the same factor",
+								"value": "c"
+							},
+							{
+								"label": "Leaves the magnitudes unchanged and only shifts the phase",
+								"value": "d"
+							}
+						],
+						"explanation": "Averaging neighbours flattens rapid pixel-to-pixel changes (fine detail, edges, noise), which are the high-frequency components; slow variations across many pixels survive nearly untouched. That is a low-pass filter — the same 'blur before subsampling' used for anti-aliasing.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 498,
+				"cacheRead": 27923,
+				"cacheWrite": 992,
+				"totalTokens": 29415,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796325731402,
+			"cliContextWindow": 400000,
+			"durationMs": 5669,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7xypgw_9c475610"
+		}
+	],
+	"version": 2,
+	"settings": {
+		"model": {
+			"provider": "claude-code",
+			"id": "opus"
+		},
+		"thinkingLevel": "medium"
+	},
+	"turns": [
+		{
+			"id": "a30ae3d0-2a15-4ef5-81cd-b636ba47e944",
+			"messageId": "msg_mx7xxjj1_b6a4d365",
+			"at": "2026-12-03T19:21:22.740Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 322,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 13025,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 216,
+					"cacheReadTokens": 13025,
+					"cacheWriteTokens": 13298,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 928,
+					"cacheReadTokens": 26323,
+					"cacheWriteTokens": 1600,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "3da722bd-43ba-4077-8cb2-4972961312af",
+			"messageId": "msg_mx7xypgw_9c475610",
+			"at": "2026-12-03T19:22:17.082Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 498,
+					"cacheReadTokens": 27923,
+					"cacheWriteTokens": 992,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		}
+	]
+}
