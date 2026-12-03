@@ -2,7 +2,7 @@
 	"id": "chat_mx7xx3v0_14160ab8",
 	"title": "Group Operators",
 	"createdAt": "2026-12-03T19:21:02.412Z",
-	"updatedAt": "2026-12-03T21:02:22.164Z",
+	"updatedAt": "2026-12-03T21:04:53.587Z",
 	"messages": [
 		{
 			"id": "msg_mx7xx3x7_c16ade7d",
@@ -3967,6 +3967,179 @@
 			"durationMs": 10,
 			"thinkingLevel": "medium",
 			"id": "msg_mx81jf10_0e984b4c"
+		},
+		{
+			"id": "msg_mx81mazi_35d844ae",
+			"role": "toolResult",
+			"toolCallId": "toolu_012Q72MACvPWmuGLvfnswD4y",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":1,\"label\":\"Biggest weight at the centre, getting smaller with distance from it, still adding up to $1$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "You want to keep the noise-cancelling effect of averaging but lose less detail. How should you change the weights?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Biggest weight at the centre, getting smaller with distance from it, still adding up to $1$"
+					},
+					{
+						"index": 2,
+						"label": "Give the centre weight $1$ and every other weight $0$"
+					},
+					{
+						"index": 3,
+						"label": "Keep equal weights but make them add up to less than $1$"
+					},
+					{
+						"index": 4,
+						"label": "Biggest weights at the corners, smallest at the centre, still adding up to $1$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Biggest weight at the centre, getting smaller with distance from it, still adding up to $1$",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-03T21:04:36.881Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Nearby pixels are most likely to belong to the same surface, so they should count most, and far pixels should fade out. The weights still add up to $1$ so brightness is kept. This is the Gaussian template.\n\nCorner-heavy weights do the opposite of what you want. Weights adding up to less than $1$ just darken the image. Centre $=1$, others $=0$ does nothing at all: there's no smoothing and no noise removal.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796331876894
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_012ghEsz9gzVtJoT1y4x2MPq",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## The Gaussian template\n\nRight. The standard way to make weights fall off smoothly with distance is the 2-D Gaussian (slide p.10):\n\n$$\ng(x,y,\\sigma)=\\frac{1}{2\\pi\\sigma^2}\\,e^{-\\frac{x^2+y^2}{2\\sigma^2}}\n$$\n\n- $(x,y)$ is the position of a weight **relative to the template centre**, so the centre is $(0,0)$. The term $x^2+y^2$ is the squared distance from the centre.\n- At the centre the exponent is $0$, so the weight is at its largest. Further out the exponent grows more negative and the weight drops off quickly.\n- $\\sigma$ sets **how quickly** it drops off. Small $\\sigma$ means a narrow peak, so light smoothing. Large $\\sigma$ means a broad hump, so heavy smoothing.\n- The $\\frac{1}{2\\pi\\sigma^2}$ factor makes the weights add up to about $1$. In practice you work out the values on the grid and divide by their sum, so they add up to exactly $1$.\n\nFor a $5\\times5$ template with $\\sigma=1$ (slide p.11), the centre is $0.162$, its direct neighbours $0.098$, and the corners $0.002$. Check one: a neighbour at distance $1$ should be $e^{-1/2}\\approx0.61$ times the centre, and $0.098/0.162\\approx0.60$. ✓\n\n### Window size has to match $\\sigma$\n\nA template is a **cut-off** piece of a Gaussian that in principle goes on forever, so $\\sigma$ and the window size have to suit each other. Slide p.10 suggests $5\\times5$ with $\\sigma=1.0$, $7\\times7$ with $\\sigma=1.2$, and $9\\times9$ with $\\sigma=1.4$.\n- **Window too small for $\\sigma$:** the curve is cut off while it's still high, so the edge weights are nearly as big as the centre. You're back to something like plain averaging.\n- **Window too big for $\\sigma$:** the outer weights are essentially $0$. They add nothing to the result, but you still pay to compute them.\n\n### What it buys you\n\nThe Gaussian is a low-pass filter like averaging, since it's still a weighted sum of neighbours. Comparing the two (slide p.13), the Gaussian removes the noise while **keeping detail better**, because far-away pixels across an edge get very little say. The Gaussian is also symmetric, so the convolution flip makes no difference to it."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1757,
+				"cacheRead": 66118,
+				"cacheWrite": 932,
+				"totalTokens": 68809,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796331876910,
+			"cliContextWindow": 400000,
+			"durationMs": 16663,
+			"thinkingLevel": "medium",
+			"id": "msg_mx81mnv6_d98b1bc2"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_012ghEsz9gzVtJoT1y4x2MPq",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796331893574,
+			"id": "msg_mx81mnv6_fae0fbf7"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_013ssiW7isNTTE5x9H45BHwQ",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "gaussian",
+						"question": "Someone builds a $3\\times3$ Gaussian template with $\\sigma=5$, then normalises the weights to add up to $1$. How will its result compare with a plain $3\\times3$ averaging template?",
+						"options": [
+							{
+								"label": "Almost the same: all 9 weights come out close to $\\tfrac19$",
+								"value": "a"
+							},
+							{
+								"label": "Much sharper than averaging: a large $\\sigma$ gives a tight peak at the centre",
+								"value": "b"
+							},
+							{
+								"label": "Much smoother than averaging: a large $\\sigma$ always means heavy smoothing, whatever the window size",
+								"value": "c"
+							},
+							{
+								"label": "Darker than averaging: a large $\\sigma$ makes the $\\frac{1}{2\\pi\\sigma^2}$ factor small",
+								"value": "d"
+							}
+						],
+						"explanation": "Within a $3\\times3$ window the furthest weight, a corner, is at squared distance $2$. Its exponent is $-\\frac{2}{2\\cdot25}=-0.04$, so it is $e^{-0.04}\\approx0.96$ times the centre weight. All 9 weights are nearly equal, so after normalising they're all about $\\tfrac19$. That's plain averaging.\n\nA large $\\sigma$ means a **broad** hump, not a tight one. Smoothing is also capped by the window: a $3\\times3$ template can never smooth more than a $3\\times3$ average does. Normalising removes the effect of the $\\frac1{2\\pi\\sigma^2}$ factor, so brightness doesn't change.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796331893577,
+			"cliContextWindow": 400000,
+			"durationMs": 8,
+			"thinkingLevel": "medium",
+			"id": "msg_mx81mnv6_9f345b67"
 		}
 	],
 	"version": 2,
@@ -4501,6 +4674,30 @@
 					"outputTokens": 746,
 					"cacheReadTokens": 64584,
 					"cacheWriteTokens": 1534,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "2a165bad-254c-4360-a629-83cecfcbf820",
+			"messageId": "msg_mx81mnv6_d98b1bc2",
+			"at": "2026-12-03T21:04:53.597Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1757,
+					"cacheReadTokens": 66118,
+					"cacheWriteTokens": 932,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
