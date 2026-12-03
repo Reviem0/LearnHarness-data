@@ -5960,6 +5960,43 @@
 					]
 				}
 			}
+		},
+		{
+			"startedAt": 1796243319196,
+			"at": "2026-12-02T20:28:50.782Z",
+			"durationMs": 11585,
+			"stats": {
+				"nodes": 3,
+				"chains": 3
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 1605,
+							"cacheReadTokens": 2241,
+							"cacheWriteTokens": 6156,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 424,
+							"cacheReadTokens": 2159,
+							"cacheWriteTokens": 4595,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
 		}
 	],
 	"sideChats": [
