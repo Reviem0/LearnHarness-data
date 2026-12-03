@@ -2,7 +2,7 @@
 	"id": "chat_mx7xx3v0_14160ab8",
 	"title": "Group Operators",
 	"createdAt": "2026-12-03T19:21:02.412Z",
-	"updatedAt": "2026-12-03T20:26:24.767Z",
+	"updatedAt": "2026-12-03T20:29:47.629Z",
 	"messages": [
 		{
 			"id": "msg_mx7xx3x7_c16ade7d",
@@ -2583,6 +2583,179 @@
 			"durationMs": 6,
 			"thinkingLevel": "medium",
 			"id": "msg_mx8096db_d2321aef"
+		},
+		{
+			"id": "msg_mx80d6ku_679af63a",
+			"role": "toolResult",
+			"toolCallId": "toolu_01VcWJE6BktUHbGGovDfz7vB",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":1,\"C\":3,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"$8\\\\times8$\",\"letter\":\"C\"}],\"correct\":false,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "You convolve a $9\\times9$ image with a $3\\times3$ template, and only compute output where the whole window fits inside the image. How big is the region of valid output?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$9\\times9$"
+					},
+					{
+						"index": 2,
+						"label": "$7\\times7$"
+					},
+					{
+						"index": 3,
+						"label": "$8\\times8$"
+					},
+					{
+						"index": 4,
+						"label": "$6\\times6$"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 1,
+					"C": 3,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$8\\times8$",
+						"value": "c",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-03T20:29:31.651Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "A $3\\\\times3$ window reaches $1$ pixel past its centre on every side. So the centre must stay at least $1$ pixel in from each edge. That loses $1$ row at the top, $1$ at the bottom, $1$ column on the left and $1$ on the right: $9-2=7$. In general, a $k\\\\times k$ template loses $\\\\lfloor k/2\\\\rfloor$ pixels on each side.",
+				"correct": false,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796329771662
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01WGxt2yzWsg1eKQtQBcGNcg",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Why it's $7\\times7$, not $8\\times8$\n\n$8\\times8$ would mean losing one pixel per dimension in total. But the window sticks out on **both** sides. Number the columns $1$ to $9$ and see where a $3\\times3$ window can sit:\n\n| Centre column | Window covers | Fits? |\n|---|---|---|\n| $1$ | $0,1,2$ | ✗ column $0$ doesn't exist |\n| $2$ | $1,2,3$ | ✓ |\n| $\\vdots$ | | ✓ |\n| $8$ | $7,8,9$ | ✓ |\n| $9$ | $8,9,10$ | ✗ column $10$ doesn't exist |\n\nValid centres run from $2$ to $8$, which is $7$ columns. Rows work the same way. So you lose a frame **1 pixel thick on every side**, and the output is $(9-2)\\times(9-2)=7\\times7$.\n\nIn general, a $k\\times k$ template reaches $\\lfloor k/2\\rfloor$ past its centre. A $5\\times5$ loses 2 per side, a $7\\times7$ loses 3, and so on. **Bigger templates leave a wider empty border.** You'll see this in the lecture's smoothing results, where the black frame grows with the template size.\n\n## What to do with the border (slide p.14)\n\nOften you want the output to be the same size as the input. The options are:\n\n1. **Set the border to black (0).** This is the usual choice. Whatever you care about is assumed to be near the middle of the image, so you just accept a dead frame.\n2. **Pad the input first.** Enlarge the original by $\\lfloor k/2\\rfloor$ on each side, then convolve. The shrink brings it back to the original size. The question is what values to pad with:\n   - **Constant:** every added pixel gets the same value, for example $0$ or the edge value.\n   - **Periodic / cyclic (wrap-around):** treat the image as if it repeats. The pixel past the right edge is the one from the left edge.\n   - **Symmetric:** mirror the image at the edge. The pixel just past the edge copies the one just inside it.\n3. **Shrink the template near the edges**, so it only uses pixels that exist.\n\nThe lecturer gave a likely exam question: *how does the border condition affect your result?* Two things to say:\n- With **no padding**, the output is **smaller** than the input.\n- **Padding** keeps the size, but the border pixels are computed partly from invented values. Different padding gives different border values. For example, wrap-around mixes the left edge with the right edge.\n\nRemember periodic padding in particular. It comes back with the Fourier transform, which uses it automatically."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1676,
+				"cacheRead": 56031,
+				"cacheWrite": 822,
+				"totalTokens": 58531,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796329771690,
+			"cliContextWindow": 400000,
+			"durationMs": 15926,
+			"thinkingLevel": "medium",
+			"id": "msg_mx80diwc_80fbebce"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01WGxt2yzWsg1eKQtQBcGNcg",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796329787616,
+			"id": "msg_mx80diwc_2537fb52"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Ec9WdzAZaJUAmQBoHLpd88",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "borders",
+						"question": "A $20\\\\times20$ image is convolved with a $5\\\\times5$ averaging template. You want a $20\\\\times20$ output, with the pixels in the right-most column averaged together with pixels from the **left-most** columns. Which approach is this, and how much padding does it need?",
+						"options": [
+							{
+								"label": "Periodic (wrap-around) padding, $2$ pixels on each side, giving $24\\times24$ before convolving",
+								"value": "a"
+							},
+							{
+								"label": "Periodic (wrap-around) padding, $1$ pixel on each side, giving $22\\times22$ before convolving",
+								"value": "b"
+							},
+							{
+								"label": "Symmetric padding, $2$ pixels on each side, giving $24\\times24$ before convolving",
+								"value": "c"
+							},
+							{
+								"label": "Periodic (wrap-around) padding, $4$ pixels on each side, giving $28\\times28$ before convolving",
+								"value": "d"
+							}
+						],
+						"explanation": "Mixing the right edge with the left edge means the image is being treated as repeating: periodic, also called wrap-around. Symmetric padding would mirror the right edge's own pixels instead.\\n\\nA $5\\\\times5$ template reaches $\\\\lfloor5/2\\\\rfloor=2$ pixels past its centre. So you pad $2$ on each side, making $20+4=24$. Convolving shrinks it by $2$ per side, back to $20$.\\n\\n- $1$ per side is the padding for a $3\\\\times3$ template.\\n- $4$ per side uses the full width minus one, $k-1$, on each side instead of in total.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796329787619,
+			"cliContextWindow": 400000,
+			"durationMs": 8,
+			"thinkingLevel": "medium",
+			"id": "msg_mx80diwc_d8a803f3"
 		}
 	],
 	"version": 2,
@@ -2937,6 +3110,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "ec728b72-b41a-4508-aba8-032980f3e5d6",
+			"messageId": "msg_mx80diwc_80fbebce",
+			"at": "2026-12-03T20:29:47.638Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1676,
+					"cacheReadTokens": 56031,
+					"cacheWriteTokens": 822,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -3053,5 +3250,44 @@
 			}
 		],
 		"version": 1
-	}
+	},
+	"extractions": [
+		{
+			"startedAt": 1796329787649,
+			"at": "2026-12-03T20:30:14.048Z",
+			"durationMs": 26398,
+			"stats": {
+				"nodes": 9,
+				"chains": 6
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 4911,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 9530,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 571,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 12768,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		}
+	]
 }
