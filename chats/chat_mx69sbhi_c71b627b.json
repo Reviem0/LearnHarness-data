@@ -2,7 +2,7 @@
 	"id": "chat_mx69sbhi_c71b627b",
 	"title": "Point Operators",
 	"createdAt": "2026-12-02T15:17:42.054Z",
-	"updatedAt": "2026-12-03T18:19:40.431Z",
+	"updatedAt": "2026-12-03T18:27:16.530Z",
 	"messages": [
 		{
 			"id": "msg_mx69sbnb_6bdce337",
@@ -5281,6 +5281,179 @@
 			"durationMs": 8,
 			"thinkingLevel": "medium",
 			"id": "msg_mx7vq6tq_e2149d50"
+		},
+		{
+			"id": "msg_mx7vztmo_c56d2cfc",
+			"role": "toolResult",
+			"toolCallId": "toolu_01W3Gvqt1AA4LDqJJCgi1TpG",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":3,\"C\":2,\"D\":4},\"answers\":[{\"index\":1,\"label\":\"Normalise the images for the measurement pipeline; equalise a separate copy only for viewing\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "You are building a vision pipeline that measures how bright cells are under a microscope, and you also want to look at the images on screen. Which choice follows the lecture's advice?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Normalise the images for the measurement pipeline; equalise a separate copy only for viewing"
+					},
+					{
+						"index": 2,
+						"label": "Equalise for both, since you can undo it later using the target range $N_{\\min}, N_{\\max}$"
+					},
+					{
+						"index": 3,
+						"label": "Equalise the images for the measurement pipeline, since it uses the display levels most efficiently"
+					},
+					{
+						"index": 4,
+						"label": "Normalise for viewing only, since normalisation changes the histogram shape and distorts measurements"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Normalise the images for the measurement pipeline; equalise a separate copy only for viewing",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-03T18:27:09.869Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Normalisation is a single linear map: it keeps the order and the ratios of gaps, and it can be undone. That makes it safe to use routinely before an algorithm. Equalisation spreads levels apart by amounts that depend on this image's own histogram, so brightness comparisons get distorted, and merged levels can't be recovered. Use it on a copy for human viewing.\n\n- \"Uses display levels efficiently\" is a reason to use equalisation for **viewing**, not for measurement.\n- The target range alone doesn't reverse equalisation. You'd need the original histogram, and merged levels are lost anyway.\n- Normalisation **keeps** the histogram shape. Equalisation is the one that changes it.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796322429888
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01RftxLh6kAitknM878Lvuwj",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. Normalise for processing, and equalise only a copy that people will look at.\n\nThat covers every operator in the lecture that aims at display. The last kind of point operator does something different. Sometimes you don't want a nicer grey image. You want a yes/no answer for each pixel, such as \"is this pixel part of the object?\". Slide p. 14 does this with one threshold value $\\tau$:\n$$N_{x,y} = \\begin{cases} 255 & \\text{if } O_{x,y} > \\tau \\\\ 0 & \\text{otherwise} \\end{cases}$$"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 693,
+				"cacheRead": 69439,
+				"cacheWrite": 2185,
+				"totalTokens": 72319,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796322429920,
+			"cliContextWindow": 400000,
+			"durationMs": 6593,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7vzyr5_36208fad"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01RftxLh6kAitknM878Lvuwj",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1796322436514,
+			"id": "msg_mx7vzyr5_d97631b9"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01XBx71pqFRGyQVoRCCEuix8",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "thresholding",
+						"question": "An image's histogram has two clear peaks: a dark background around $30$ and a bright object around $180$, with almost no pixels between them. Roughly where should $\\tau$ go to separate object from background?",
+						"options": [
+							{
+								"label": "In the empty valley between the peaks, around $100$",
+								"value": "a"
+							},
+							{
+								"label": "At the bright peak, $180$",
+								"value": "b"
+							},
+							{
+								"label": "At $128$ always, the middle of the 8-bit range",
+								"value": "c"
+							},
+							{
+								"label": "At the dark peak, $30$",
+								"value": "d"
+							}
+						],
+						"explanation": "Put $\\tau$ in the gap and every background pixel falls below it while every object pixel falls above it. A threshold at either peak would cut through one group and split it in half. $128$ happens to work for this image, but it ignores the histogram, so it fails whenever the valley is somewhere else.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796322436518,
+			"cliContextWindow": 400000,
+			"durationMs": 8,
+			"thinkingLevel": "medium",
+			"id": "msg_mx7vzyr5_6e3a961d"
 		}
 	],
 	"version": 2,
@@ -6023,6 +6196,30 @@
 					"outputTokens": 2000,
 					"cacheReadTokens": 68248,
 					"cacheWriteTokens": 1191,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "dc2d249c-8da1-4661-81e1-33612555bb1b",
+			"messageId": "msg_mx7vzyr5_36208fad",
+			"at": "2026-12-03T18:27:16.539Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 693,
+					"cacheReadTokens": 69439,
+					"cacheWriteTokens": 2185,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
