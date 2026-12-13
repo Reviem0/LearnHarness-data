@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T16:33:27.302Z",
+	"updatedAt": "2026-12-13T16:40:58.968Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -4181,6 +4181,191 @@
 			"durationMs": 18,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm2c3yc_f048ae20"
+		},
+		{
+			"id": "msg_mxm2levi_b8d909eb",
+			"role": "toolResult",
+			"toolCallId": "toolu_01W6XZRoYZMnABAKgifswpYL",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":4,\"label\":\"$\\\\arg\\\\max_w \\\\sum_i (y_i - w^\\\\top x_i)^2$\",\"letter\":\"D\"}],\"correct\":false,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Starting from $\\mathcal L(w,\\sigma^2) = -\\frac N2\\log(2\\pi\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_i (y_i - w^\\top x_i)^2$ with $\\sigma^2>0$ held fixed, what is $\\hat w_{\\text{MLE}}$ equivalent to?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$"
+					},
+					{
+						"index": 2,
+						"label": "$\\arg\\min_w \\left[\\frac N2\\log(2\\pi\\sigma^2) + \\sum_i (y_i - w^\\top x_i)^2\\right]$, and the first term changes the answer"
+					},
+					{
+						"index": 3,
+						"label": "$\\arg\\min_w \\sum_i |y_i - w^\\top x_i|$"
+					},
+					{
+						"index": 4,
+						"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$",
+						"value": "b",
+						"index": 4
+					}
+				],
+				"answeredAt": "2026-12-13T16:40:41.299Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "The first term contains no $w$, so it shifts every candidate's score by the same amount and can't change which $w$ wins. The positive factor $\\frac{1}{2\\sigma^2}$ also leaves the winner unchanged. What remains is maximising $-\\sum_i(y_i-w^\\top x_i)^2$, which is the same as minimising $\\sum_i(y_i-w^\\top x_i)^2$: the sum of squared residuals. Option (b) forgets the minus sign, which would push the line as far from the data as possible. Option (c), absolute errors, is what a Laplace noise model would give, not a Gaussian. Option (d) keeps a constant that can't affect the argmin.",
+				"correct": false,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797180041358
+		},
+		{
+			"id": "exchange_side_msg_mxm2c3yc_e5170940_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxm2c3yc_e5170940\n\nLearner:\nwhat is the formula that we're taking the log of?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxm2c3yc_e5170940",
+				"updates": [
+					{
+						"id": "ask_1795d86fb9f84e23b1a8f9fb8430ed60",
+						"role": "user",
+						"text": "what is the formula that we're taking the log of?",
+						"at": "2026-12-13T16:36:29.722Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797179789722
+		},
+		{
+			"id": "exchange_side_msg_mxm2c3yc_e5170940_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxm2c3yc_e5170940\n\nHelper:\nIt's the likelihood from the previous section, the product of one Gaussian density per house:\n\n$$L(w,\\sigma^2) = \\prod_{i=1}^N \\mathcal N\\!\\left(y_i \\mid w^\\top x_i,\\ \\sigma^2\\right) = \\prod_{i=1}^N \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\n\nEach factor is the height density $p(x_i\\mid\\mu,\\sigma^2)$ with the data point $x_i$ replaced by $y_i$ and the centre $\\mu$ replaced by $w^\\top x_i$. Taking the log turns the product into the $\\sum$, which is why the bracket inside the sum is a single factor.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxm2c3yc_e5170940",
+				"updates": [
+					{
+						"id": "msg_mxm2g0re_18474771",
+						"role": "assistant",
+						"text": "It's the likelihood from the previous section, the product of one Gaussian density per house:\n\n$$L(w,\\sigma^2) = \\prod_{i=1}^N \\mathcal N\\!\\left(y_i \\mid w^\\top x_i,\\ \\sigma^2\\right) = \\prod_{i=1}^N \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\n\nEach factor is the height density $p(x_i\\mid\\mu,\\sigma^2)$ with the data point $x_i$ replaced by $y_i$ and the centre $\\mu$ replaced by $w^\\top x_i$. Taking the log turns the product into the $\\sum$, which is why the bracket inside the sum is a single factor.",
+						"at": "2026-12-13T16:36:35.585Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_1795d86fb9f84e23b1a8f9fb8430ed60",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797179795585
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_019HwetyJkzggke4JikJeR1b",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Resolving your prediction: the minus sign flips max into min\n\nYou picked $\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$. That's the wrong way round. That answer would choose the line that sits as **far** from the data as possible. Here is where the sign goes.\n\nStrip away everything that doesn't involve $w$:\n\n$$\\mathcal L(w) = \\underbrace{-\\tfrac N2\\log(2\\pi\\sigma^2)}_{\\text{no } w\\text{: same for every candidate}} \\;\\underbrace{-\\;\\tfrac{1}{2\\sigma^2}}_{\\text{negative constant}}\\;\\cdot\\;\\underbrace{\\sum_i (y_i - w^\\top x_i)^2}_{\\text{SSE}(w)\\;\\ge\\;0}$$\n\n1. **The first term doesn't move the winner.** It adds the same number to every $w$'s score.\n2. **What's left is a negative number times $\\text{SSE}(w)$.** So $\\mathcal L(w) = \\text{const} - c\\cdot\\text{SSE}(w)$, with $c = \\frac{1}{2\\sigma^2} > 0$.\n3. **A bigger SSE means a smaller $\\mathcal L$.** The highest score goes to the $w$ with the **smallest** SSE.\n\nNumbers make this concrete. Take $c = 1$ and two candidate lines:\n\n| Candidate | SSE$(w)$ | $\\mathcal L = \\text{const} - \\text{SSE}$ |\n|---|---|---|\n| line close to the points | 4 | const − 4 |\n| line far from the points | 50 | const − 50 |\n\nThe close line scores higher, so it wins the $\\arg\\max$. Maximising $\\mathcal L$ is the same as **minimising** SSE. This is the same move as \"maximise $\\mathcal L$ = minimise the NLL\" from earlier, applied once more.\n\nIt also fits the picture. In the figure, each bell is tallest at the blue line, so a point sitting right on the line gets the highest density. Moving the line away from the grey points pushes them into the thin tails of their bells, and the likelihood drops.\n\n> [!IMPORTANT]\n> **Gaussian noise ⇒ least squares** (slide p. 22):\n> $$\\hat w_{\\text{MLE}} = \\arg\\min_w \\sum_{i=1}^N \\big(y_i - w^\\top x_i\\big)^2$$\n> The objective goes by several names: residual sum of squares (RSS), sum of squared errors (SSE), or, divided by $N$, mean squared error (MSE).\n\nThis is the point of the lecture's first half. Squared error isn't an arbitrary choice of loss. It is what you get when you assume the noise is Gaussian. The square comes straight from the $(y-\\text{mean})^2$ in the Gaussian's exponent. Assume a different noise model and you get a different loss."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1718,
+				"cacheRead": 100649,
+				"cacheWrite": 7288,
+				"totalTokens": 109657,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797180041656,
+			"cliContextWindow": 1000000,
+			"durationMs": 17212,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm2lsgi_fd470132"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_019HwetyJkzggke4JikJeR1b",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797180058870,
+			"id": "msg_mxm2lsgi_a6ec569d"
+		},
+		{
+			"role": "assistant",
+			"content": [],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "error",
+			"timestamp": 1797180058887,
+			"cliContextWindow": 1000000,
+			"errorMessage": "claude CLI refused a harness tool call before MCP admission",
+			"durationMs": 69,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm2lsgi_be75dca7"
 		}
 	],
 	"version": 2,
@@ -4727,6 +4912,46 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_mxm2g0re_18474771",
+			"messageId": "msg_mxm2g0re_18474771",
+			"at": "2026-12-13T16:36:35.585Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 383,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 24874,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "c12cdc0c-5e1e-441d-ae5f-4bf2233872ee",
+			"messageId": "msg_mxm2lsgi_fd470132",
+			"at": "2026-12-13T16:40:59.159Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1718,
+					"cacheReadTokens": 100649,
+					"cacheWriteTokens": 7288,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -4950,6 +5175,35 @@
 					]
 				}
 			}
+		}
+	],
+	"sideChats": [
+		{
+			"id": "side_msg_mxm2c3yc_e5170940",
+			"anchor": {
+				"messageId": "msg_mxm2c3yc_e5170940",
+				"partId": "msg_mxm2c3yc_e5170940-t0",
+				"blockIndex": 0,
+				"blockText": "Correct. Each house's bell is centred on its own prediction, and every bell has the same width $\\sigma^2$.\n\nThat is what the figure above shows. The three orange bells at $x = 2, 5, 8$ are identical in shape and slide up the blue line $w^\\top x$. The grey points are draws from those bells. Most land near the line and a few land further out, which is where a bell's tails thin out.\n\n## What the likelihood rewards (slides pp. 21–22)\n\nNow apply the recipe. Take the log of the product, so it becomes one term per house. Each term is the log of a Gaussian density, which works the same way as for the heights, except that the centre is $w^\\top x_i$ instead of $\\mu$:\n\n$$\\mathcal L(w,\\sigma^2) = \\sum_{i=1}^N \\log\\!\\left[\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)\\right]$$\n\n$$= -\\frac N2\\log(2\\pi\\sigma^2) \\;-\\; \\frac{1}{2\\sigma^2}\\sum_{i=1}^N \\big(y_i - w^\\top x_i\\big)^2$$\n\nThis is the height log-likelihood with $\\mu$ replaced by $w^\\top x_i$. The quantity $y_i - w^\\top x_i$ is the **residual**: the vertical gap between a grey point and the blue line in the figure.\n\nWe only want $w$. Think about what happens to each term when $w$ changes."
+			},
+			"open": true,
+			"createdAt": "2026-12-13T16:36:29.722Z",
+			"messages": [
+				{
+					"id": "ask_1795d86fb9f84e23b1a8f9fb8430ed60",
+					"role": "user",
+					"text": "what is the formula that we're taking the log of?",
+					"at": "2026-12-13T16:36:29.722Z"
+				},
+				{
+					"id": "msg_mxm2g0re_18474771",
+					"role": "assistant",
+					"text": "It's the likelihood from the previous section, the product of one Gaussian density per house:\n\n$$L(w,\\sigma^2) = \\prod_{i=1}^N \\mathcal N\\!\\left(y_i \\mid w^\\top x_i,\\ \\sigma^2\\right) = \\prod_{i=1}^N \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\n\nEach factor is the height density $p(x_i\\mid\\mu,\\sigma^2)$ with the data point $x_i$ replaced by $y_i$ and the centre $\\mu$ replaced by $w^\\top x_i$. Taking the log turns the product into the $\\sum$, which is why the bracket inside the sum is a single factor.",
+					"at": "2026-12-13T16:36:35.585Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_1795d86fb9f84e23b1a8f9fb8430ed60"
+				}
+			]
 		}
 	]
 }
