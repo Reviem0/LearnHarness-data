@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T16:44:43.978Z",
+	"updatedAt": "2026-12-13T17:10:23.873Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -4428,6 +4428,179 @@
 			"durationMs": 10495,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm2qm2t_63327ae1"
+		},
+		{
+			"id": "msg_mxm3n9ce_43e657a5",
+			"role": "toolResult",
+			"toolCallId": "toolu_011feaQi3EcE14Hu6m7Q6jo6",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":1,\"C\":2,\"D\":4},\"answers\":[{\"index\":1,\"label\":\"$\\\\arg\\\\min_w \\\\sum_i (y_i - w^\\\\top x_i)^2$, since MLE for regression is always least squares\",\"letter\":\"A\"}],\"correct\":false,\"confidence\":50}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Suppose you swap the noise model to a Laplace distribution, as the lecturer mentioned you could. Then each factor is\n$$p(y_i\\mid x_i,w) = \\frac{1}{2b}\\exp\\!\\left(-\\frac{|y_i - w^\\top x_i|}{b}\\right),\\qquad b>0 \\text{ fixed}.$$\nWhat is $\\hat w_{\\text{MLE}}$ equivalent to?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$, since MLE for regression is always least squares"
+					},
+					{
+						"index": 2,
+						"label": "$\\arg\\min_w \\sum_i |y_i - w^\\top x_i|$"
+					},
+					{
+						"index": 3,
+						"label": "$\\arg\\max_w \\sum_i |y_i - w^\\top x_i|$"
+					},
+					{
+						"index": 4,
+						"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 1,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$, since MLE for regression is always least squares",
+						"value": "c",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-13T17:10:07.061Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "Take logs and sum over the i.i.d. points:\n$$\\mathcal L(w) = -N\\log(2b) - \\frac1b\\sum_i |y_i - w^\\top x_i|$$\nThe first term has no $w$. The rest is a negative constant ($-\\tfrac1b$) times $\\sum_i|r_i|$, so a bigger total absolute error gives a lower score. Maximising $\\mathcal L$ therefore means **minimising** $\\sum_i |y_i - w^\\top x_i|$. Option (b) drops the minus sign, which is the same flip as before. Options (c) and (d) assume squared error comes with regression no matter what. It doesn't: the square came from the $(\\cdot)^2$ in the Gaussian's exponent, and the Laplace exponent has $|\\cdot|$ instead, so the loss follows the noise model.",
+				"correct": false,
+				"confidence": 50
+			},
+			"isError": false,
+			"timestamp": 1797181807119
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01HjK95XbkQVK2xnXmjexo9f",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Your answer: the loss comes from the noise model, not from regression\n\nYou picked \"always least squares\", with 50% confidence. That's not right, and it's the one idea from this half of the lecture worth fixing now. **Regression doesn't come with a squared loss built in.** The square appears only because the Gaussian density has a square in its exponent.\n\nRun the same recipe on one factor under each noise model. Write $r_i = y_i - w^\\top x_i$ for the residual.\n\n| Step | Gaussian noise | Laplace noise |\n|---|---|---|\n| One factor | $\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{r_i^{\\,2}}{2\\sigma^2}\\right)$ | $\\frac{1}{2b}\\exp\\!\\left(-\\frac{\\lvert r_i\\rvert}{b}\\right)$ |\n| Log of that factor | $\\text{const} - \\frac{1}{2\\sigma^2}\\,r_i^{\\,2}$ | $\\text{const} - \\frac{1}{b}\\,\\lvert r_i\\rvert$ |\n| Sum over $i$ | $\\text{const} - \\frac{1}{2\\sigma^2}\\sum_i r_i^{\\,2}$ | $\\text{const} - \\frac1b\\sum_i \\lvert r_i\\rvert$ |\n| Maximise $\\mathcal L$ ⇔ | minimise $\\sum_i r_i^{\\,2}$ | minimise $\\sum_i \\lvert r_i\\rvert$ |\n\nEvery row follows the same mechanics:\n- the log cancels the $\\exp$,\n- whatever was in the exponent comes out as a penalty on each residual,\n- the minus sign turns \"maximise likelihood\" into \"minimise total penalty\". This is the same flip from the last question.\n\nThe only difference between the columns is what the exponent contained: $r^2$ or $|r|$. That's where the loss comes from.\n\n> [!IMPORTANT]\n> **Whatever function of the residual sits in the noise density's exponent becomes the loss.** Gaussian ⇒ squared error. Laplace ⇒ absolute error. \"Least squares\" is the name for the Gaussian case, not a property of regression in general.\n\nThis matters in practice. Absolute error grows linearly rather than quadratically, so one wild outlier pulls the fit much less. Choosing Laplace noise amounts to saying \"my data sometimes contains large errors\".\n\nThe same pattern shows up again in Lecture 2. There it's applied to the **prior** on $w$ instead of the noise: a Gaussian prior gives a $w^2$ penalty (ridge), and a Laplace prior gives a $|w|$ penalty (lasso)."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1858,
+				"cacheRead": 100649,
+				"cacheWrite": 9222,
+				"totalTokens": 111731,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797181807215,
+			"cliContextWindow": 1000000,
+			"durationMs": 16623,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm3nm9s_7788dcac"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01HjK95XbkQVK2xnXmjexo9f",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797181823839,
+			"id": "msg_mxm3nm9s_f5c0b59b"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01TtLh1ZyN6XGEQ6xqcD5t5N",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "leastsq",
+						"question": "An engineer models the noise with an unusual density:\n$$p(y_i\\mid x_i,w) = C\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^4}{c}\\right),\\qquad C, c>0 \\text{ fixed}.$$\nWith i.i.d. data, what is $\\hat w_{\\text{MLE}}$ equivalent to?",
+						"options": [
+							{
+								"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^4$",
+								"value": "a"
+							},
+							{
+								"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$",
+								"value": "b"
+							},
+							{
+								"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^4$",
+								"value": "c"
+							},
+							{
+								"label": "$\\arg\\min_w \\prod_i (y_i - w^\\top x_i)^4$",
+								"value": "d"
+							}
+						],
+						"explanation": "Take the log of each factor: $\\log C - \\frac{1}{c}(y_i-w^\\top x_i)^4$. Sum over the i.i.d. points to get $\\mathcal L(w) = N\\log C - \\frac1c\\sum_i r_i^4$. The constant doesn't affect the answer, and the rest is a negative number times $\\sum_i r_i^4$, so maximising $\\mathcal L$ means minimising $\\sum_i r_i^4$. The exponent's $r^4$ becomes the loss. (b) assumes regression always uses squared error. (c) drops the minus sign. (d) forgets that the log turns the product into a sum.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797181823845,
+			"cliContextWindow": 1000000,
+			"durationMs": 20,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm3nm9s_8e9231e2"
 		}
 	],
 	"version": 2,
@@ -5026,6 +5199,30 @@
 					"outputTokens": 1025,
 					"cacheReadTokens": 100649,
 					"cacheWriteTokens": 8391,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "8d76d65f-d72d-4f38-be92-f4733b6369d3",
+			"messageId": "msg_mxm3nm9s_7788dcac",
+			"at": "2026-12-13T17:10:23.985Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1858,
+					"cacheReadTokens": 100649,
+					"cacheWriteTokens": 9222,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
