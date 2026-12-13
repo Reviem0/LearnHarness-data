@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T17:30:37.794Z",
+	"updatedAt": "2026-12-13T17:41:13.141Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -4778,6 +4778,131 @@
 			"durationMs": 42,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm4dmxn_1a6b6030"
+		},
+		{
+			"id": "msg_mxm4quni_a9b22b54",
+			"role": "toolResult",
+			"toolCallId": "toolu_01DdUWvJqgbJD7NYg1RZNdDy",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":3,\"C\":1,\"D\":2},\"answers\":[{\"index\":3,\"label\":\"$\\\\begin{pmatrix}195\\\\\\\\100\\\\\\\\150\\\\end{pmatrix}$, each house's predicted price\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Matrix–vector multiplication works like this: entry $i$ of $Xw$ is the dot product of **row $i$** of $X$ with $w$. With\n$$X = \\begin{pmatrix} 100 & 5 \\\\ 50 & 0 \\\\ 80 & 10 \\end{pmatrix},\\qquad w=\\begin{pmatrix}2\\\\-1\\end{pmatrix},$$\nwhat is $Xw$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$445$, the total predicted price of all houses"
+					},
+					{
+						"index": 2,
+						"label": "$\\begin{pmatrix}200 & -5\\\\100 & 0\\\\160 & -10\\end{pmatrix}$, each entry scaled by its column's weight"
+					},
+					{
+						"index": 3,
+						"label": "$\\begin{pmatrix}195\\\\100\\\\150\\end{pmatrix}$, each house's predicted price"
+					},
+					{
+						"index": 4,
+						"label": "$\\begin{pmatrix}460\\\\-15\\end{pmatrix}$, each feature's column sum scaled by its weight"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 3,
+					"C": 1,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\begin{pmatrix}195\\\\100\\\\150\\end{pmatrix}$, each house's predicted price",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-13T17:40:54.260Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "Row 1 dotted with $w$: $100\\cdot2 + 5\\cdot(-1) = 195$. Row 2: $50\\cdot2 + 0\\cdot(-1) = 100$. Row 3: $80\\cdot2 + 10\\cdot(-1) = 150$. So $Xw = (195, 100, 150)^\\top$. Each entry is $x_i^\\top w = w^\\top x_i$, the model's prediction for house $i$, so $Xw$ stacks all $N$ predictions into one column. Option (b) works down the columns instead of across the rows. Option (c) scales the entries but never adds along each row. Option (d) adds everything into one number. An $N\\times D$ matrix times a $D\\times 1$ vector always gives an $N\\times 1$ vector.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797183654318
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "text",
+					"text": "## Resolving your prediction\n\nCorrect. Each entry of $Xw$ is one row of $X$ dotted with $w$:\n\n$$Xw = \\begin{pmatrix} 100\\cdot2 + 5\\cdot(-1) \\\\ 50\\cdot2 + 0\\cdot(-1) \\\\ 80\\cdot2 + 10\\cdot(-1)\\end{pmatrix} = \\begin{pmatrix}195\\\\100\\\\150\\end{pmatrix} = \\begin{pmatrix} w^\\top x_1 \\\\ w^\\top x_2 \\\\ w^\\top x_3\\end{pmatrix}$$\n\nRow $i$ of $X$ is house $i$, so entry $i$ of $Xw$ is that house's prediction $w^\\top x_i$. One multiplication gives all $N$ predictions. The shapes confirm it: $(N\\times D)(D\\times 1) = N\\times 1$, one number per house.\n\n> [!IMPORTANT]\n> $Xw$ is the column of all $N$ predictions. Entry $i$ is $w^\\top x_i$.\n\n## The residual vector\n\nSubtract the predictions from the observed prices, entry by entry:\n\n$$r = y - Xw = \\begin{pmatrix}190\\\\105\\\\148\\end{pmatrix} - \\begin{pmatrix}195\\\\100\\\\150\\end{pmatrix} = \\begin{pmatrix}-5\\\\5\\\\-2\\end{pmatrix}$$\n\nEntry $i$ is $y_i - w^\\top x_i$, the residual for house $i$. These are the vertical gaps between the points and the line in the earlier figure, now stored in one vector.\n\n## Sum of squares = a vector times itself\n\nThe loss $J(w)$ squares each residual and adds them up. For any vector $a = (a_1,\\dots,a_N)^\\top$, there is a single expression for exactly that operation:\n\n$$a^\\top a = a_1 a_1 + a_2 a_2 + \\dots + a_N a_N = \\sum_i a_i^2 = \\|a\\|_2^2$$\n\nThis is the dot product of $a$ with itself. It equals the squared **L2 norm** (squared length) of $a$, which the lecturer wrote on the board. Shape check: $(1\\times N)(N\\times 1) = 1\\times 1$, a single number.\n\nApply it to the residual vector:\n\n$$r^\\top r = (-5)^2 + 5^2 + (-2)^2 = 25 + 25 + 4 = 54$$\n\nThat's the sum of squared errors for this $w$. In general:\n\n> [!IMPORTANT]\n> $$J(w) = \\sum_{i=1}^N \\big(y_i - w^\\top x_i\\big)^2 = (y - Xw)^\\top (y - Xw) = \\|y - Xw\\|_2^2$$\n> This is the slide p. 23 objective. Nothing new has been added: it's the same sum, written without indices.\n\nPay attention to the order: $r^\\top r$ (row times column) gives **one number**. The other order, $r\\,r^\\top$ (column times row), would give an $N\\times N$ matrix, which is a different object. The next step expands $(y - Xw)^\\top(y - Xw)$ and differentiates it with respect to $w$, and that requires keeping track of these shapes."
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01TD6CJDeZigzyEQvok9JPDY",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "matrixform",
+						"question": "Same data: $X = \\begin{pmatrix} 100 & 5 \\\\ 50 & 0 \\\\ 80 & 10 \\end{pmatrix}$, $y = \\begin{pmatrix}190\\\\105\\\\148\\end{pmatrix}$. Try a different weight vector, $w = \\begin{pmatrix}2\\\\0\\end{pmatrix}$. What is $J(w) = (y - Xw)^\\top(y - Xw)$?",
+						"options": [
+							{
+								"label": "$269$",
+								"value": "a"
+							},
+							{
+								"label": "$289$",
+								"value": "b"
+							},
+							{
+								"label": "$-17$",
+								"value": "c"
+							},
+							{
+								"label": "A $3\\times 3$ matrix with diagonal entries $100,\\ 25,\\ 144$",
+								"value": "d"
+							}
+						],
+						"explanation": "Predictions: $Xw = (100\\cdot2 + 5\\cdot0,\\ 50\\cdot2 + 0,\\ 80\\cdot2 + 10\\cdot0)^\\top = (200, 100, 160)^\\top$. Residuals: $r = y - Xw = (-10, 5, -12)^\\top$. Then $r^\\top r = 100 + 25 + 144 = 269$, the sum of the **squared** residuals.\n\n- $289 = (-17)^2$ comes from adding the residuals first and squaring afterwards, which is the wrong order.\n- $-17$ is just the sum of the residuals. Positive and negative errors cancel there, which is exactly why the loss squares them.\n- The $3\\times3$ matrix is $r\\,r^\\top$ (column times row), not $r^\\top r$.\n\nThis $w$ gives $269$, worse than the $54$ from $w = (2,-1)^\\top$, so it fits the data worse.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2094,
+				"cacheRead": 100649,
+				"cacheWrite": 13555,
+				"totalTokens": 116300,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797183654414,
+			"cliContextWindow": 1000000,
+			"durationMs": 18704,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm4r967_29dd8c16"
 		}
 	],
 	"version": 2,
@@ -5428,6 +5553,22 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "308807ee-1c9d-49e6-a456-32133f855cfc",
+			"messageId": "msg_mxm4r967_29dd8c16",
+			"at": "2026-12-13T17:41:13.372Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2094,
+					"cacheReadTokens": 100649,
+					"cacheWriteTokens": 13555,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -5683,6 +5824,43 @@
 							"outputTokens": 495,
 							"cacheReadTokens": 0,
 							"cacheWriteTokens": 8684,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797183067793,
+			"at": "2026-12-13T17:31:13.124Z",
+			"durationMs": 5329,
+			"stats": {
+				"nodes": 0,
+				"chains": 0
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 460,
+							"cacheReadTokens": 2241,
+							"cacheWriteTokens": 5926,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 181,
+							"cacheReadTokens": 2159,
+							"cacheWriteTokens": 1828,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}
