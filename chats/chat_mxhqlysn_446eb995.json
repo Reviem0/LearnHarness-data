@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T16:40:58.968Z",
+	"updatedAt": "2026-12-13T16:44:43.978Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -4366,6 +4366,68 @@
 			"durationMs": 69,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm2lsgi_be75dca7"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_011feaQi3EcE14Hu6m7Q6jo6",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "leastsq",
+						"question": "Suppose you swap the noise model to a Laplace distribution, as the lecturer mentioned you could. Then each factor is\n$$p(y_i\\mid x_i,w) = \\frac{1}{2b}\\exp\\!\\left(-\\frac{|y_i - w^\\top x_i|}{b}\\right),\\qquad b>0 \\text{ fixed}.$$\nWhat is $\\hat w_{\\text{MLE}}$ equivalent to?",
+						"options": [
+							{
+								"label": "$\\arg\\min_w \\sum_i |y_i - w^\\top x_i|$",
+								"value": "a"
+							},
+							{
+								"label": "$\\arg\\max_w \\sum_i |y_i - w^\\top x_i|$",
+								"value": "b"
+							},
+							{
+								"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$, since MLE for regression is always least squares",
+								"value": "c"
+							},
+							{
+								"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$",
+								"value": "d"
+							}
+						],
+						"explanation": "Take logs and sum over the i.i.d. points:\n$$\\mathcal L(w) = -N\\log(2b) - \\frac1b\\sum_i |y_i - w^\\top x_i|$$\nThe first term has no $w$. The rest is a negative constant ($-\\tfrac1b$) times $\\sum_i|r_i|$, so a bigger total absolute error gives a lower score. Maximising $\\mathcal L$ therefore means **minimising** $\\sum_i |y_i - w^\\top x_i|$. Option (b) drops the minus sign, which is the same flip as before. Options (c) and (d) assume squared error comes with regression no matter what. It doesn't: the square came from the $(\\cdot)^2$ in the Gaussian's exponent, and the Laplace exponent has $|\\cdot|$ instead, so the loss follows the noise model.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1025,
+				"cacheRead": 100649,
+				"cacheWrite": 8391,
+				"totalTokens": 110067,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797180273465,
+			"cliContextWindow": 1000000,
+			"durationMs": 10495,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm2qm2t_63327ae1"
 		}
 	],
 	"version": 2,
@@ -4948,6 +5010,22 @@
 					"outputTokens": 0,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "dbeb06c4-2934-4542-bb54-4a867c1dbd76",
+			"messageId": "msg_mxm2qm2t_63327ae1",
+			"at": "2026-12-13T16:44:44.135Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1025,
+					"cacheReadTokens": 100649,
+					"cacheWriteTokens": 8391,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
