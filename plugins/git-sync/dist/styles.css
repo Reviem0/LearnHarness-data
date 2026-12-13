@@ -4,3 +4,14 @@
 .lh-git-sync-hint { margin: 0; font-size: 0.8125rem; color: var(--muted-foreground); }
 .lh-git-sync-error:empty { display: none; }
 .lh-git-sync-error { margin: 0; font-size: 0.8125rem; color: var(--destructive, #dc2626); }
+.lh-git-sync-toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 2147483000; display: flex; flex-direction: column; gap: 0.5rem; max-width: min(24rem, calc(100vw - 2rem)); pointer-events: none; }
+.lh-git-sync-toast { pointer-events: auto; display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.625rem 0.75rem; border: 1px solid var(--border, rgba(127,127,127,.3)); border-left-width: 4px; border-radius: 0.5rem; background: var(--popover, var(--card, #fff)); color: var(--popover-foreground, var(--card-foreground, var(--foreground, #111))); box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 0.8125rem; line-height: 1.35; animation: lh-git-sync-toast-in 160ms ease-out; }
+.lh-git-sync-toast-ok { border-left-color: #16a34a; }
+.lh-git-sync-toast-error { border-left-color: var(--destructive, #dc2626); }
+.lh-git-sync-toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.lh-git-sync-toast-detail { color: var(--muted-foreground, inherit); overflow-wrap: anywhere; }
+.lh-git-sync-toast-action, .lh-git-sync-toast-close { flex: none; border: 0; background: none; color: inherit; cursor: pointer; padding: 0 0.25rem; font: inherit; }
+.lh-git-sync-toast-action { text-decoration: underline; }
+.lh-git-sync-toast-close { font-size: 1rem; line-height: 1; opacity: .6; }
+.lh-git-sync-toast-close:hover { opacity: 1; }
+@keyframes lh-git-sync-toast-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }

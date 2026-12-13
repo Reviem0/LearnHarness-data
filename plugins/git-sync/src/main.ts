@@ -155,6 +155,48 @@ function mountSettings(ctx: PluginFrontendContext, container: HTMLElement, signa
 	return () => { unsubscribe(); container.replaceChildren(); };
 }
 
+type ToastKind = "ok" | "error";
+const TOAST_HOST_ID = "lh-git-sync-toasts";
+const OK_TOAST_MS = 4_000;
+
+/** Small corner notice. The plugin UI has no toast widget, so this is plain DOM styled by styles.css.
+ * Success notices fade on their own; errors stay until dismissed. */
+function showToast(kind: ToastKind, title: string, detail: string | undefined, onDetails?: () => void): () => void {
+	const doc = window.document;
+	let host = doc.getElementById(TOAST_HOST_ID);
+	if (!host) {
+		host = el(doc, "div", "lh-git-sync-toasts");
+		host.id = TOAST_HOST_ID;
+		doc.body.append(host);
+	}
+	const toast = el(doc, "div", `lh-git-sync-toast lh-git-sync-toast-${kind}`);
+	toast.setAttribute("role", kind === "error" ? "alert" : "status");
+	const body = el(doc, "div", "lh-git-sync-toast-body");
+	body.append(el(doc, "strong", "lh-git-sync-toast-title", title));
+	if (detail) body.append(el(doc, "span", "lh-git-sync-toast-detail", detail));
+	toast.append(body);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const dismiss = () => {
+		clearTimeout(timer);
+		toast.remove();
+		if (host && !host.childElementCount) host.remove();
+	};
+	if (onDetails) {
+		const details = el(doc, "button", "lh-git-sync-toast-action", "Details");
+		details.type = "button";
+		details.addEventListener("click", () => { dismiss(); onDetails(); });
+		toast.append(details);
+	}
+	const close = el(doc, "button", "lh-git-sync-toast-close", "\u00d7");
+	close.type = "button";
+	close.setAttribute("aria-label", "Dismiss");
+	close.addEventListener("click", dismiss);
+	toast.append(close);
+	host.append(toast);
+	if (kind === "ok") timer = setTimeout(dismiss, OK_TOAST_MS);
+	return dismiss;
+}
+
 interface StatusFeed {
 	subscribe(listener: (status: GitSyncStatus) => void): () => void;
 }
@@ -164,8 +206,44 @@ export function activate(ctx: PluginFrontendContext) {
 	let reloadPlacement: (() => void) | null = null;
 	let generation = 0;
 
+	// Announce each finished sync once. The first snapshot a window sees is an old result: don't
+	// announce it, unless a sync was seen starting first (then its result is new).
+	let announcedAttempt: string | undefined;
+	let seeded = false;
+	let sawSyncing = false;
+	const toasts = new Set<() => void>();
+	const toast = (kind: ToastKind, title: string, detail?: string) => {
+		const dismiss = showToast(kind, title, detail, kind === "error" ? () => ctx.app.openSettings() : undefined);
+		toasts.add(dismiss);
+	};
+	const announce = (status: GitSyncStatus) => {
+		if (status.syncing) { sawSyncing = true; return; }
+		if (!status.lastAttemptAt) return;
+		if (!seeded) {
+			seeded = true;
+			if (!sawSyncing) { announcedAttempt = status.lastAttemptAt; return; }
+		}
+		if (status.lastAttemptAt === announcedAttempt) return;
+		announcedAttempt = status.lastAttemptAt;
+		switch (status.result) {
+			case "ok":
+				toast("ok", "Sync complete", status.message);
+				break;
+			case "error":
+				toast("error", "Sync failed", status.message ?? "Git Sync could not finish.");
+				break;
+			case "conflict": {
+				const n = status.conflicts.length;
+				toast("error", "Sync stopped on conflicts", `${n} conflicting file${n === 1 ? "" : "s"}. Automatic sync is paused.`);
+				break;
+			}
+			// busy/deferred: postponed, not finished; retried automatically.
+		}
+	};
+
 	const publish = (status: GitSyncStatus) => {
 		if (ctx.signal.aborted) return;
+		announce(status);
 		if (status.pendingReload && !reloadPlacement) {
 			reloadPlacement = ctx.placeAction({ id: "reload-synced-sidebar", actionId: "reload-synced", location: "sidebar" });
 		} else if (!status.pendingReload && reloadPlacement) {
@@ -193,7 +271,8 @@ export function activate(ctx: PluginFrontendContext) {
 			const status = await ctx.call<GitSyncStatus>("syncNow");
 			generation++; // a newer snapshot than any in-flight refetch
 			publish(status);
-			if (status.result !== "ok") throw new Error(status.message ?? "Sync did not complete");
+			// ok/error/conflict are announced by a toast; only report postponements here.
+			if (status.result === "busy" || status.result === "deferred") throw new Error(status.message ?? "Sync did not complete");
 		},
 	});
 	ctx.placeAction({ id: "sync-now-sidebar", actionId: "sync-now", location: "sidebar" });
@@ -213,6 +292,10 @@ export function activate(ctx: PluginFrontendContext) {
 	});
 	ctx.onResync(refetch);
 	ctx.registerSettings((container, signal) => mountSettings(ctx, container, signal, feed));
-	ctx.cleanup(() => { listeners.clear(); reloadPlacement?.(); reloadPlacement = null; });
+	ctx.cleanup(() => {
+		listeners.clear(); reloadPlacement?.(); reloadPlacement = null;
+		for (const dismiss of toasts) dismiss();
+		toasts.clear();
+	});
 	refetch();
 }
