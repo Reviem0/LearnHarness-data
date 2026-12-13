@@ -1,0 +1,81 @@
+{
+	"id": "job_mxm1zyoq_aea49b74",
+	"kind": "visual",
+	"chatId": "chat_mxhqlysn_446eb995",
+	"toolCallId": "toolu_01CiZ61RZXKdzP2Ar2PvCFKN",
+	"input": {
+		"brief": "A 2D plot illustrating the probabilistic model of linear regression: y = w x + Gaussian noise. X-axis labelled \"x (feature, e.g. house area)\" from 0 to 10; y-axis labelled \"y (price)\" from 0 to 12. Draw a solid dark-blue straight line y = 1.0·x + 1 labelled \"mean: wᵀx\". Scatter about 25 grey data points around the line with vertical scatter of roughly ±1 (standard deviation ~0.7). At three x positions (x = 2, 5, 8) draw an identical Gaussian bell curve drawn SIDEWAYS (rotated so the bell bulges horizontally to the right of a thin vertical guide line), centred vertically on the line value at that x (y = 3, 6, 9), with the same width at all three (std ~0.7, spanning about ±2 in y), filled light orange with semi-transparency. Label one bell \"p(y | x, w) = N(wᵀx, σ²)\". Add a small annotation near the bells: \"same width σ² everywhere; centre moves with x\". Title: \"Linear regression as a noise model\". White background, sans-serif, no overlapping labels."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-13T16:24:00.602Z",
+	"updatedAt": "2026-12-13T16:33:27.347Z",
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 6,
+		"outputTokens": 7777,
+		"cacheReadTokens": 8402,
+		"cacheWriteTokens": 9686,
+		"cacheWrite1hTokens": 0,
+		"steps": 6,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 5455,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 2834,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1129,
+				"cacheReadTokens": 1741,
+				"cacheWriteTokens": 5308,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1193,
+				"cacheReadTokens": 6661,
+				"cacheWriteTokens": 1544,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 1193,
+			"cacheReadTokens": 6661,
+			"cacheWriteTokens": 1544,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\" viewBox=\"0 0 800 640\" font-family=\"Arial, Helvetica, sans-serif\">\n<rect width=\"800\" height=\"640\" fill=\"white\"/>\n<text x=\"410\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#222\">Linear regression as a noise model</text>\n<defs>\n<path id=\"bell\" d=\"M0,-80 L1,-80 L2.6,-70 L6.1,-60 L12.2,-50 L21.6,-40 L33.8,-30 L46.5,-20 L56.3,-10 L60,0 L56.3,10 L46.5,20 L33.8,30 L21.6,40 L12.2,50 L6.1,60 L2.6,70 L1,80 L0,80 Z\" fill=\"#f5a142\" fill-opacity=\"0.45\" stroke=\"#d9822b\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#444\"/></marker>\n</defs>\n<!-- grid ticks -->\n<g stroke=\"#ddd\" stroke-width=\"1\">\n<line x1=\"90\" y1=\"480\" x2=\"730\" y2=\"480\"/><line x1=\"90\" y1=\"400\" x2=\"730\" y2=\"400\"/><line x1=\"90\" y1=\"320\" x2=\"730\" y2=\"320\"/><line x1=\"90\" y1=\"240\" x2=\"730\" y2=\"240\"/><line x1=\"90\" y1=\"160\" x2=\"730\" y2=\"160\"/><line x1=\"90\" y1=\"80\" x2=\"730\" y2=\"80\"/>\n</g>\n<!-- axes -->\n<g stroke=\"#222\" stroke-width=\"2\"><line x1=\"90\" y1=\"560\" x2=\"740\" y2=\"560\"/><line x1=\"90\" y1=\"560\" x2=\"90\" y2=\"70\"/></g>\n<g stroke=\"#222\" stroke-width=\"1.5\">\n<line x1=\"90\" y1=\"560\" x2=\"90\" y2=\"566\"/><line x1=\"218\" y1=\"560\" x2=\"218\" y2=\"566\"/><line x1=\"346\" y1=\"560\" x2=\"346\" y2=\"566\"/><line x1=\"474\" y1=\"560\" x2=\"474\" y2=\"566\"/><line x1=\"602\" y1=\"560\" x2=\"602\" y2=\"566\"/><line x1=\"730\" y1=\"560\" x2=\"730\" y2=\"566\"/>\n<line x1=\"84\" y1=\"480\" x2=\"90\" y2=\"480\"/><line x1=\"84\" y1=\"400\" x2=\"90\" y2=\"400\"/><line x1=\"84\" y1=\"320\" x2=\"90\" y2=\"320\"/><line x1=\"84\" y1=\"240\" x2=\"90\" y2=\"240\"/><line x1=\"84\" y1=\"160\" x2=\"90\" y2=\"160\"/><line x1=\"84\" y1=\"80\" x2=\"90\" y2=\"80\"/>\n</g>\n<g font-size=\"15\" fill=\"#333\" text-anchor=\"middle\">\n<text x=\"90\" y=\"584\">0</text><text x=\"218\" y=\"584\">2</text><text x=\"346\" y=\"584\">4</text><text x=\"474\" y=\"584\">6</text><text x=\"602\" y=\"584\">8</text><text x=\"730\" y=\"584\">10</text>\n</g>\n<g font-size=\"15\" fill=\"#333\" text-anchor=\"end\">\n<text x=\"78\" y=\"565\">0</text><text x=\"78\" y=\"485\">2</text><text x=\"78\" y=\"405\">4</text><text x=\"78\" y=\"325\">6</text><text x=\"78\" y=\"245\">8</text><text x=\"78\" y=\"165\">10</text><text x=\"78\" y=\"85\">12</text>\n</g>\n<text x=\"410\" y=\"618\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">x (feature, e.g. house area)</text>\n<text transform=\"translate(36,320) rotate(-90)\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">y (price)</text>\n<!-- bells with guide lines -->\n<g stroke=\"#666\" stroke-width=\"1\" stroke-dasharray=\"4 3\">\n<line x1=\"218\" y1=\"350\" x2=\"218\" y2=\"530\"/><line x1=\"410\" y1=\"230\" x2=\"410\" y2=\"410\"/><line x1=\"602\" y1=\"110\" x2=\"602\" y2=\"290\"/>\n</g>\n<use href=\"#bell\" transform=\"translate(218,440)\"/>\n<use href=\"#bell\" transform=\"translate(410,320)\"/>\n<use href=\"#bell\" transform=\"translate(602,200)\"/>\n<!-- data -->\n<g fill=\"#888\" stroke=\"#555\" stroke-width=\"0.8\">\n<circle cx=\"115.6\" cy=\"484\" r=\"4.5\"/><circle cx=\"141.2\" cy=\"512\" r=\"4.5\"/><circle cx=\"166.8\" cy=\"436\" r=\"4.5\"/><circle cx=\"192.4\" cy=\"468\" r=\"4.5\"/><circle cx=\"211.6\" cy=\"420\" r=\"4.5\"/>\n<circle cx=\"237.2\" cy=\"472\" r=\"4.5\"/><circle cx=\"262.8\" cy=\"396\" r=\"4.5\"/><circle cx=\"288.4\" cy=\"364\" r=\"4.5\"/><circle cx=\"314\" cy=\"408\" r=\"4.5\"/><circle cx=\"339.6\" cy=\"356\" r=\"4.5\"/>\n<circle cx=\"365.2\" cy=\"400\" r=\"4.5\"/><circle cx=\"384.4\" cy=\"312\" r=\"4.5\"/><circle cx=\"429.2\" cy=\"324\" r=\"4.5\"/><circle cx=\"454.8\" cy=\"244\" r=\"4.5\"/><circle cx=\"474\" cy=\"316\" r=\"4.5\"/>\n<circle cx=\"499.6\" cy=\"252\" r=\"4.5\"/><circle cx=\"525.2\" cy=\"256\" r=\"4.5\"/><circle cx=\"550.8\" cy=\"192\" r=\"4.5\"/><circle cx=\"570\" cy=\"244\" r=\"4.5\"/><circle cx=\"595.6\" cy=\"200\" r=\"4.5\"/>\n<circle cx=\"627.6\" cy=\"224\" r=\"4.5\"/><circle cx=\"646.8\" cy=\"144\" r=\"4.5\"/><circle cx=\"666\" cy=\"172\" r=\"4.5\"/><circle cx=\"685.2\" cy=\"168\" r=\"4.5\"/><circle cx=\"704.4\" cy=\"168\" r=\"4.5\"/>\n</g>\n<!-- mean line -->\n<line x1=\"90\" y1=\"520\" x2=\"730\" y2=\"120\" stroke=\"#1a3f8f\" stroke-width=\"3\"/>\n<g fill=\"#1a3f8f\"><circle cx=\"218\" cy=\"440\" r=\"3.5\"/><circle cx=\"410\" cy=\"320\" r=\"3.5\"/><circle cx=\"602\" cy=\"200\" r=\"3.5\"/></g>\n<text x=\"680\" y=\"112\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a3f8f\" text-anchor=\"middle\">mean: wᵀx</text>\n<!-- labels -->\n<text x=\"105\" y=\"296\" font-size=\"18\" fill=\"#222\">p(y | x, w) = N(wᵀx, σ²)</text>\n<line x1=\"185\" y1=\"305\" x2=\"238\" y2=\"420\" stroke=\"#444\" stroke-width=\"1.3\" marker-end=\"url(#ah)\"/>\n<text x=\"500\" y=\"420\" font-size=\"16\" fill=\"#b8661a\" font-style=\"italic\">same width σ² everywhere;</text>\n<text x=\"500\" y=\"442\" font-size=\"16\" fill=\"#b8661a\" font-style=\"italic\">centre moves with x</text>\n</svg>",
+		"notes": "I checked the coordinates against the render, and the figure matches the brief. It shows:\n- **Mean line:** solid dark-blue line y = x + 1 on axes running 0–10 (x) and 0–12 (y), labelled \"mean: wᵀx\".\n- **Data:** 25 grey points scattered vertically around the line. Their residuals go from about −1.3 to +1.2, with a standard deviation of about 0.7.\n- **Bells:** three identical sideways orange Gaussians (σ = 0.7, spanning ±2) at x = 2, 5 and 8. They are centred on the line at y = 3, 6 and 9, each with a dashed vertical guide line.\n- **Labels:** an arrow links \"p(y | x, w) = N(wᵀx, σ²)\" to the x = 2 bell. The note \"same width σ² everywhere; centre moves with x\" sits below and to the right of the x = 5 bell, and no labels overlap.\n\nOne small thing: the data point at (2.3, 2.2) sits inside the x = 2 bell. It's still visible through the semi-transparent fill."
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

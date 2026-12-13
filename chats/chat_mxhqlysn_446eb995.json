@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T16:24:00.717Z",
+	"updatedAt": "2026-12-13T16:33:27.302Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -3991,6 +3991,196 @@
 			"durationMs": 31,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm1zyrq_9bebba34"
+		},
+		{
+			"id": "msg_mxm2btxh_506a5cdf",
+			"role": "toolResult",
+			"toolCallId": "toolu_01M5weRt1DmBibMvB348iYfY",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":4,\"C\":1,\"D\":3},\"answers\":[{\"index\":3,\"label\":\"$y_A\\\\sim\\\\mathcal N(195,\\\\sigma^2)$ and $y_B\\\\sim\\\\mathcal N(100,\\\\sigma^2)$: different centres, same spread\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Under the model $y_i = w^\\top x_i + \\varepsilon_i$, $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, with $w=(2,-1)$: house A has $x_A=(100,5)$ and house B has $x_B=(50,0)$. How do the distributions of $y_A$ and $y_B$ compare?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\tfrac12\\sigma^2)$: the spread shrinks with the prediction"
+					},
+					{
+						"index": 2,
+						"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\sigma^2)$, but only if $y_A$ and $y_B$ are not independent"
+					},
+					{
+						"index": 3,
+						"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\sigma^2)$: different centres, same spread"
+					},
+					{
+						"index": 4,
+						"label": "Both are $\\mathcal N(0,\\sigma^2)$, because the noise is the same for every house"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 4,
+					"C": 1,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\sigma^2)$: different centres, same spread",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-13T16:33:14.287Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "Each house's mean is its own prediction: $w^\\top x_A = 2\\cdot100 - 5 = 195$ and $w^\\top x_B = 2\\cdot 50 - 0 = 100$. The variance comes only from the noise, which is $\\mathcal N(0,\\sigma^2)$ for every house, so both have variance $\\sigma^2$. Option (b) lets the variance scale with the prediction, which the model doesn't do. Option (c) describes the noise $\\varepsilon_i$, not $y_i$, because it forgets the shift by $w^\\top x_i$. Option (d) gets independence backwards: the i.i.d. assumption is what lets the likelihood multiply these per-house factors, and it has nothing to do with what each factor looks like.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797179594309
+		},
+		{
+			"id": "steer_job_mxm1zyoq_aea49b74",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "The figure is drawn, verified by inspection, and rendered in the lesson. Maker notes: I checked the coordinates against the render, and the figure matches the brief. It shows:\n- **Mean line:** solid dark-blue line y = x + 1 on axes running 0–10 (x) and 0–12 (y), labelled \"mean: wᵀx\".\n- **Data:** 25 grey points scattered vertically around the line. Their residuals go from about −1.3 to +1.2, with a standard deviation of about 0.7.\n- **Bells:** three identical sideways orange Gaussians (σ = 0.7, spanning ±2) at x = 2, 5 and 8. They are centred on the line at y = 3, 6 and 9, each with a dashed vertical guide line.\n- **Labels:** an arrow links \"p(y | x, w) = N(wᵀx, σ²)\" to the x = 2 bell. The note \"same width σ² everywhere; centre moves with x\" sits below and to the right of the x = 5 bell, and no labels overlap.\n\nOne small thing: the data point at (2.3, 2.2) sits inside the x = 2 bell. It's still visible through the semi-transparent fill..\nReference its elements as you teach.",
+			"display": true,
+			"details": {
+				"jobId": "job_mxm1zyoq_aea49b74",
+				"kind": "visual",
+				"toolCallId": "toolu_01CiZ61RZXKdzP2Ar2PvCFKN",
+				"result": {
+					"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\" viewBox=\"0 0 800 640\" font-family=\"Arial, Helvetica, sans-serif\">\n<rect width=\"800\" height=\"640\" fill=\"white\"/>\n<text x=\"410\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#222\">Linear regression as a noise model</text>\n<defs>\n<path id=\"bell\" d=\"M0,-80 L1,-80 L2.6,-70 L6.1,-60 L12.2,-50 L21.6,-40 L33.8,-30 L46.5,-20 L56.3,-10 L60,0 L56.3,10 L46.5,20 L33.8,30 L21.6,40 L12.2,50 L6.1,60 L2.6,70 L1,80 L0,80 Z\" fill=\"#f5a142\" fill-opacity=\"0.45\" stroke=\"#d9822b\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#444\"/></marker>\n</defs>\n<!-- grid ticks -->\n<g stroke=\"#ddd\" stroke-width=\"1\">\n<line x1=\"90\" y1=\"480\" x2=\"730\" y2=\"480\"/><line x1=\"90\" y1=\"400\" x2=\"730\" y2=\"400\"/><line x1=\"90\" y1=\"320\" x2=\"730\" y2=\"320\"/><line x1=\"90\" y1=\"240\" x2=\"730\" y2=\"240\"/><line x1=\"90\" y1=\"160\" x2=\"730\" y2=\"160\"/><line x1=\"90\" y1=\"80\" x2=\"730\" y2=\"80\"/>\n</g>\n<!-- axes -->\n<g stroke=\"#222\" stroke-width=\"2\"><line x1=\"90\" y1=\"560\" x2=\"740\" y2=\"560\"/><line x1=\"90\" y1=\"560\" x2=\"90\" y2=\"70\"/></g>\n<g stroke=\"#222\" stroke-width=\"1.5\">\n<line x1=\"90\" y1=\"560\" x2=\"90\" y2=\"566\"/><line x1=\"218\" y1=\"560\" x2=\"218\" y2=\"566\"/><line x1=\"346\" y1=\"560\" x2=\"346\" y2=\"566\"/><line x1=\"474\" y1=\"560\" x2=\"474\" y2=\"566\"/><line x1=\"602\" y1=\"560\" x2=\"602\" y2=\"566\"/><line x1=\"730\" y1=\"560\" x2=\"730\" y2=\"566\"/>\n<line x1=\"84\" y1=\"480\" x2=\"90\" y2=\"480\"/><line x1=\"84\" y1=\"400\" x2=\"90\" y2=\"400\"/><line x1=\"84\" y1=\"320\" x2=\"90\" y2=\"320\"/><line x1=\"84\" y1=\"240\" x2=\"90\" y2=\"240\"/><line x1=\"84\" y1=\"160\" x2=\"90\" y2=\"160\"/><line x1=\"84\" y1=\"80\" x2=\"90\" y2=\"80\"/>\n</g>\n<g font-size=\"15\" fill=\"#333\" text-anchor=\"middle\">\n<text x=\"90\" y=\"584\">0</text><text x=\"218\" y=\"584\">2</text><text x=\"346\" y=\"584\">4</text><text x=\"474\" y=\"584\">6</text><text x=\"602\" y=\"584\">8</text><text x=\"730\" y=\"584\">10</text>\n</g>\n<g font-size=\"15\" fill=\"#333\" text-anchor=\"end\">\n<text x=\"78\" y=\"565\">0</text><text x=\"78\" y=\"485\">2</text><text x=\"78\" y=\"405\">4</text><text x=\"78\" y=\"325\">6</text><text x=\"78\" y=\"245\">8</text><text x=\"78\" y=\"165\">10</text><text x=\"78\" y=\"85\">12</text>\n</g>\n<text x=\"410\" y=\"618\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">x (feature, e.g. house area)</text>\n<text transform=\"translate(36,320) rotate(-90)\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">y (price)</text>\n<!-- bells with guide lines -->\n<g stroke=\"#666\" stroke-width=\"1\" stroke-dasharray=\"4 3\">\n<line x1=\"218\" y1=\"350\" x2=\"218\" y2=\"530\"/><line x1=\"410\" y1=\"230\" x2=\"410\" y2=\"410\"/><line x1=\"602\" y1=\"110\" x2=\"602\" y2=\"290\"/>\n</g>\n<use href=\"#bell\" transform=\"translate(218,440)\"/>\n<use href=\"#bell\" transform=\"translate(410,320)\"/>\n<use href=\"#bell\" transform=\"translate(602,200)\"/>\n<!-- data -->\n<g fill=\"#888\" stroke=\"#555\" stroke-width=\"0.8\">\n<circle cx=\"115.6\" cy=\"484\" r=\"4.5\"/><circle cx=\"141.2\" cy=\"512\" r=\"4.5\"/><circle cx=\"166.8\" cy=\"436\" r=\"4.5\"/><circle cx=\"192.4\" cy=\"468\" r=\"4.5\"/><circle cx=\"211.6\" cy=\"420\" r=\"4.5\"/>\n<circle cx=\"237.2\" cy=\"472\" r=\"4.5\"/><circle cx=\"262.8\" cy=\"396\" r=\"4.5\"/><circle cx=\"288.4\" cy=\"364\" r=\"4.5\"/><circle cx=\"314\" cy=\"408\" r=\"4.5\"/><circle cx=\"339.6\" cy=\"356\" r=\"4.5\"/>\n<circle cx=\"365.2\" cy=\"400\" r=\"4.5\"/><circle cx=\"384.4\" cy=\"312\" r=\"4.5\"/><circle cx=\"429.2\" cy=\"324\" r=\"4.5\"/><circle cx=\"454.8\" cy=\"244\" r=\"4.5\"/><circle cx=\"474\" cy=\"316\" r=\"4.5\"/>\n<circle cx=\"499.6\" cy=\"252\" r=\"4.5\"/><circle cx=\"525.2\" cy=\"256\" r=\"4.5\"/><circle cx=\"550.8\" cy=\"192\" r=\"4.5\"/><circle cx=\"570\" cy=\"244\" r=\"4.5\"/><circle cx=\"595.6\" cy=\"200\" r=\"4.5\"/>\n<circle cx=\"627.6\" cy=\"224\" r=\"4.5\"/><circle cx=\"646.8\" cy=\"144\" r=\"4.5\"/><circle cx=\"666\" cy=\"172\" r=\"4.5\"/><circle cx=\"685.2\" cy=\"168\" r=\"4.5\"/><circle cx=\"704.4\" cy=\"168\" r=\"4.5\"/>\n</g>\n<!-- mean line -->\n<line x1=\"90\" y1=\"520\" x2=\"730\" y2=\"120\" stroke=\"#1a3f8f\" stroke-width=\"3\"/>\n<g fill=\"#1a3f8f\"><circle cx=\"218\" cy=\"440\" r=\"3.5\"/><circle cx=\"410\" cy=\"320\" r=\"3.5\"/><circle cx=\"602\" cy=\"200\" r=\"3.5\"/></g>\n<text x=\"680\" y=\"112\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a3f8f\" text-anchor=\"middle\">mean: wᵀx</text>\n<!-- labels -->\n<text x=\"105\" y=\"296\" font-size=\"18\" fill=\"#222\">p(y | x, w) = N(wᵀx, σ²)</text>\n<line x1=\"185\" y1=\"305\" x2=\"238\" y2=\"420\" stroke=\"#444\" stroke-width=\"1.3\" marker-end=\"url(#ah)\"/>\n<text x=\"500\" y=\"420\" font-size=\"16\" fill=\"#b8661a\" font-style=\"italic\">same width σ² everywhere;</text>\n<text x=\"500\" y=\"442\" font-size=\"16\" fill=\"#b8661a\" font-style=\"italic\">centre moves with x</text>\n</svg>",
+					"notes": "I checked the coordinates against the render, and the figure matches the brief. It shows:\n- **Mean line:** solid dark-blue line y = x + 1 on axes running 0–10 (x) and 0–12 (y), labelled \"mean: wᵀx\".\n- **Data:** 25 grey points scattered vertically around the line. Their residuals go from about −1.3 to +1.2, with a standard deviation of about 0.7.\n- **Bells:** three identical sideways orange Gaussians (σ = 0.7, spanning ±2) at x = 2, 5 and 8. They are centred on the line at y = 3, 6 and 9, each with a dashed vertical guide line.\n- **Labels:** an arrow links \"p(y | x, w) = N(wᵀx, σ²)\" to the x = 2 bell. The note \"same width σ² everywhere; centre moves with x\" sits below and to the right of the x = 5 bell, and no labels overlap.\n\nOne small thing: the data point at (2.3, 2.2) sits inside the x = 2 bell. It's still visible through the semi-transparent fill."
+				}
+			},
+			"timestamp": 1797179118080
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01VFbXtYPphziy8Qr3mWcjYJ",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. Each house's bell is centred on its own prediction, and every bell has the same width $\\sigma^2$.\n\nThat is what the figure above shows. The three orange bells at $x = 2, 5, 8$ are identical in shape and slide up the blue line $w^\\top x$. The grey points are draws from those bells. Most land near the line and a few land further out, which is where a bell's tails thin out.\n\n## What the likelihood rewards (slides pp. 21–22)\n\nNow apply the recipe. Take the log of the product, so it becomes one term per house. Each term is the log of a Gaussian density, which works the same way as for the heights, except that the centre is $w^\\top x_i$ instead of $\\mu$:\n\n$$\\mathcal L(w,\\sigma^2) = \\sum_{i=1}^N \\log\\!\\left[\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)\\right]$$\n\n$$= -\\frac N2\\log(2\\pi\\sigma^2) \\;-\\; \\frac{1}{2\\sigma^2}\\sum_{i=1}^N \\big(y_i - w^\\top x_i\\big)^2$$\n\nThis is the height log-likelihood with $\\mu$ replaced by $w^\\top x_i$. The quantity $y_i - w^\\top x_i$ is the **residual**: the vertical gap between a grey point and the blue line in the figure.\n\nWe only want $w$. Think about what happens to each term when $w$ changes."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1395,
+				"cacheRead": 100649,
+				"cacheWrite": 5498,
+				"totalTokens": 107544,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797179594368,
+			"cliContextWindow": 1000000,
+			"durationMs": 12903,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm2c3yc_e5170940"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01VFbXtYPphziy8Qr3mWcjYJ",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797179607272,
+			"id": "msg_mxm2c3yc_302015b9"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01W6XZRoYZMnABAKgifswpYL",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "leastsq",
+						"question": "Starting from $\\mathcal L(w,\\sigma^2) = -\\frac N2\\log(2\\pi\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_i (y_i - w^\\top x_i)^2$ with $\\sigma^2>0$ held fixed, what is $\\hat w_{\\text{MLE}}$ equivalent to?",
+						"options": [
+							{
+								"label": "$\\arg\\min_w \\sum_i (y_i - w^\\top x_i)^2$",
+								"value": "a"
+							},
+							{
+								"label": "$\\arg\\max_w \\sum_i (y_i - w^\\top x_i)^2$",
+								"value": "b"
+							},
+							{
+								"label": "$\\arg\\min_w \\sum_i |y_i - w^\\top x_i|$",
+								"value": "c"
+							},
+							{
+								"label": "$\\arg\\min_w \\left[\\frac N2\\log(2\\pi\\sigma^2) + \\sum_i (y_i - w^\\top x_i)^2\\right]$, and the first term changes the answer",
+								"value": "d"
+							}
+						],
+						"explanation": "The first term contains no $w$, so it shifts every candidate's score by the same amount and can't change which $w$ wins. The positive factor $\\frac{1}{2\\sigma^2}$ also leaves the winner unchanged. What remains is maximising $-\\sum_i(y_i-w^\\top x_i)^2$, which is the same as minimising $\\sum_i(y_i-w^\\top x_i)^2$: the sum of squared residuals. Option (b) forgets the minus sign, which would push the line as far from the data as possible. Option (c), absolute errors, is what a Laplace noise model would give, not a Gaussian. Option (d) keeps a constant that can't affect the argmin.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797179607277,
+			"cliContextWindow": 1000000,
+			"durationMs": 18,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm2c3yc_f048ae20"
 		}
 	],
 	"version": 2,
@@ -4501,6 +4691,30 @@
 					"outputTokens": 0,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "2b55cc06-f5db-41fd-a4b0-849c66df1f9d",
+			"messageId": "msg_mxm2c3yc_e5170940",
+			"at": "2026-12-13T16:33:27.356Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1395,
+					"cacheReadTokens": 100649,
+					"cacheWriteTokens": 5498,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
