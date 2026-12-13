@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-13T16:17:46.863Z",
+	"updatedAt": "2026-12-13T16:24:00.717Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -3766,6 +3766,231 @@
 			"durationMs": 19,
 			"thinkingLevel": "medium",
 			"id": "msg_mxm1ryb2_94821f4a"
+		},
+		{
+			"id": "msg_mxm1zf1p_c1ecd47a",
+			"role": "toolResult",
+			"toolCallId": "toolu_01KwzVLtXrBcfBoqPqcdMJQm",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":2,\"C\":1,\"D\":3},\"answers\":[{\"index\":3,\"label\":\"$y_i \\\\sim \\\\mathcal N(195,\\\\ \\\\sigma^2)$\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Fix one house's features $x_i$ and fix $w$, so $w^\\top x_i$ is just a number, say $195$. Given $y_i = w^\\top x_i + \\varepsilon_i$ with $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, what is the distribution of $y_i$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$y_i = 195$ exactly; it is not random"
+					},
+					{
+						"index": 2,
+						"label": "$y_i \\sim \\mathcal N(0,\\ \\sigma^2)$"
+					},
+					{
+						"index": 3,
+						"label": "$y_i \\sim \\mathcal N(195,\\ \\sigma^2)$"
+					},
+					{
+						"index": 4,
+						"label": "$y_i \\sim \\mathcal N(195,\\ \\sigma^2 + 195^2)$"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 2,
+					"C": 1,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$y_i \\sim \\mathcal N(195,\\ \\sigma^2)$",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-13T16:23:35.131Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "Adding a fixed number to a random variable shifts its distribution without changing its spread. $\\varepsilon_i$ is a bell centred at $0$ with variance $\\sigma^2$, so $195 + \\varepsilon_i$ is the same bell moved to centre $195$: $y_i\\sim\\mathcal N(195,\\sigma^2)$. In general, $p(y_i\\mid x_i, w, \\sigma^2) = \\mathcal N(y_i \\mid w^\\top x_i, \\sigma^2)$: the model's prediction is the **mean** of $y_i$, and the noise supplies the **variance**. Option (b) forgets the shift, (c) treats the constant as if it added variance, and (d) forgets that $\\varepsilon_i$ is random.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797179015149
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01WNJv6K1m8HH6F29BF94Xvo",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Resolving your prediction\n\nCorrect. Adding a fixed number to a random variable **shifts** the bell without widening it. The noise $\\varepsilon_i$ is a bell centred at 0, so $195 + \\varepsilon_i$ is the same bell centred at 195.\n\nThe lecturer spelled out the reasoning:\n- $\\varepsilon_i$ is a random variable.\n- Once $x_i$ and $w$ are given, $w^\\top x_i$ is a constant.\n- A constant plus a random variable is a random variable, so $y_i$ is random and has a distribution.\n\n> [!IMPORTANT]\n> $$p(y_i \\mid x_i, w, \\sigma^2) = \\mathcal N\\!\\left(y_i \\;\\middle|\\; w^\\top x_i,\\ \\sigma^2\\right)$$\n> The model's prediction $w^\\top x_i$ is the **mean** of $y_i$. The noise supplies the **variance** $\\sigma^2$.\n\n### Notation used in the lecture\n\nA student asked about the bar in $\\mathcal N(y_i \\mid \\text{mean}, \\text{variance})$. The lecturer said there are two ways to write the same thing:\n- $y \\sim \\mathcal N(\\mu, \\sigma^2)$ means \"$y$ follows a Gaussian with this mean and variance\".\n- $\\mathcal N(y \\mid \\mu,\\sigma^2)$ writes the density **as a function of $y$**, conditional on the parameters. The bar is read the same way as in $p(D\\mid\\theta)$.\n\n### What this buys us\n\nEvery house now has its own bell. The centre moves with the features, and the width stays the same for all houses. The mean depends on $x_i$, but $\\sigma^2$ does not. Picture a straight line through the data, with an identical bell sitting vertically at each $x$, centred on the line. I'm having that drawn; it will appear below.\n\nThis is the same situation as the height data: a distribution with unknown parameters, and data to score them with. The parameters are now $\\theta = \\{w, \\sigma^2\\}$. The lecturer noted that in practice we mostly care about $w$. Because the pairs are i.i.d., the likelihood is again a product, one Gaussian factor per house:\n\n$$L(w,\\sigma^2) = \\prod_{i=1}^N \\mathcal N\\!\\left(y_i \\mid w^\\top x_i,\\ \\sigma^2\\right)$$\n\nOne detail: the inputs $x_i$ are treated as **given**. We model only how $y$ is distributed once $x$ is known, and never assign a probability to the features themselves.\n\nThe lecturer also noted that **the Gaussian is an assumption**. If you knew your measurement errors behaved differently, you could pick another noise distribution, such as a Laplace. Then $p(y_i\\mid x_i,w)$ would change shape too, and so would everything derived from it. Keep that in mind, because the next step depends on the noise being Gaussian."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2679,
+				"cacheRead": 101038,
+				"cacheWrite": 2438,
+				"totalTokens": 106157,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797179015208,
+			"cliContextWindow": 1000000,
+			"durationMs": 25306,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm1zyrq_22d2d9ce"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01WNJv6K1m8HH6F29BF94Xvo",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797179040517,
+			"id": "msg_mxm1zyrq_fd44f52e"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01CiZ61RZXKdzP2Ar2PvCFKN",
+					"name": "visual",
+					"arguments": {
+						"brief": "A 2D plot illustrating the probabilistic model of linear regression: y = w x + Gaussian noise. X-axis labelled \"x (feature, e.g. house area)\" from 0 to 10; y-axis labelled \"y (price)\" from 0 to 12. Draw a solid dark-blue straight line y = 1.0·x + 1 labelled \"mean: wᵀx\". Scatter about 25 grey data points around the line with vertical scatter of roughly ±1 (standard deviation ~0.7). At three x positions (x = 2, 5, 8) draw an identical Gaussian bell curve drawn SIDEWAYS (rotated so the bell bulges horizontally to the right of a thin vertical guide line), centred vertically on the line value at that x (y = 3, 6, 9), with the same width at all three (std ~0.7, spanning about ±2 in y), filled light orange with semi-transparency. Label one bell \"p(y | x, w) = N(wᵀx, σ²)\". Add a small annotation near the bells: \"same width σ² everywhere; centre moves with x\". Title: \"Linear regression as a noise model\". White background, sans-serif, no overlapping labels."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797179040530,
+			"cliContextWindow": 1000000,
+			"durationMs": 55,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm1zyrq_420c96cb"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01CiZ61RZXKdzP2Ar2PvCFKN",
+			"toolName": "visual",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched (job job_mxm1zyoq_aea49b74). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The verified figure arrives as a new message when ready and is rendered in the lesson; reference it then."
+				}
+			],
+			"details": "Dispatched (job job_mxm1zyoq_aea49b74). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The verified figure arrives as a new message when ready and is rendered in the lesson; reference it then.",
+			"isError": false,
+			"durationMs": 52,
+			"timestamp": 1797179040647,
+			"id": "msg_mxm1zyrq_6237ca22"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01M5weRt1DmBibMvB348iYfY",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "linmodel",
+						"question": "Under the model $y_i = w^\\top x_i + \\varepsilon_i$, $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, with $w=(2,-1)$: house A has $x_A=(100,5)$ and house B has $x_B=(50,0)$. How do the distributions of $y_A$ and $y_B$ compare?",
+						"options": [
+							{
+								"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\sigma^2)$: different centres, same spread",
+								"value": "a"
+							},
+							{
+								"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\tfrac12\\sigma^2)$: the spread shrinks with the prediction",
+								"value": "b"
+							},
+							{
+								"label": "Both are $\\mathcal N(0,\\sigma^2)$, because the noise is the same for every house",
+								"value": "c"
+							},
+							{
+								"label": "$y_A\\sim\\mathcal N(195,\\sigma^2)$ and $y_B\\sim\\mathcal N(100,\\sigma^2)$, but only if $y_A$ and $y_B$ are not independent",
+								"value": "d"
+							}
+						],
+						"explanation": "Each house's mean is its own prediction: $w^\\top x_A = 2\\cdot100 - 5 = 195$ and $w^\\top x_B = 2\\cdot 50 - 0 = 100$. The variance comes only from the noise, which is $\\mathcal N(0,\\sigma^2)$ for every house, so both have variance $\\sigma^2$. Option (b) lets the variance scale with the prediction, which the model doesn't do. Option (c) describes the noise $\\varepsilon_i$, not $y_i$, because it forgets the shift by $w^\\top x_i$. Option (d) gets independence backwards: the i.i.d. assumption is what lets the likelihood multiply these per-house factors, and it has nothing to do with what each factor looks like.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797179040660,
+			"cliContextWindow": 1000000,
+			"durationMs": 31,
+			"thinkingLevel": "medium",
+			"id": "msg_mxm1zyrq_9bebba34"
 		}
 	],
 	"version": 2,
@@ -4244,6 +4469,38 @@
 					"outputTokens": 2245,
 					"cacheReadTokens": 20851,
 					"cacheWriteTokens": 80187,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "72b9fcd7-9420-4c29-9539-ad18433c68eb",
+			"messageId": "msg_mxm1zyrq_22d2d9ce",
+			"at": "2026-12-13T16:24:00.790Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2679,
+					"cacheReadTokens": 101038,
+					"cacheWriteTokens": 2438,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
