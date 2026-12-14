@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-14T21:43:49.270Z",
+	"updatedAt": "2026-12-14T23:07:38.925Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -6558,6 +6558,172 @@
 			"durationMs": 11,
 			"thinkingLevel": "medium",
 			"id": "msg_mxnsv3f8_e2b6cafa"
+		},
+		{
+			"id": "msg_mxnvuc6k_2908ea79",
+			"role": "toolResult",
+			"toolCallId": "toolu_01EuA2ZNkjkb9iM7mQk5KFrg",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"dontKnow\":true,\"optionOrder\":{\"A\":1,\"B\":3,\"C\":4,\"D\":2}}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Let $u$ be an eigenvector of $X^\\top X$ with eigenvalue $\\lambda_j$, so $X^\\top X\\,u = \\lambda_j u$. Compute $(X^\\top X + \\lambda I)\\,u$. What does adding $\\lambda I$ do to the eigenvalues?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$(\\lambda_j + \\lambda)\\,u$: every eigenvalue shifts up by $\\lambda$, so even $\\lambda_j = 0$ becomes $\\lambda > 0$"
+					},
+					{
+						"index": 2,
+						"label": "$(\\lambda_j + \\lambda)\\,u$, but only the zero eigenvalues change; the nonzero ones stay the same"
+					},
+					{
+						"index": 3,
+						"label": "$\\lambda_j u + \\lambda$: a vector plus a number, so the eigenvectors are destroyed"
+					},
+					{
+						"index": 4,
+						"label": "$\\lambda_j\\lambda\\,u$: every eigenvalue is multiplied by $\\lambda$, so $\\lambda_j = 0$ stays $0$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 4,
+					"D": 2
+				},
+				"dontKnow": true,
+				"answers": [],
+				"answeredAt": "2026-12-14T23:07:12.728Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Distribute: $(X^\\top X + \\lambda I)u = X^\\top X u + \\lambda I u = \\lambda_j u + \\lambda u = (\\lambda_j + \\lambda)u$. The same $u$ is still an eigenvector, and its eigenvalue rises by exactly $\\lambda$. This holds for every eigenvector, so *all* eigenvalues shift up by $\\lambda$, not only the zero ones. A zero eigenvalue becomes $\\lambda > 0$, so no direction is flat any more, and the matrix becomes invertible. Option (b) multiplies instead of adds. Option (d) forgets that $Iu = u$ is a vector.",
+				"correct": false
+			},
+			"isError": false,
+			"timestamp": 1797289632812
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01Jht8XmciMvKYHonAP43KD3",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## What adding $\\lambda I$ does to the eigenvalues\n\nYou answered \"I don't know\". The calculation only needs two facts you already have: matrix multiplication distributes over addition, and $Iu = u$.\n\n### Step 1: distribute\n\nTake an eigenvector $u$ of $X^\\top X$, so $X^\\top X\\,u = \\lambda_j u$. Multiply it by the new matrix:\n\n$$(X^\\top X + \\lambda I)\\,u \\;=\\; X^\\top X\\,u \\;+\\; \\lambda\\, I u \\;=\\; \\lambda_j u \\;+\\; \\lambda u \\;=\\; (\\lambda_j + \\lambda)\\,u$$\n\nThe result is still a multiple of $u$, so $u$ is still an eigenvector. Its stretch factor went from $\\lambda_j$ to $\\lambda_j + \\lambda$. Nothing in that calculation depended on which eigenvector you picked, so **every** eigenvalue rises by exactly $\\lambda$.\n\n### Step 2: see it with numbers\n\nThe most extreme case is perfectly collinear columns:\n\n$$X^\\top X = \\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$$\n\n| Direction $u$ | $X^\\top X\\,u$ | eigenvalue | $(X^\\top X + 1\\cdot I)\\,u = \\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}u$ | new eigenvalue |\n|---|---|---|---|---|\n| $(1,\\ 1)^\\top$ | $(2,\\ 2)^\\top$ | $2$ | $(3,\\ 3)^\\top$ | $3$ |\n| $(1,\\ -1)^\\top$ | $(0,\\ 0)^\\top$ | $0$ (flat floor) | $(1,\\ -1)^\\top$ | $1$ |\n\nBefore the shift, $(1,-1)^\\top$ was squashed to zero. That is the trough direction, and it's why the matrix was singular. After the shift it comes out as itself, times 1. No nonzero vector is sent to zero any more, so the inverse exists.\n\n### Step 3: what it does to the valley\n\nEarlier we found that eigenvalue = steepness of the loss valley along that direction. Adding $\\lambda$ to every eigenvalue tilts every direction up by the same amount:\n- **Flat floor** ($\\lambda_j = 0$): now has steepness $\\lambda$, giving a proper bottom.\n- **Nearly flat** ($\\lambda_j$ tiny): now has steepness about $\\lambda$, so $w$ can no longer drift far.\n- **Steep walls** ($\\lambda_j$ large): barely affected, because $500 + 1 \\approx 500$.\n\nThe condition number improves as a result. For dataset P with $\\lambda = 1$:\n\n$$\\kappa: \\quad \\frac{500}{0.005} = 100{,}000 \\quad\\longrightarrow\\quad \\frac{500 + 1}{0.005 + 1} \\approx 498$$\n\n> [!IMPORTANT]\n> **Ridge regression** (slide p. 30):\n> $$\\hat w_{\\text{ridge}} = (X^\\top X + \\lambda I)^{-1} X^\\top y, \\qquad \\lambda > 0$$\n> Adding $\\lambda I$ raises every eigenvalue of $X^\\top X$ by $\\lambda$, so the smallest one is at least $\\lambda > 0$. The matrix is therefore always invertible, and the solution is stable.\n\n### Connecting to the lecture\n\n- **The student's answer in the lecture** (\"you fill the rank\") is the same idea seen through columns. Adding $\\lambda$ down the diagonal gives each column an entry the others lack. In the example, $\\begin{pmatrix}1\\\\1\\end{pmatrix}$ and $\\begin{pmatrix}1\\\\1\\end{pmatrix}$ become $\\begin{pmatrix}2\\\\1\\end{pmatrix}$ and $\\begin{pmatrix}1\\\\2\\end{pmatrix}$, which are no longer copies of each other.\n- **The lecturer's board derivation** wrote $X^\\top X = U\\Lambda U^\\top$, with the eigenvectors as the columns of $U$ and the eigenvalues on the diagonal of $\\Lambda$. He then used $I = UU^\\top$ to get $X^\\top X + \\lambda I = U(\\Lambda + \\lambda I)U^\\top$. That is Step 1 done for all eigenvectors at once: the same directions $U$, each eigenvalue raised by $\\lambda$.\n\nThe cost is that ridge no longer gives the exact least-squares answer, because we changed the matrix. The next step shows what objective ridge actually minimises.\n"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2819,
+				"cacheRead": 0,
+				"cacheWrite": 135714,
+				"totalTokens": 138535,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797289632881,
+			"cliContextWindow": 400000,
+			"durationMs": 26016,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnvuwbv_a604a73a"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Jht8XmciMvKYHonAP43KD3",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797289658898,
+			"id": "msg_mxnvuwbv_2c98d7db"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01K4YBDB1U9XqhHbxv8fp9yj",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "ridge",
+						"question": "A dataset has collinear features, and $X^\\top X$ has eigenvalues $9$ and $0$. You use ridge with $\\lambda = 1$. What are the eigenvalues of $X^\\top X + \\lambda I$, and what is the result?",
+						"options": [
+							{
+								"label": "$10$ and $1$: invertible, with condition number $\\kappa = 10$",
+								"value": "a"
+							},
+							{
+								"label": "$9$ and $0$: multiplying by $\\lambda = 1$ changes nothing, so it is still singular",
+								"value": "b"
+							},
+							{
+								"label": "$9$ and $1$: only the zero eigenvalue is raised, so $\\kappa = 9$",
+								"value": "c"
+							},
+							{
+								"label": "$10$ and $1$: but the eigenvectors change, so the matrix is still singular along the old trough direction",
+								"value": "d"
+							}
+						],
+						"explanation": "$(X^\\top X + \\lambda I)u = (\\lambda_j + \\lambda)u$ for every eigenvector $u$. So $9 \\to 10$ and $0 \\to 1$. The eigenvectors are unchanged. The old trough direction now has eigenvalue $1$, so it is no longer squashed to zero. No eigenvalue is zero, so the matrix is invertible, with $\\kappa = 10/1 = 10$.\n\n- Option (b) treats $\\lambda I$ as multiplying the eigenvalues rather than adding to them.\n- Option (c) forgets that the shift applies to *every* eigenvector, since $\\lambda I u = \\lambda u$ for any $u$.\n- Option (d): the eigenvectors are the same $u$'s, so the old flat direction is exactly the one that gained steepness $1$.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797289658903,
+			"cliContextWindow": 400000,
+			"durationMs": 16,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnvuwbv_9862f0e1"
 		}
 	],
 	"version": 2,
@@ -7452,6 +7618,30 @@
 					"outputTokens": 1276,
 					"cacheReadTokens": 132634,
 					"cacheWriteTokens": 3283,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "1896d368-57c4-4b31-a307-8aa51eaac899",
+			"messageId": "msg_mxnvuwbv_a604a73a",
+			"at": "2026-12-14T23:07:38.978Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2819,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 135714,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
