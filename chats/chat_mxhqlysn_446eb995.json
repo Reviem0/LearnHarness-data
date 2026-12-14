@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-14T20:46:03.794Z",
+	"updatedAt": "2026-12-14T20:56:36.374Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -5422,6 +5422,214 @@
 			"durationMs": 16,
 			"thinkingLevel": "medium",
 			"id": "msg_mxnqstg1_bb0501a3"
+		},
+		{
+			"id": "msg_mxnr5q8r_52b5aac4",
+			"role": "toolResult",
+			"toolCallId": "toolu_018ZQvJKyiTrqaStFcS34EAm",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"dontKnow\":true,\"optionOrder\":{\"A\":1,\"B\":3,\"C\":2,\"D\":4}}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Set $\\nabla_w J = -2X^\\top y + 2X^\\top X w = 0$. What equation does $w$ satisfy, and what is $\\hat w$ if the $D\\times D$ matrix $X^\\top X$ has an inverse?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$X^\\top X\\, w = X^\\top y$, so $\\hat w = (X^\\top X)^{-1}X^\\top y$"
+					},
+					{
+						"index": 2,
+						"label": "$X w = y$, so $\\hat w = X^{-1} y$"
+					},
+					{
+						"index": 3,
+						"label": "$X^\\top X\\, w = X^\\top y$, so $\\hat w = X^\\top y\\,(X^\\top X)^{-1}$"
+					},
+					{
+						"index": 4,
+						"label": "$X^\\top X\\, w = X^\\top y$, so $\\hat w = \\dfrac{X^\\top y}{X^\\top X}$, dividing entry by entry"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": true,
+				"answers": [],
+				"answeredAt": "2026-12-14T20:56:06.152Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Divide by 2 and move $X^\\top y$ to the other side: $X^\\top X w = X^\\top y$. These are the **normal equations**. To undo \"multiply by $X^\\top X$\" you multiply both sides on the **left** by $(X^\\top X)^{-1}$, because $(X^\\top X)^{-1}X^\\top X = I$ and $Iw = w$:\n$$\\hat w = (X^\\top X)^{-1}X^\\top y.$$\nOption (b) puts the inverse on the right. That's undefined by shape: $X^\\top y$ is $D\\times1$ and can't be multiplied on the right by a $D\\times D$ matrix. Option (c) needs $X$ itself to be invertible, but $X$ is $N\\times D$, usually not square, so $X^{-1}$ doesn't exist. Option (d): matrices can't be divided entry by entry; the inverse is the matrix analogue of division.",
+				"correct": false
+			},
+			"isError": false,
+			"timestamp": 1797281766172
+		},
+		{
+			"id": "exchange_side_msg_mxnqstg1_c2868b58_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxnqstg1_c2868b58\n\nLearner:\nExplain the transition from gaussians to residuals\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxnqstg1_c2868b58",
+				"updates": [
+					{
+						"id": "ask_419282fc867749c1a8be9bf9591e80dc",
+						"role": "user",
+						"text": "Explain the transition from gaussians to residuals",
+						"at": "2026-12-14T20:53:19.763Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797281599763
+		},
+		{
+			"id": "exchange_side_msg_mxnqstg1_c2868b58_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxnqstg1_c2868b58\n\nHelper:\nThe residual is the Gaussian's \"distance from the centre\" term. Once the bell is centred on the prediction, that distance is $y_i - w^\\top x_i$.\n\n1. **Gaussian noise moves the bell.** With $y_i = w^\\top x_i + \\varepsilon_i$ and $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, we get $y_i \\sim \\mathcal N(w^\\top x_i,\\sigma^2)$. The prediction becomes the mean, so it takes the place that $\\mu$ had for the heights.\n\n2. **The exponent measures distance from the mean.** For heights, the exponent held $(x_i-\\mu)^2$, which is how far the point is from the centre. Put $w^\\top x_i$ in place of $\\mu$ and $y_i$ in place of $x_i$, and you get\n$$\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\nThe quantity $y_i - w^\\top x_i$ is the residual $r_i$: the vertical gap between the point and the line.\n\n3. **The log brings it out.** The log cancels the $\\exp$, and the i.i.d. product becomes a sum:\n$$\\mathcal L = \\text{const} - \\frac{1}{2\\sigma^2}\\sum_i r_i^2$$\n\n4. **Max becomes min.** A negative constant multiplies $\\sum_i r_i^2$, so maximising $\\mathcal L$ means minimising $\\sum_i r_i^2$.\n\n5. **The same sum in matrix form.** Stack the residuals as $r = y - Xw$. Then $\\sum_i r_i^2 = r^\\top r = \\|y-Xw\\|_2^2$, which is the $J(w)$ whose gradient is in your passage.\n\nAfter step 4 the Gaussian has done its job. All that's left is the squared residuals, and everything from $J(w)$ onward is calculus on that sum.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxnqstg1_c2868b58",
+				"updates": [
+					{
+						"id": "msg_mxnr25uv_a148249e",
+						"role": "assistant",
+						"text": "The residual is the Gaussian's \"distance from the centre\" term. Once the bell is centred on the prediction, that distance is $y_i - w^\\top x_i$.\n\n1. **Gaussian noise moves the bell.** With $y_i = w^\\top x_i + \\varepsilon_i$ and $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, we get $y_i \\sim \\mathcal N(w^\\top x_i,\\sigma^2)$. The prediction becomes the mean, so it takes the place that $\\mu$ had for the heights.\n\n2. **The exponent measures distance from the mean.** For heights, the exponent held $(x_i-\\mu)^2$, which is how far the point is from the centre. Put $w^\\top x_i$ in place of $\\mu$ and $y_i$ in place of $x_i$, and you get\n$$\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\nThe quantity $y_i - w^\\top x_i$ is the residual $r_i$: the vertical gap between the point and the line.\n\n3. **The log brings it out.** The log cancels the $\\exp$, and the i.i.d. product becomes a sum:\n$$\\mathcal L = \\text{const} - \\frac{1}{2\\sigma^2}\\sum_i r_i^2$$\n\n4. **Max becomes min.** A negative constant multiplies $\\sum_i r_i^2$, so maximising $\\mathcal L$ means minimising $\\sum_i r_i^2$.\n\n5. **The same sum in matrix form.** Stack the residuals as $r = y - Xw$. Then $\\sum_i r_i^2 = r^\\top r = \\|y-Xw\\|_2^2$, which is the $J(w)$ whose gradient is in your passage.\n\nAfter step 4 the Gaussian has done its job. All that's left is the squared residuals, and everything from $J(w)$ onward is calculus on that sum.",
+						"at": "2026-12-14T20:53:28.736Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_419282fc867749c1a8be9bf9591e80dc",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797281608736
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01S1StaX2qPwd8TXPKSX9QHD",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Solving $\\nabla_w J = 0$: undoing a matrix\n\nYou answered \"I don't know\", which is reasonable: this step needs the **matrix inverse**, and we haven't covered it yet. (Your side question about how the Gaussian turned into residuals got answered by the helper. The short version: the residual $y_i - w^\\top x_i$ is the Gaussian's \"distance from the centre\" once the centre is the prediction. If any of that is still unclear, tell me.)\n\n### Step 1: rearrange into the normal equations\n\nStart from the gradient, divide by 2, and move $X^\\top y$ across:\n\n$$-2X^\\top y + 2X^\\top X w = 0 \\;\\;\\Longrightarrow\\;\\; X^\\top X\\, w = X^\\top y$$\n\n> [!IMPORTANT]\n> These are the **normal equations** (slide p. 23): $\\;X^\\top X\\,w = X^\\top y$.\n> Shapes: $(D\\times D)(D\\times 1) = D\\times 1$ on the left, and $(D\\times N)(N\\times 1) = D\\times 1$ on the right. That's $D$ equations for the $D$ unknowns $w_1,\\dots,w_D$.\n\nThe scalar version is $x^2 w = xy$, which you solve by dividing. The question is how to \"divide\" by the matrix $X^\\top X$.\n\n### Step 2: what an inverse is\n\nThe **identity matrix** $I$ is the matrix that does nothing: ones on the diagonal, zeros everywhere else, and $Iw = w$ for every $w$. For $D=2$:\n$$I = \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\qquad \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}w_1\\\\w_2\\end{pmatrix} = \\begin{pmatrix}w_1\\\\w_2\\end{pmatrix}$$\n\nThe **inverse** of a square matrix $A$, written $A^{-1}$, is the matrix that undoes $A$:\n\n> [!IMPORTANT]\n> $$A^{-1}A = I$$\n> This is the matrix analogue of $\\tfrac{1}{a}\\cdot a = 1$. Only **square** matrices can have one, and not every square matrix does (just as $a = 0$ has no $\\tfrac1a$).\n\nExample: $A = \\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ has $A^{-1} = \\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$. Check row 1 of $A^{-1}$ against the columns of $A$: $1\\cdot2 + (-1)\\cdot1 = 1$ and $1\\cdot1 + (-1)\\cdot1 = 0$. Row 2: $-2+2 = 0$ and $-1+2 = 1$. So the product is $I$. ✓\n\n### Step 3: multiply both sides on the left\n\nApply $(X^\\top X)^{-1}$ to both sides of the normal equations, **on the left**:\n\n$$\\underbrace{(X^\\top X)^{-1}X^\\top X}_{I}\\,w = (X^\\top X)^{-1}X^\\top y \\;\\;\\Longrightarrow\\;\\; w = (X^\\top X)^{-1}X^\\top y$$\n\n> [!IMPORTANT]\n> **The OLS solution** (slide p. 24), valid when $X^\\top X$ is invertible:\n> $$\\hat w_{\\text{MLE}} = \\hat w_{\\text{OLS}} = (X^\\top X)^{-1}X^\\top y$$\n\nWhy each of the tempting alternatives fails:\n- **The side matters.** With matrices, $AB \\neq BA$ in general. The inverse has to sit right next to the $X^\\top X$ it cancels, which is on the left of $w$. Writing $X^\\top y\\,(X^\\top X)^{-1}$ doesn't even have valid shapes: a $D\\times 1$ times a $D\\times D$.\n- **No entry-by-entry division.** $X^\\top X$ mixes the unknowns. Row 1 of the system involves both $w_1$ and $w_2$, so dividing entries can't separate them. The inverse does.\n- **Why not $X^{-1}y$?** $X$ is $N\\times D$, typically with far more rows than columns (100 houses, 3 features). It isn't square, so it has no inverse. $X^\\top X$ is always $D\\times D$, which is why it shows up.\n\nThat's the whole first lecture: Gaussian noise → least squares → the normal equations → one closed-form formula for $w$. The phrase \"when $X^\\top X$ is invertible\" is what slide p. 25 picks up next."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3441,
+				"cacheRead": 21319,
+				"cacheWrite": 102553,
+				"totalTokens": 127315,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797281766242,
+			"cliContextWindow": 1000000,
+			"durationMs": 30107,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnr6djp_2037efbd"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01S1StaX2qPwd8TXPKSX9QHD",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797281796349,
+			"id": "msg_mxnr6djp_ba3693c8"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Mgw3PaqUWKN8RGy2Tk2smp",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "normaleq",
+						"question": "For some dataset you compute\n$$X^\\top X = \\begin{pmatrix}2&1\\\\1&1\\end{pmatrix},\\qquad X^\\top y = \\begin{pmatrix}5\\\\3\\end{pmatrix},\\qquad (X^\\top X)^{-1} = \\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}.$$\nWhat is $\\hat w_{\\text{OLS}}$?",
+						"options": [
+							{
+								"label": "$\\begin{pmatrix}2\\\\1\\end{pmatrix}$",
+								"value": "a"
+							},
+							{
+								"label": "$\\begin{pmatrix}2.5\\\\3\\end{pmatrix}$",
+								"value": "b"
+							},
+							{
+								"label": "$\\begin{pmatrix}13\\\\8\\end{pmatrix}$",
+								"value": "c"
+							},
+							{
+								"label": "$\\begin{pmatrix}5\\\\3\\end{pmatrix}$",
+								"value": "d"
+							}
+						],
+						"explanation": "$\\hat w = (X^\\top X)^{-1}X^\\top y$. Row 1: $1\\cdot5 + (-1)\\cdot3 = 2$. Row 2: $-1\\cdot5 + 2\\cdot3 = 1$. So $\\hat w = (2,1)^\\top$.\n\nCheck it against the normal equations $X^\\top X\\,w = X^\\top y$: $2\\cdot2 + 1\\cdot1 = 5$ ✓ and $1\\cdot2 + 1\\cdot1 = 3$ ✓.\n\n- $(2.5, 3)^\\top$ divides entry by entry ($5/2$, $3/1$) and ignores the off-diagonal terms that link $w_1$ and $w_2$. Plug it in: $2(2.5)+3 = 8 \\neq 5$.\n- $(13, 8)^\\top$ multiplies by $X^\\top X$ instead of by its inverse.\n- $(5,3)^\\top$ is just $X^\\top y$, which treats $X^\\top X$ as if it were $I$.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797281796357,
+			"cliContextWindow": 1000000,
+			"durationMs": 12,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnr6djp_6ffa7196"
 		}
 	],
 	"version": 2,
@@ -6160,6 +6368,46 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_mxnr25uv_a148249e",
+			"messageId": "msg_mxnr25uv_a148249e",
+			"at": "2026-12-14T20:53:28.736Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 831,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 37549,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "9e533d2d-2f6f-407b-975f-944d4a77a22c",
+			"messageId": "msg_mxnr6djp_2037efbd",
+			"at": "2026-12-14T20:56:36.425Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3441,
+					"cacheReadTokens": 21319,
+					"cacheWriteTokens": 102553,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -6485,6 +6733,33 @@
 					"at": "2026-12-13T16:36:35.585Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_1795d86fb9f84e23b1a8f9fb8430ed60"
+				}
+			]
+		},
+		{
+			"id": "side_msg_mxnqstg1_c2868b58",
+			"anchor": {
+				"messageId": "msg_mxnqstg1_c2868b58",
+				"partId": "msg_mxnqstg1_c2868b58-t0",
+				"blockIndex": 0,
+				"blockText": "Correct: $2Aw = (6,8)^\\top$, then adding $b$ gives $(10,7)^\\top$. You applied both rules properly.\n\n## Setting the gradient to zero (slides pp. 23–24)\n\nWe now have the gradient of the least-squares loss:\n\n$$\\nabla_w J = -2X^\\top y + 2X^\\top X w$$\n\nAt the bottom of the bowl, every partial derivative is zero. So we set this vector equal to $0$ and solve for $w$, the same last step as in the coin and Gaussian examples. The difference is that this is now a **system of $D$ equations** in $D$ unknowns. In the scalar version, $-2xy + 2x^2 w = 0$ gives $w = y/x$. Here there's no dividing by a matrix, so ask what the matrix analogue of dividing is."
+			},
+			"open": true,
+			"createdAt": "2026-12-14T20:53:19.763Z",
+			"messages": [
+				{
+					"id": "ask_419282fc867749c1a8be9bf9591e80dc",
+					"role": "user",
+					"text": "Explain the transition from gaussians to residuals",
+					"at": "2026-12-14T20:53:19.763Z"
+				},
+				{
+					"id": "msg_mxnr25uv_a148249e",
+					"role": "assistant",
+					"text": "The residual is the Gaussian's \"distance from the centre\" term. Once the bell is centred on the prediction, that distance is $y_i - w^\\top x_i$.\n\n1. **Gaussian noise moves the bell.** With $y_i = w^\\top x_i + \\varepsilon_i$ and $\\varepsilon_i\\sim\\mathcal N(0,\\sigma^2)$, we get $y_i \\sim \\mathcal N(w^\\top x_i,\\sigma^2)$. The prediction becomes the mean, so it takes the place that $\\mu$ had for the heights.\n\n2. **The exponent measures distance from the mean.** For heights, the exponent held $(x_i-\\mu)^2$, which is how far the point is from the centre. Put $w^\\top x_i$ in place of $\\mu$ and $y_i$ in place of $x_i$, and you get\n$$\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\!\\left(-\\frac{(y_i - w^\\top x_i)^2}{2\\sigma^2}\\right)$$\nThe quantity $y_i - w^\\top x_i$ is the residual $r_i$: the vertical gap between the point and the line.\n\n3. **The log brings it out.** The log cancels the $\\exp$, and the i.i.d. product becomes a sum:\n$$\\mathcal L = \\text{const} - \\frac{1}{2\\sigma^2}\\sum_i r_i^2$$\n\n4. **Max becomes min.** A negative constant multiplies $\\sum_i r_i^2$, so maximising $\\mathcal L$ means minimising $\\sum_i r_i^2$.\n\n5. **The same sum in matrix form.** Stack the residuals as $r = y - Xw$. Then $\\sum_i r_i^2 = r^\\top r = \\|y-Xw\\|_2^2$, which is the $J(w)$ whose gradient is in your passage.\n\nAfter step 4 the Gaussian has done its job. All that's left is the squared residuals, and everything from $J(w)$ onward is calculus on that sum.",
+					"at": "2026-12-14T20:53:28.736Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_419282fc867749c1a8be9bf9591e80dc"
 				}
 			]
 		}
