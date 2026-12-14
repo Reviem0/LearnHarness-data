@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-14T21:30:46.556Z",
+	"updatedAt": "2026-12-14T21:37:08.139Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -6212,6 +6212,179 @@
 			"durationMs": 13,
 			"thinkingLevel": "medium",
 			"id": "msg_mxnsebh6_274edeb7"
+		},
+		{
+			"id": "msg_mxnslwv7_7d654a6f",
+			"role": "toolResult",
+			"toolCallId": "toolu_019fXL9n6LFzvdfp1TUGeN3z",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":1,\"C\":4,\"D\":3},\"answers\":[{\"index\":2,\"label\":\"An extremely long, nearly flat valley with one barely-lowest point; $\\\\hat w$ can have huge entries that swing wildly if the data changes slightly\",\"letter\":\"B\"}],\"correct\":true,\"confidence\":0}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "The cm and m columns are now *nearly* proportional: $Xv$ is tiny but not exactly $0$ for $v=(1,-100)^\\top$. $(X^\\top X)^{-1}$ exists. What do you expect the loss surface and $\\hat w_{\\text{OLS}}$ to look like?",
+				"options": [
+					{
+						"index": 1,
+						"label": "A normal round bowl, because the inverse exists, so $\\hat w$ is as reliable as with independent features"
+					},
+					{
+						"index": 2,
+						"label": "An extremely long, nearly flat valley with one barely-lowest point; $\\hat w$ can have huge entries that swing wildly if the data changes slightly"
+					},
+					{
+						"index": 3,
+						"label": "Still a trough with no minimum at all, so the formula gives an error"
+					},
+					{
+						"index": 4,
+						"label": "An extremely long, nearly flat valley, but $\\hat w$ always lands at the point closest to the origin, so its entries stay small"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 1,
+					"C": 4,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "An extremely long, nearly flat valley with one barely-lowest point; $\\hat w$ can have huge entries that swing wildly if the data changes slightly",
+						"value": "a",
+						"index": 2
+					}
+				],
+				"answeredAt": "2026-12-14T21:36:40.843Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "Moving along $v$ now changes the loss only very slightly, so the trough's floor tilts a tiny bit: it becomes a very long, very shallow valley with a unique but poorly defined bottom. Where along the valley the bottom sits is decided by the tiny measurement errors. Change the data a little and the bottom can slide a long way along $v=(1,-100)^\\top$, giving weights like $(+500, -49{,}800)$ one time and $(-300, +30{,}200)$ another. These large cm and m weights almost cancel each other. That is **ill-conditioning**: the inverse exists, but the answer is huge and unstable. OLS has no built-in preference for small weights (option c); adding that preference is exactly what ridge regression does next.",
+				"correct": true,
+				"confidence": 0
+			},
+			"isError": false,
+			"timestamp": 1797284200867
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01MpUcyFkR7UFRA7UTSTehCs",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Resolving your prediction: ill-conditioning\n\nCorrect (your confidence read as 0, so I'll make it concrete). In the exact case, moving along $v$ changed the loss by exactly zero. Now it changes the loss by a *tiny* amount. The flat floor tilts very slightly, so there's technically one lowest point, but it sits in a valley so shallow that tiny changes in the data can slide it a long way.\n\n### Seeing the instability in numbers\n\nTake a nearly singular matrix, with $e = 0.0001$:\n\n$$X^\\top X = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1+e \\end{pmatrix}$$\n\nIts two columns are almost identical. Solve the normal equations $X^\\top X\\,w = X^\\top y$ for three right-hand sides that differ only in the 4th decimal place:\n\n| $X^\\top y$ | $\\hat w$ |\n|---|---|\n| $(2,\\ 2.0001)^\\top$ | $(1,\\ 1)^\\top$ |\n| $(2,\\ 2.0002)^\\top$ | $(0,\\ 2)^\\top$ |\n| $(2,\\ 2.0011)^\\top$ | $(-9,\\ 11)^\\top$ |\n\nYou can check the last row: $-9 + 11 = 2$ ✓ and $-9 + 11(1.0001) = 2.0011$ ✓.\n\nA change of $0.001$ in the data flipped the first weight from $+1$ to $-9$. The weights grow large and **cancel each other**, which is what huge cm/m weights like $(+500, -49{,}800)$ look like. This is the lecturer's point: the weights become \"super large, quite unstable\". You can't trust or interpret them, and a fresh dataset would give completely different ones.\n\n### Measuring it: eigenvalues (the lecturer's \"condition number\")\n\nThe lecturer measured this with eigenvalues, and they turn out to describe the valley's shape exactly.\n\nAn **eigenvector** $u$ of a matrix $A$ is a direction that $A$ only stretches, without rotating it: $A u = \\lambda u$. The number $\\lambda$ is its **eigenvalue**, the stretch factor. Take $u$ to have length 1 ($u^\\top u = 1$).\n\nNow move from the best $\\hat w$ a distance $t$ along an eigenvector $u$ of $X^\\top X$. The predictions change by $X(tu)$, and the extra loss you pay is the squared size of that change:\n\n$$\\|X(t\\,u)\\|^2 = t^2\\,u^\\top X^\\top X\\,u = t^2\\,u^\\top(\\lambda u) = \\lambda\\,t^2$$\n\n(Strictly, this is how the loss rises above its minimum: the cross term vanishes at $\\hat w$ because of the normal equations.)\n\n> [!IMPORTANT]\n> **Each eigenvalue of $X^\\top X$ is the steepness of the loss valley along its eigenvector.**\n> - $\\lambda$ large: a steep wall, so the data pins $w$ down firmly in that direction.\n> - $\\lambda = 0$: a perfectly flat floor (exact collinearity, $Xu = 0$), so the matrix is singular.\n> - $\\lambda$ tiny: a nearly flat floor, so $w$ drifts far along that direction at the slightest nudge.\n>\n> The **condition number** $\\;\\kappa = \\lambda_{\\max}/\\lambda_{\\min}\\;$ compares the steepest direction with the flattest. A huge $\\kappa$ means the matrix is **ill-conditioned**.\n\nFor the example matrix above, the eigenvalues are about $2$ and $0.00005$, so $\\kappa \\approx 40{,}000$. In the lecture's words: a nearly zero smallest eigenvalue makes this ratio huge.\n\nHold on to \"eigenvalue = steepness\". The first fix in Lecture 2 adds a constant $\\lambda$ to every eigenvalue, which steepens every direction at once."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3073,
+				"cacheRead": 130627,
+				"cacheWrite": 2007,
+				"totalTokens": 135709,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797284200945,
+			"cliContextWindow": 400000,
+			"durationMs": 27171,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnsmhwo_4c9bae99"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01MpUcyFkR7UFRA7UTSTehCs",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797284228116,
+			"id": "msg_mxnsmhwo_ae9daa57"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01NrvjCp6bzGZUtDDQi3tvYz",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "singular",
+						"question": "Two datasets have $X^\\top X$ with these eigenvalues:\n\n- Dataset P: $\\lambda = 500,\\ 0.005$\n- Dataset Q: $\\lambda = 20,\\ 10$\n\nWhich dataset gives an unstable $\\hat w_{\\text{OLS}}$, and why?",
+						"options": [
+							{
+								"label": "P: $\\kappa = 500/0.005 = 100{,}000$, so the valley is nearly flat in one direction and $\\hat w$ can drift far along it",
+								"value": "a"
+							},
+							{
+								"label": "P: its largest eigenvalue $500$ makes the valley very steep, which pushes $\\hat w$ to huge values",
+								"value": "b"
+							},
+							{
+								"label": "Q: $\\kappa = 20 - 10 = 10$ is larger than P's, so Q is worse conditioned",
+								"value": "c"
+							},
+							{
+								"label": "Neither: both matrices have only nonzero eigenvalues, so both are invertible and $\\hat w$ is stable",
+								"value": "d"
+							}
+						],
+						"explanation": "Stability depends on the *flattest* direction relative to the steepest, i.e. $\\kappa = \\lambda_{\\max}/\\lambda_{\\min}$. P has $\\kappa = 100{,}000$: along the $\\lambda = 0.005$ eigenvector the loss barely rises ($0.005\\,t^2$), so a small change in data can slide $\\hat w$ a long way. Q has $\\kappa = 2$, a well-rounded bowl. Option (b) blames the steep direction, but steepness pins $w$ down; the trouble is the shallow one. Option (c) uses a difference instead of a ratio. Option (d) confuses *invertible* with *stable*: a nonzero but tiny eigenvalue means an inverse exists, yet the solution is still unreliable. That is the gap between singular and ill-conditioned.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797284228123,
+			"cliContextWindow": 400000,
+			"durationMs": 9,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnsmhwo_78737ffd"
 		}
 	],
 	"version": 2,
@@ -7058,6 +7231,30 @@
 					"outputTokens": 1793,
 					"cacheReadTokens": 21319,
 					"cacheWriteTokens": 109308,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "26647cba-e812-4fd1-b68c-dd77dd776476",
+			"messageId": "msg_mxnsmhwo_4c9bae99",
+			"at": "2026-12-14T21:37:08.208Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3073,
+					"cacheReadTokens": 130627,
+					"cacheWriteTokens": 2007,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
