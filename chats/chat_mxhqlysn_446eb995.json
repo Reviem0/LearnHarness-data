@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-14T21:37:08.139Z",
+	"updatedAt": "2026-12-14T21:43:49.270Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -6385,6 +6385,179 @@
 			"durationMs": 9,
 			"thinkingLevel": "medium",
 			"id": "msg_mxnsmhwo_78737ffd"
+		},
+		{
+			"id": "msg_mxnsuu79_9f77079f",
+			"role": "toolResult",
+			"toolCallId": "toolu_01NrvjCp6bzGZUtDDQi3tvYz",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":3,\"C\":1,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"P: $\\\\kappa = 500/0.005 = 100{,}000$, so the valley is nearly flat in one direction and $\\\\hat w$ can drift far along it\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Two datasets have $X^\\top X$ with these eigenvalues:\n\n- Dataset P: $\\lambda = 500,\\ 0.005$\n- Dataset Q: $\\lambda = 20,\\ 10$\n\nWhich dataset gives an unstable $\\hat w_{\\text{OLS}}$, and why?",
+				"options": [
+					{
+						"index": 1,
+						"label": "P: its largest eigenvalue $500$ makes the valley very steep, which pushes $\\hat w$ to huge values"
+					},
+					{
+						"index": 2,
+						"label": "Q: $\\kappa = 20 - 10 = 10$ is larger than P's, so Q is worse conditioned"
+					},
+					{
+						"index": 3,
+						"label": "P: $\\kappa = 500/0.005 = 100{,}000$, so the valley is nearly flat in one direction and $\\hat w$ can drift far along it"
+					},
+					{
+						"index": 4,
+						"label": "Neither: both matrices have only nonzero eigenvalues, so both are invertible and $\\hat w$ is stable"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 3,
+					"C": 1,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "P: $\\kappa = 500/0.005 = 100{,}000$, so the valley is nearly flat in one direction and $\\hat w$ can drift far along it",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-14T21:43:37.295Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "Stability depends on the *flattest* direction relative to the steepest, i.e. $\\kappa = \\lambda_{\\max}/\\lambda_{\\min}$. P has $\\kappa = 100{,}000$: along the $\\lambda = 0.005$ eigenvector the loss barely rises ($0.005\\,t^2$), so a small change in data can slide $\\hat w$ a long way. Q has $\\kappa = 2$, a well-rounded bowl. Option (b) blames the steep direction, but steepness pins $w$ down; the trouble is the shallow one. Option (c) uses a difference instead of a ratio. Option (d) confuses *invertible* with *stable*: a nonzero but tiny eigenvalue means an inverse exists, yet the solution is still unreliable. That is the gap between singular and ill-conditioned.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797284617318
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01XwGUNFfZPhFzHKS5GNZqJz",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. P's flattest direction has steepness $0.005$ against $500$ for its steepest, so $\\kappa = 100{,}000$ and $\\hat w$ can slide almost freely along that direction.\n\nThat's the end of Lecture 1 (slide p. 26). Its cliffhanger: $\\hat w_{\\text{OLS}}$ can be unstable or fail completely, so how do we get a stable solution?\n\n## Lecture 2 begins: the fix (slides pp. 29–30)\n\nThe diagnosis tells you what a fix needs to do. The problem is a direction where $X^\\top X$ has an eigenvalue at or near **zero**, which makes the valley floor flat or nearly flat. A fix should lift that eigenvalue away from zero.\n\nThe lecturer's fix is to add a small multiple of the identity matrix before inverting: replace $X^\\top X$ with $X^\\top X + \\lambda I$, where $\\lambda > 0$. (This $\\lambda$ is a chosen constant, the **regularisation strength**. It's a different thing from the eigenvalue symbols, which I'll now write as $\\lambda_j$ to keep them apart.)"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1276,
+				"cacheRead": 132634,
+				"cacheWrite": 3283,
+				"totalTokens": 137195,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797284617396,
+			"cliContextWindow": 400000,
+			"durationMs": 11850,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnsv3f8_2c5c40d3"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01XwGUNFfZPhFzHKS5GNZqJz",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797284629247,
+			"id": "msg_mxnsv3f8_a3723b70"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01EuA2ZNkjkb9iM7mQk5KFrg",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "ridge",
+						"question": "Let $u$ be an eigenvector of $X^\\top X$ with eigenvalue $\\lambda_j$, so $X^\\top X\\,u = \\lambda_j u$. Compute $(X^\\top X + \\lambda I)\\,u$. What does adding $\\lambda I$ do to the eigenvalues?",
+						"options": [
+							{
+								"label": "$(\\lambda_j + \\lambda)\\,u$: every eigenvalue shifts up by $\\lambda$, so even $\\lambda_j = 0$ becomes $\\lambda > 0$",
+								"value": "a"
+							},
+							{
+								"label": "$\\lambda_j\\lambda\\,u$: every eigenvalue is multiplied by $\\lambda$, so $\\lambda_j = 0$ stays $0$",
+								"value": "b"
+							},
+							{
+								"label": "$(\\lambda_j + \\lambda)\\,u$, but only the zero eigenvalues change; the nonzero ones stay the same",
+								"value": "c"
+							},
+							{
+								"label": "$\\lambda_j u + \\lambda$: a vector plus a number, so the eigenvectors are destroyed",
+								"value": "d"
+							}
+						],
+						"explanation": "Distribute: $(X^\\top X + \\lambda I)u = X^\\top X u + \\lambda I u = \\lambda_j u + \\lambda u = (\\lambda_j + \\lambda)u$. The same $u$ is still an eigenvector, and its eigenvalue rises by exactly $\\lambda$. This holds for every eigenvector, so *all* eigenvalues shift up by $\\lambda$, not only the zero ones. A zero eigenvalue becomes $\\lambda > 0$, so no direction is flat any more, and the matrix becomes invertible. Option (b) multiplies instead of adds. Option (d) forgets that $Iu = u$ is a vector.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797284629253,
+			"cliContextWindow": 400000,
+			"durationMs": 11,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnsv3f8_e2b6cafa"
 		}
 	],
 	"version": 2,
@@ -7267,6 +7440,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "a4ab720f-093b-45f4-b8b0-986bf74ebc71",
+			"messageId": "msg_mxnsv3f8_2c5c40d3",
+			"at": "2026-12-14T21:43:49.323Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1276,
+					"cacheReadTokens": 132634,
+					"cacheWriteTokens": 3283,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -7559,6 +7756,81 @@
 							"outputTokens": 181,
 							"cacheReadTokens": 2159,
 							"cacheWriteTokens": 1828,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797284228267,
+			"at": "2026-12-14T21:37:40.855Z",
+			"durationMs": 32585,
+			"stats": {
+				"nodes": 17,
+				"chains": 8
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 6685,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 15286,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 826,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 13529,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797284260862,
+			"at": "2026-12-14T21:38:00.934Z",
+			"durationMs": 20069,
+			"stats": {
+				"nodes": 3,
+				"chains": 3,
+				"droppedChains": 1
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 842,
+							"cacheReadTokens": 11345,
+							"cacheWriteTokens": 2931,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:haiku",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 346,
+							"cacheReadTokens": 2159,
+							"cacheWriteTokens": 5508,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}
