@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-14T20:56:36.374Z",
+	"updatedAt": "2026-12-14T21:00:38.424Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -5630,6 +5630,179 @@
 			"durationMs": 12,
 			"thinkingLevel": "medium",
 			"id": "msg_mxnr6djp_6ffa7196"
+		},
+		{
+			"id": "msg_mxnrbbnp_ec32e741",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Mgw3PaqUWKN8RGy2Tk2smp",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":2,\"D\":3},\"answers\":[{\"index\":1,\"label\":\"$\\\\begin{pmatrix}2\\\\\\\\1\\\\end{pmatrix}$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "For some dataset you compute\n$$X^\\top X = \\begin{pmatrix}2&1\\\\1&1\\end{pmatrix},\\qquad X^\\top y = \\begin{pmatrix}5\\\\3\\end{pmatrix},\\qquad (X^\\top X)^{-1} = \\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}.$$\nWhat is $\\hat w_{\\text{OLS}}$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\begin{pmatrix}2\\\\1\\end{pmatrix}$"
+					},
+					{
+						"index": 2,
+						"label": "$\\begin{pmatrix}5\\\\3\\end{pmatrix}$"
+					},
+					{
+						"index": 3,
+						"label": "$\\begin{pmatrix}2.5\\\\3\\end{pmatrix}$"
+					},
+					{
+						"index": 4,
+						"label": "$\\begin{pmatrix}13\\\\8\\end{pmatrix}$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 2,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\begin{pmatrix}2\\\\1\\end{pmatrix}$",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-14T21:00:27.185Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "$\\hat w = (X^\\top X)^{-1}X^\\top y$. Row 1: $1\\cdot5 + (-1)\\cdot3 = 2$. Row 2: $-1\\cdot5 + 2\\cdot3 = 1$. So $\\hat w = (2,1)^\\top$.\n\nCheck it against the normal equations $X^\\top X\\,w = X^\\top y$: $2\\cdot2 + 1\\cdot1 = 5$ ✓ and $1\\cdot2 + 1\\cdot1 = 3$ ✓.\n\n- $(2.5, 3)^\\top$ divides entry by entry ($5/2$, $3/1$) and ignores the off-diagonal terms that link $w_1$ and $w_2$. Plug it in: $2(2.5)+3 = 8 \\neq 5$.\n- $(13, 8)^\\top$ multiplies by $X^\\top X$ instead of by its inverse.\n- $(5,3)^\\top$ is just $X^\\top y$, which treats $X^\\top X$ as if it were $I$.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797282027205
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01LJ3KdHHQAkXpPeg3ZKRFec",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct: $(2,1)^\\top$, and it satisfies both normal equations.\n\n## When the formula breaks (slide p. 25)\n\n$\\hat w = (X^\\top X)^{-1}X^\\top y$ requires the inverse to exist. The lecturer's point was that in real data it often doesn't. The slide's example is a dataset that records a person's height twice, once in centimetres and once in metres:\n\n$$X = \\begin{pmatrix} 170 & 1.70 \\\\ 180 & 1.80 \\\\ 160 & 1.60 \\end{pmatrix}\\qquad(\\text{column 2} = 0.01\\times\\text{column 1})$$\n\nBefore any theory about inverses, try a particular weight vector on this $X$."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1209,
+				"cacheRead": 123872,
+				"cacheWrite": 3633,
+				"totalTokens": 128716,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797282027297,
+			"cliContextWindow": 400000,
+			"durationMs": 11106,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnrbkbb_7b16a18f"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01LJ3KdHHQAkXpPeg3ZKRFec",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797282038404,
+			"id": "msg_mxnrbkbb_ea49190d"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01N97G93M25RW28dPFZ4cT9Z",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "singular",
+						"question": "With $X = \\begin{pmatrix} 170 & 1.70 \\\\ 180 & 1.80 \\\\ 160 & 1.60 \\end{pmatrix}$, compute $Xv$ for $v = \\begin{pmatrix}1\\\\-100\\end{pmatrix}$. Suppose $\\hat w$ fits the data with some loss $J(\\hat w)$. What does your result say about the least-squares problem?",
+						"options": [
+							{
+								"label": "$Xv = 0$, so $\\hat w + t\\,v$ gives identical predictions and identical loss for every $t$; there is no single best $w$",
+								"value": "a"
+							},
+							{
+								"label": "$Xv = 0$, so $v$ is the best weight vector, since its predictions have zero error",
+								"value": "b"
+							},
+							{
+								"label": "$Xv \\neq 0$, so the columns are independent and $\\hat w$ is unique",
+								"value": "c"
+							},
+							{
+								"label": "$Xv = 0$, but this doesn't matter because there are more rows ($N=3$) than columns ($D=2$)",
+								"value": "d"
+							}
+						],
+						"explanation": "Row 1: $170\\cdot1 + 1.70\\cdot(-100) = 0$, and likewise for every row, so $Xv = 0$. Then $X(\\hat w + tv) = X\\hat w + tXv = X\\hat w$: the predictions don't change, so neither does the loss. The whole line of weight vectors $\\hat w + tv$ fits equally well, so there's no unique minimiser. That is exactly what \"$X^\\top X$ has no inverse\" means. Option (b) confuses zero **predictions** with zero **error**: $Xv=0$ predicts 0 for every price. Option (d): extra rows don't help, because every row inherits the same cm/m relationship between the columns.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797282038409,
+			"cliContextWindow": 400000,
+			"durationMs": 9,
+			"thinkingLevel": "medium",
+			"id": "msg_mxnrbkbb_10031192"
 		}
 	],
 	"version": 2,
@@ -6396,6 +6569,30 @@
 					"outputTokens": 3441,
 					"cacheReadTokens": 21319,
 					"cacheWriteTokens": 102553,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "dc76dc43-9038-43cc-99e5-b847957bf139",
+			"messageId": "msg_mxnrbkbb_7b16a18f",
+			"at": "2026-12-14T21:00:38.476Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1209,
+					"cacheReadTokens": 123872,
+					"cacheWriteTokens": 3633,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
