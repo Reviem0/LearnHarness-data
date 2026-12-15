@@ -1,0 +1,26 @@
+{
+	"id": "job_mxp92cqn_5856f8d9",
+	"kind": "pdf",
+	"chatId": "chat_mxp9267s_009d2b1e",
+	"toolCallId": "agy_2b676f05-85ef-46cb-8b84-026fee4dfe43",
+	"input": {
+		"path": "C:\\Users\\iftee\\Desktop\\week2.pdf",
+		"question": "Provide a complete, structured overview of week2.pdf: every slide/section topic, key definitions, formulas, diagrams, and worked examples, with page citations. This will be used to plan and probe prerequisites for teaching the lesson."
+	},
+	"status": "error",
+	"activity": "failed",
+	"createdAt": "2026-12-15T22:05:07.967Z",
+	"updatedAt": "2026-12-15T22:05:21.955Z",
+	"error": "the reader crashed — You've hit your 5-hour limit · resets 1:10am (Europe/London) · out of usage credits",
+	"result": {
+		"path": "C:\\Users\\iftee\\Desktop\\week2.pdf",
+		"question": "Provide a complete, structured overview of week2.pdf: every slide/section topic, key definitions, formulas, diagrams, and worked examples, with page citations. This will be used to plan and probe prerequisites for teaching the lesson.",
+		"brief": "PDF failed: the reader crashed — You've hit your 5-hour limit · resets 1:10am (Europe/London) · out of usage credits",
+		"pagesRead": [],
+		"pagesConsulted": []
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
