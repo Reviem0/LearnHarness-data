@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Teach me this lesson using the captions and slides…",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-15T22:32:23.616Z",
+	"updatedAt": "2026-12-15T22:34:07.391Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -2045,6 +2045,149 @@
 			"cliContextWindow": 1048576,
 			"cliContextUsed": 84464,
 			"id": "msg_mxpa1etb_77b6c882"
+		},
+		{
+			"id": "msg_mxpa3d7g_eb87a5ea",
+			"role": "toolResult",
+			"toolCallId": "agy_c5ec66d8-c7a4-47fd-8ddf-145cd3458a99",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":2,\"C\":4,\"D\":3},\"answers\":[{\"index\":1,\"label\":\"Model A is overfitting, Model B generalizes best, and Model C is underfitting.\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "You fit three polynomial models by ordinary least squares on $20$ noisy points from a smooth curve and measure their mean squared error (MSE):\n\n- **Model A:** training MSE $= 0.001$, unseen test MSE $= 4.8$\n- **Model B:** training MSE $= 0.14$, unseen test MSE $= 0.16$\n- **Model C:** training MSE $= 1.9$, unseen test MSE $= 2.0$\n\nWhich diagnosis matches the three models?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Model A is overfitting, Model B generalizes best, and Model C is underfitting."
+					},
+					{
+						"index": 2,
+						"label": "Model A generalizes best, Model B is underfitting, and Model C is overfitting."
+					},
+					{
+						"index": 3,
+						"label": "Models A and B are both overfitting, and Model C generalizes best."
+					},
+					{
+						"index": 4,
+						"label": "Model A is underfitting, Model B generalizes best, and Model C is overfitting."
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 4,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Model A is overfitting, Model B generalizes best, and Model C is underfitting.",
+						"value": "a_over_b_good_c_under",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-15T22:33:54.829Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Model A has near-zero training error ($0.001$) but huge unseen error ($4.8$), which is the signature of **overfitting**: it fitted the training noise instead of the underlying pattern. Model C has large error on *both* training ($1.9$) and unseen data ($2.0$), which is **underfitting**: it is too rigid to capture the pattern at all. Model B achieves low error on unseen data ($0.16$), so it generalizes best.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797374034844
+		},
+		{
+			"id": "steer_job_mxpa1er9_b2282264",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "The demo \"Polynomial overfitting and resampling\" is built, headlessly tested, and rendered in the lesson. Builder notes: This interactive demo plots 15 noisy training points from $f(x) = 0.5x^2 - 0.3x + 0.2$ ($\\sigma = 0.35$) alongside a Legendre-basis Householder QR polynomial fit and live **Training MSE** and **Unseen Test MSE** (200 fixed test points) readouts. Learners can adjust the **Polynomial degree M** slider (1–12), click **Resample training data** to draw new samples, toggle **Keep ghost curves** (up to 12 traces per degree) or **Clear ghosts**, and toggle **Show true curve f(x)**. Try resampling several times at $M = 2$ versus $M = 10$–$12$ to see training error drop toward zero while the ghost curves fan out and unseen test MSE spikes..\nTeach with it — reference its controls by name and point the learner at what to try.",
+			"display": true,
+			"details": {
+				"jobId": "job_mxpa1er9_b2282264",
+				"kind": "demo",
+				"toolCallId": "agy_f2deb636-31ec-476f-ac4e-0ee6582af80c",
+				"result": {
+					"title": "Polynomial overfitting and resampling",
+					"html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Polynomial Overfitting and Resampling</title>\n<style>\n  :root {\n    color-scheme: light dark;\n    --bg: #f8fafc;\n    --surface: #ffffff;\n    --surface-alt: #f1f5f9;\n    --border: #cbd5e1;\n    --border-subtle: #e2e8f0;\n    --text: #0f172a;\n    --text-muted: #475569;\n    --accent: #2563eb;\n    --accent-hover: #1d4ed8;\n    --accent-soft: rgba(37, 99, 235, 0.12);\n    --true-line: #475569;\n    --fit-line: #2563eb;\n    --ghost-line: rgba(59, 130, 246, 0.24);\n    --point-fill: #0f172a;\n    --point-stroke: #ffffff;\n    --grid: #e2e8f0;\n    --axis: #94a3b8;\n    --warn: #b45309;\n    --good: #047857;\n  }\n\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0b1120;\n      --surface: #111827;\n      --surface-alt: #1e293b;\n      --border: #334155;\n      --border-subtle: #1e293b;\n      --text: #f1f5f9;\n      --text-muted: #94a3b8;\n      --accent: #3b82f6;\n      --accent-hover: #60a5fa;\n      --accent-soft: rgba(59, 130, 246, 0.18);\n      --true-line: #94a3b8;\n      --fit-line: #60a5fa;\n      --ghost-line: rgba(96, 165, 250, 0.22);\n      --point-fill: #f8fafc;\n      --point-stroke: #0f172a;\n      --grid: #1e293b;\n      --axis: #475569;\n      --warn: #fbbf24;\n      --good: #34d399;\n    }\n  }\n\n  * {\n    box-sizing: border-box;\n  }\n\n  body {\n    margin: 0;\n    padding: 16px;\n    font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\n    background: var(--bg);\n    color: var(--text);\n    line-height: 1.45;\n  }\n\n  .container {\n    max-width: 900px;\n    margin: 0 auto;\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n  }\n\n  .header {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px 16px;\n  }\n\n  .title {\n    margin: 0;\n    font-size: 1.125rem;\n    font-weight: 650;\n    letter-spacing: -0.01em;\n  }\n\n  .subtitle {\n    margin: 0;\n    font-size: 0.85rem;\n    color: var(--text-muted);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .metrics-row {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n    gap: 10px;\n  }\n\n  .metric-card {\n    background: var(--surface);\n    border: 1px solid var(--border);\n    border-radius: 10px;\n    padding: 10px 14px;\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n  }\n\n  .metric-label {\n    font-size: 0.78rem;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.04em;\n    color: var(--text-muted);\n  }\n\n  .metric-value {\n    font-size: 1.45rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: var(--text);\n  }\n\n  .metric-sub {\n    font-size: 0.76rem;\n    color: var(--text-muted);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .plot-card {\n    background: var(--surface);\n    border: 1px solid var(--border);\n    border-radius: 12px;\n    padding: 12px 12px 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n  }\n\n  .legend {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 10px 18px;\n    padding: 0 6px;\n    font-size: 0.82rem;\n    color: var(--text-muted);\n  }\n\n  .legend-item {\n    display: inline-flex;\n    align-items: center;\n    gap: 7px;\n  }\n\n  .swatch-line {\n    width: 22px;\n    height: 0;\n    border-top: 2.5px solid var(--fit-line);\n    display: inline-block;\n  }\n\n  .swatch-dashed {\n    width: 22px;\n    height: 0;\n    border-top: 2px dashed var(--true-line);\n    display: inline-block;\n  }\n\n  .swatch-ghost {\n    width: 22px;\n    height: 0;\n    border-top: 2px solid var(--ghost-line);\n    display: inline-block;\n  }\n\n  .swatch-dot {\n    width: 8px;\n    height: 8px;\n    border-radius: 50%;\n    background: var(--point-fill);\n    display: inline-block;\n  }\n\n  .canvas-wrap {\n    position: relative;\n    width: 100%;\n    height: 360px;\n  }\n\n  canvas {\n    display: block;\n    width: 100%;\n    height: 100%;\n  }\n\n  .controls-card {\n    background: var(--surface);\n    border: 1px solid var(--border);\n    border-radius: 12px;\n    padding: 14px 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n  }\n\n  .slider-row {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 12px;\n  }\n\n  .slider-label {\n    font-size: 0.9rem;\n    font-weight: 600;\n    min-width: 170px;\n  }\n\n  .degree-badge {\n    display: inline-block;\n    min-width: 28px;\n    text-align: center;\n    padding: 2px 8px;\n    border-radius: 6px;\n    background: var(--accent-soft);\n    color: var(--accent);\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n  }\n\n  input[type=\"range\"] {\n    flex: 1 1 220px;\n    accent-color: var(--accent);\n    cursor: pointer;\n    height: 6px;\n  }\n\n  .actions-row {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 10px 16px;\n  }\n\n  button {\n    appearance: none;\n    border: 1px solid var(--border);\n    border-radius: 8px;\n    padding: 8px 14px;\n    font-size: 0.875rem;\n    font-weight: 600;\n    font-family: inherit;\n    cursor: pointer;\n    transition: background-color 0.12s ease, border-color 0.12s ease;\n  }\n\n  button.primary {\n    background: var(--accent);\n    border-color: var(--accent);\n    color: #ffffff;\n  }\n\n  button.primary:hover {\n    background: var(--accent-hover);\n    border-color: var(--accent-hover);\n  }\n\n  button.secondary {\n    background: var(--surface-alt);\n    color: var(--text);\n  }\n\n  button.secondary:hover {\n    border-color: var(--axis);\n  }\n\n  label.checkbox-label {\n    display: inline-flex;\n    align-items: center;\n    gap: 7px;\n    font-size: 0.875rem;\n    font-weight: 500;\n    cursor: pointer;\n    user-select: none;\n  }\n\n  input[type=\"checkbox\"] {\n    width: 16px;\n    height: 16px;\n    accent-color: var(--accent);\n    cursor: pointer;\n  }\n\n  .ghost-count {\n    font-size: 0.8rem;\n    color: var(--text-muted);\n    font-variant-numeric: tabular-nums;\n    margin-left: auto;\n  }\n\n  @media (max-width: 560px) {\n    body {\n      padding: 10px;\n    }\n    .canvas-wrap {\n      height: 290px;\n    }\n    .ghost-count {\n      margin-left: 0;\n    }\n  }\n</style>\n</head>\n<body>\n<main class=\"container\">\n  <div class=\"header\">\n    <h1 class=\"title\">Polynomial Overfitting &amp; Resampling Variance</h1>\n    <p class=\"subtitle\">True: f(x) = 0.5x&sup2; &minus; 0.3x + 0.2, &sigma; = 0.35, N = 15</p>\n  </div>\n\n  <section class=\"metrics-row\" aria-label=\"Error metrics\">\n    <div class=\"metric-card\">\n      <span class=\"metric-label\">Training MSE</span>\n      <span class=\"metric-value\" id=\"train-mse\">0.000</span>\n      <span class=\"metric-sub\">15 noisy training points</span>\n    </div>\n    <div class=\"metric-card\">\n      <span class=\"metric-label\">Unseen Test MSE</span>\n      <span class=\"metric-value\" id=\"test-mse\">0.000</span>\n      <span class=\"metric-sub\">200 fixed test points (noise floor &approx; 0.123)</span>\n    </div>\n  </section>\n\n  <section class=\"plot-card\" aria-label=\"Polynomial fit plot\">\n    <div class=\"legend\">\n      <span class=\"legend-item\"><span class=\"swatch-line\"></span>Fitted polynomial (M = <span id=\"legend-deg\">2</span>)</span>\n      <span class=\"legend-item\"><span class=\"swatch-dashed\"></span>True curve f(x)</span>\n      <span class=\"legend-item\"><span class=\"swatch-ghost\"></span>Ghost fits (previous samples)</span>\n      <span class=\"legend-item\"><span class=\"swatch-dot\"></span>Training sample (N = 15)</span>\n    </div>\n    <div class=\"canvas-wrap\">\n      <canvas id=\"plot-canvas\" aria-label=\"Scatter plot of training points with fitted polynomial and true curve\"></canvas>\n    </div>\n  </section>\n\n  <section class=\"controls-card\" aria-label=\"Controls\">\n    <div class=\"slider-row\">\n      <label class=\"slider-label\" for=\"degree-slider\">\n        Polynomial degree M: <span class=\"degree-badge\" id=\"degree-value\">2</span>\n      </label>\n      <input id=\"degree-slider\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\">\n    </div>\n\n    <div class=\"actions-row\">\n      <button type=\"button\" class=\"primary\" id=\"resample-btn\">Resample training data</button>\n      <button type=\"button\" class=\"secondary\" id=\"clear-ghosts-btn\">Clear ghosts</button>\n      <label class=\"checkbox-label\">\n        <input type=\"checkbox\" id=\"keep-ghosts-chk\" checked>\n        Keep ghost curves\n      </label>\n      <label class=\"checkbox-label\">\n        <input type=\"checkbox\" id=\"show-true-chk\" checked>\n        Show true curve f(x)\n      </label>\n      <span class=\"ghost-count\" id=\"ghost-count\">Ghosts: 0 / 12</span>\n    </div>\n  </section>\n</main>\n\n<script>\n(() => {\n  'use strict';\n\n  // --- Constants ---\n  const N_TRAIN = 15;\n  const N_TEST = 200;\n  const NOISE_SD = 0.35;\n  const MAX_GHOSTS = 12;\n\n  const X_MIN = -2.1;\n  const X_MAX = 2.1;\n  const Y_MIN = -1.5;\n  const Y_MAX = 4.0;\n\n  // --- True function ---\n  function trueF(x) {\n    return 0.5 * x * x - 0.3 * x + 0.2;\n  }\n\n  // --- Seeded PRNG (Mulberry32) for fixed unseen test set ---\n  function createSeededRng(seed) {\n    let a = seed >>> 0;\n    return function () {\n      a |= 0;\n      a = (a + 0x6D2B79F5) | 0;\n      let t = Math.imul(a ^ (a >>> 15), 1 | a);\n      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n    };\n  }\n\n  // --- Box-Muller normal sampler ---\n  function sampleNormal(rng, mean, sd) {\n    let u1 = rng();\n    while (u1 <= 1e-12) u1 = rng();\n    const u2 = rng();\n    const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);\n    return mean + sd * z;\n  }\n\n  // --- Generate fixed unseen test set (200 evenly spaced points in [-2, 2]) ---\n  const testRng = createSeededRng(20250517);\n  const testData = [];\n  for (let i = 0; i < N_TEST; i++) {\n    const x = -2.0 + (4.0 * i) / (N_TEST - 1);\n    const y = trueF(x) + sampleNormal(testRng, 0, NOISE_SD);\n    testData.push({ x, y });\n  }\n\n  // --- Generate fresh training sample (N=15 smoothly spaced + small jitter in [-2, 2]) ---\n  function generateTrainingSample() {\n    const pts = [];\n    for (let i = 0; i < N_TRAIN; i++) {\n      const base = -1.9 + (3.8 * i) / (N_TRAIN - 1);\n      const jitter = (Math.random() - 0.5) * 0.16;\n      const x = Math.max(-2.0, Math.min(2.0, base + jitter));\n      const y = trueF(x) + sampleNormal(Math.random, 0, NOISE_SD);\n      pts.push({ x, y });\n    }\n    return pts;\n  }\n\n  // --- Orthonormal-style Legendre basis on u = x / 2 in [-1, 1] ---\n  function legendreBasis(x, degree) {\n    const u = x * 0.5;\n    const p = new Float64Array(degree + 1);\n    p[0] = 1.0;\n    if (degree >= 1) {\n      p[1] = u;\n      for (let k = 2; k <= degree; k++) {\n        p[k] = ((2 * k - 1) * u * p[k - 1] - (k - 1) * p[k - 2]) / k;\n      }\n    }\n    return p;\n  }\n\n  // --- Householder QR least squares solver for A * c ≈ y ---\n  // A is m x n (m >= n), stored as array of Float64Array columns or row-major.\n  // Using column-major arrays makes Householder reflections clean and fast.\n  function fitPolynomial(points, degree) {\n    const m = points.length;\n    const n = degree + 1;\n\n    // Build column-major matrix A (n columns of length m) and rhs b (length m)\n    const cols = new Array(n);\n    for (let j = 0; j < n; j++) {\n      cols[j] = new Float64Array(m);\n    }\n    const b = new Float64Array(m);\n\n    for (let i = 0; i < m; i++) {\n      const basis = legendreBasis(points[i].x, degree);\n      for (let j = 0; j < n; j++) {\n        cols[j][i] = basis[j];\n      }\n      b[i] = points[i].y;\n    }\n\n    // Householder QR decomposition in-place on cols and b\n    for (let k = 0; k < n; k++) {\n      const colK = cols[k];\n      let normSq = 0;\n      for (let i = k; i < m; i++) {\n        normSq += colK[i] * colK[i];\n      }\n      const norm = Math.sqrt(normSq);\n      if (norm < 1e-14) continue;\n\n      const alpha = colK[k] >= 0 ? -norm : norm;\n      const v0 = colK[k] - alpha;\n      colK[k] = v0;\n\n      // Compute 2 / (v^T v)\n      let vNormSq = v0 * v0;\n      for (let i = k + 1; i < m; i++) {\n        vNormSq += colK[i] * colK[i];\n      }\n      if (vNormSq < 1e-28) {\n        colK[k] = alpha;\n        continue;\n      }\n      const beta = 2.0 / vNormSq;\n\n      // Apply Householder reflection to remaining columns j = k+1 .. n-1\n      for (let j = k + 1; j < n; j++) {\n        const colJ = cols[j];\n        let dot = 0;\n        for (let i = k; i < m; i++) {\n          dot += colK[i] * colJ[i];\n        }\n        const scale = beta * dot;\n        for (let i = k; i < m; i++) {\n          colJ[i] -= scale * colK[i];\n        }\n      }\n\n      // Apply Householder reflection to rhs b\n      let dotB = 0;\n      for (let i = k; i < m; i++) {\n        dotB += colK[i] * b[i];\n      }\n      const scaleB = beta * dotB;\n      for (let i = k; i < m; i++) {\n        b[i] -= scaleB * colK[i];\n      }\n\n      // Store R[k, k] = alpha\n      colK[k] = alpha;\n    }\n\n    // Back-substitution on upper triangular R\n    const coeffs = new Float64Array(n);\n    for (let k = n - 1; k >= 0; k--) {\n      let sum = b[k];\n      for (let j = k + 1; j < n; j++) {\n        sum -= cols[j][k] * coeffs[j];\n      }\n      const diag = cols[k][k];\n      coeffs[k] = Math.abs(diag) > 1e-14 ? sum / diag : 0.0;\n    }\n\n    return coeffs;\n  }\n\n  function evalPolynomial(coeffs, x) {\n    const degree = coeffs.length - 1;\n    const u = x * 0.5;\n    let p0 = 1.0;\n    let sum = coeffs[0] * p0;\n    if (degree >= 1) {\n      let p1 = u;\n      sum += coeffs[1] * p1;\n      for (let k = 2; k <= degree; k++) {\n        const pk = ((2 * k - 1) * u * p1 - (k - 1) * p0) / k;\n        sum += coeffs[k] * pk;\n        p0 = p1;\n        p1 = pk;\n      }\n    }\n    return sum;\n  }\n\n  function computeMse(coeffs, dataset) {\n    let total = 0;\n    for (let i = 0; i < dataset.length; i++) {\n      const err = evalPolynomial(coeffs, dataset[i].x) - dataset[i].y;\n      total += err * err;\n    }\n    return total / dataset.length;\n  }\n\n  // --- Application state ---\n  const state = {\n    degree: 2,\n    trainPoints: generateTrainingSample(),\n    coeffs: null,\n    ghosts: [], // array of Float64Array coeffs for current degree\n    keepGhosts: true,\n    showTrue: true\n  };\n\n  // --- DOM elements ---\n  const canvas = document.getElementById('plot-canvas');\n  const ctx = canvas.getContext('2d');\n  const degreeSlider = document.getElementById('degree-slider');\n  const degreeValueEl = document.getElementById('degree-value');\n  const legendDegEl = document.getElementById('legend-deg');\n  const trainMseEl = document.getElementById('train-mse');\n  const testMseEl = document.getElementById('test-mse');\n  const resampleBtn = document.getElementById('resample-btn');\n  const clearGhostsBtn = document.getElementById('clear-ghosts-btn');\n  const keepGhostsChk = document.getElementById('keep-ghosts-chk');\n  const showTrueChk = document.getElementById('show-true-chk');\n  const ghostCountEl = document.getElementById('ghost-count');\n\n  // --- Theme helper ---\n  function getThemeColors() {\n    const cs = getComputedStyle(document.documentElement);\n    return {\n      surface: cs.getPropertyValue('--surface').trim(),\n      text: cs.getPropertyValue('--text').trim(),\n      textMuted: cs.getPropertyValue('--text-muted').trim(),\n      grid: cs.getPropertyValue('--grid').trim(),\n      axis: cs.getPropertyValue('--axis').trim(),\n      trueLine: cs.getPropertyValue('--true-line').trim(),\n      fitLine: cs.getPropertyValue('--fit-line').trim(),\n      ghostLine: cs.getPropertyValue('--ghost-line').trim(),\n      pointFill: cs.getPropertyValue('--point-fill').trim(),\n      pointStroke: cs.getPropertyValue('--point-stroke').trim()\n    };\n  }\n\n  // --- Drawing ---\n  function drawCurve(coeffsOrFn, isFn, xToPx, yToPx, steps) {\n    ctx.beginPath();\n    for (let i = 0; i <= steps; i++) {\n      const x = X_MIN + ((X_MAX - X_MIN) * i) / steps;\n      const y = isFn ? coeffsOrFn(x) : evalPolynomial(coeffsOrFn, x);\n      const px = xToPx(x);\n      const py = yToPx(y);\n      if (i === 0) ctx.moveTo(px, py);\n      else ctx.lineTo(px, py);\n    }\n    ctx.stroke();\n  }\n\n  function renderPlot() {\n    const rect = canvas.parentElement.getBoundingClientRect();\n    const dpr = window.devicePixelRatio || 1;\n    const width = Math.max(240, Math.floor(rect.width));\n    const height = Math.max(200, Math.floor(rect.height));\n\n    if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {\n      canvas.width = Math.floor(width * dpr);\n      canvas.height = Math.floor(height * dpr);\n    }\n\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n\n    const colors = getThemeColors();\n    ctx.fillStyle = colors.surface;\n    ctx.fillRect(0, 0, width, height);\n\n    const pad = { left: 48, right: 16, top: 14, bottom: 34 };\n    const plotW = Math.max(60, width - pad.left - pad.right);\n    const plotH = Math.max(60, height - pad.top - pad.bottom);\n\n    const xToPx = (x) => pad.left + ((x - X_MIN) / (X_MAX - X_MIN)) * plotW;\n    const yToPx = (y) => pad.top + ((Y_MAX - y) / (Y_MAX - Y_MIN)) * plotH;\n\n    // Gridlines\n    const xTicks = [-2, -1, 0, 1, 2];\n    const yTicks = [-1, 0, 1, 2, 3, 4];\n\n    ctx.lineWidth = 1;\n    ctx.strokeStyle = colors.grid;\n    for (const xt of xTicks) {\n      const px = Math.round(xToPx(xt)) + 0.5;\n      ctx.beginPath();\n      ctx.moveTo(px, pad.top);\n      ctx.lineTo(px, pad.top + plotH);\n      ctx.stroke();\n    }\n    for (const yt of yTicks) {\n      const py = Math.round(yToPx(yt)) + 0.5;\n      ctx.beginPath();\n      ctx.moveTo(pad.left, py);\n      ctx.lineTo(pad.left + plotW, py);\n      ctx.stroke();\n    }\n\n    // Zero axes highlight\n    ctx.strokeStyle = colors.axis;\n    ctx.lineWidth = 1;\n    const zeroY = Math.round(yToPx(0)) + 0.5;\n    ctx.beginPath();\n    ctx.moveTo(pad.left, zeroY);\n    ctx.lineTo(pad.left + plotW, zeroY);\n    ctx.stroke();\n\n    // Plot border\n    ctx.strokeStyle = colors.axis;\n    ctx.lineWidth = 1;\n    ctx.strokeRect(pad.left + 0.5, pad.top + 0.5, plotW - 1, plotH - 1);\n\n    // Tick labels\n    ctx.fillStyle = colors.textMuted;\n    ctx.font = '12px system-ui, -apple-system, sans-serif';\n    ctx.textAlign = 'center';\n    ctx.textBaseline = 'top';\n    for (const xt of xTicks) {\n      ctx.fillText(String(xt), xToPx(xt), pad.top + plotH + 7);\n    }\n\n    ctx.textAlign = 'right';\n    ctx.textBaseline = 'middle';\n    for (const yt of yTicks) {\n      ctx.fillText(String(yt), pad.left - 8, yToPx(yt));\n    }\n\n    // Clip curves and points neatly to plot box\n    ctx.save();\n    ctx.beginPath();\n    ctx.rect(pad.left + 1, pad.top + 1, plotW - 2, plotH - 2);\n    ctx.clip();\n\n    const curveSteps = 320;\n\n    // 1. Ghost curves\n    if (state.ghosts.length > 0) {\n      ctx.strokeStyle = colors.ghostLine;\n      ctx.lineWidth = 1.6;\n      ctx.setLineDash([]);\n      for (const ghostCoeffs of state.ghosts) {\n        drawCurve(ghostCoeffs, false, xToPx, yToPx, curveSteps);\n      }\n    }\n\n    // 2. True curve f(x)\n    if (state.showTrue) {\n      ctx.strokeStyle = colors.trueLine;\n      ctx.lineWidth = 2;\n      ctx.setLineDash([6, 5]);\n      drawCurve(trueF, true, xToPx, yToPx, curveSteps);\n      ctx.setLineDash([]);\n    }\n\n    // 3. Current fitted polynomial\n    ctx.strokeStyle = colors.fitLine;\n    ctx.lineWidth = 2.6;\n    ctx.setLineDash([]);\n    drawCurve(state.coeffs, false, xToPx, yToPx, curveSteps);\n\n    // 4. Current training points\n    for (const pt of state.trainPoints) {\n      const px = xToPx(pt.x);\n      const py = yToPx(pt.y);\n      ctx.beginPath();\n      ctx.arc(px, py, 4.3, 0, Math.PI * 2);\n      ctx.fillStyle = colors.pointFill;\n      ctx.fill();\n      ctx.lineWidth = 1.4;\n      ctx.strokeStyle = colors.pointStroke;\n      ctx.stroke();\n    }\n\n    ctx.restore();\n  }\n\n  function updateFitAndUI() {\n    state.coeffs = fitPolynomial(state.trainPoints, state.degree);\n    const trainMse = computeMse(state.coeffs, state.trainPoints);\n    const testMse = computeMse(state.coeffs, testData);\n\n    degreeValueEl.textContent = String(state.degree);\n    legendDegEl.textContent = String(state.degree);\n    trainMseEl.textContent = trainMse.toFixed(3);\n    testMseEl.textContent = testMse.toFixed(3);\n    ghostCountEl.textContent = `Ghosts: ${state.ghosts.length} / ${MAX_GHOSTS}`;\n\n    renderPlot();\n  }\n\n  // --- Event handlers ---\n  degreeSlider.addEventListener('input', () => {\n    const nextDeg = parseInt(degreeSlider.value, 10);\n    if (nextDeg !== state.degree) {\n      state.degree = nextDeg;\n      state.ghosts = [];\n      updateFitAndUI();\n    }\n  });\n\n  resampleBtn.addEventListener('click', () => {\n    if (state.keepGhosts && state.coeffs) {\n      state.ghosts.push(state.coeffs);\n      if (state.ghosts.length > MAX_GHOSTS) {\n        state.ghosts.shift();\n      }\n    }\n    state.trainPoints = generateTrainingSample();\n    updateFitAndUI();\n  });\n\n  clearGhostsBtn.addEventListener('click', () => {\n    state.ghosts = [];\n    updateFitAndUI();\n  });\n\n  keepGhostsChk.addEventListener('change', () => {\n    state.keepGhosts = keepGhostsChk.checked;\n  });\n\n  showTrueChk.addEventListener('change', () => {\n    state.showTrue = showTrueChk.checked;\n    renderPlot();\n  });\n\n  // Responsive resize & color-scheme listener\n  if (typeof ResizeObserver !== 'undefined') {\n    const ro = new ResizeObserver(() => renderPlot());\n    ro.observe(canvas.parentElement);\n  } else {\n    window.addEventListener('resize', renderPlot);\n  }\n\n  const darkMq = window.matchMedia('(prefers-color-scheme: dark)');\n  if (darkMq.addEventListener) {\n    darkMq.addEventListener('change', renderPlot);\n  }\n\n  // Expose minimal read-only inspection hook for testing if needed\n  window.__demoState = () => ({\n    degree: state.degree,\n    trainCount: state.trainPoints.length,\n    testCount: testData.length,\n    ghostCount: state.ghosts.length,\n    trainMse: trainMseEl.textContent,\n    testMse: testMseEl.textContent\n  });\n\n  // Initial render\n  updateFitAndUI();\n})();\n</script>\n</body>\n</html>\n",
+					"tested": true,
+					"notes": "This interactive demo plots 15 noisy training points from $f(x) = 0.5x^2 - 0.3x + 0.2$ ($\\sigma = 0.35$) alongside a Legendre-basis Householder QR polynomial fit and live **Training MSE** and **Unseen Test MSE** (200 fixed test points) readouts. Learners can adjust the **Polynomial degree M** slider (1–12), click **Resample training data** to draw new samples, toggle **Keep ghost curves** (up to 12 traces per degree) or **Clear ghosts**, and toggle **Show true curve f(x)**. Try resampling several times at $M = 2$ versus $M = 10$–$12$ to see training error drop toward zero while the ghost curves fan out and unseen test MSE spikes."
+				}
+			},
+			"timestamp": 1797373991206
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "Target concept shifts to bias-variance trade-off following successful mastery of generalization goals. Utilizing the newly rendered interactive curve-fitting demo provides an immediate anchor for eliciting student predictions before delivering core conceptual resolution.\n\n"
+				},
+				{
+					"type": "text",
+					"text": "The polynomial-fitting demo is now live above. Before we write down the bias–variance decomposition, run two quick experiments in it with **Keep ghost curves** and **Show true curve f(x)** checked:\n\n1. Set **Polynomial degree M** to $1$ and click **Resample training data** 5 or 6 times. Notice how tightly the ghost lines cluster together, and where they sit relative to the dashed true curve $f(x)$.\n2. Drag **Polynomial degree M** up to $10$ and click **Resample training data** 5 or 6 times. Notice how widely the ghost curves fan out from sample to sample, and watch **Training MSE** vs. **Unseen Test MSE**.\n\nBased on what you see in those ghost curves, make a prediction about the two components of unseen error."
+				},
+				{
+					"type": "toolCall",
+					"id": "agy_56c253f5-227e-4397-82f3-38051cd5acfa",
+					"name": "quiz",
+					"arguments": {
+						"correctAnswer": "m1_bias_m10_var",
+						"explanation": "**Bias** is the systematic miss between the *average* fitted curve across samples and the true curve $f(x)$; **variance** is how much the fitted curve jumps from one training sample to another. At $M = 1$, the ghost lines stay tightly clustered (low variance) but systematically miss the curved $f(x)$ (high bias). At $M = 10$, the curves are flexible enough to follow $f(x)$ on average (low bias), but they swing wildly with each new sample (high variance).",
+						"nodeId": "bias-variance",
+						"options": [
+							{
+								"label": "$M = 1$ has high bias and low variance; $M = 10$ has low bias and high variance.",
+								"value": "m1_bias_m10_var"
+							},
+							{
+								"label": "$M = 1$ has low bias and high variance; $M = 10$ has high bias and low variance.",
+								"value": "m1_var_m10_bias"
+							},
+							{
+								"label": "$M = 1$ has high bias and high variance; $M = 10$ has low bias and low variance.",
+								"value": "m1_both_high"
+							},
+							{
+								"label": "$M = 1$ has low bias and low variance; $M = 10$ has high bias and high variance.",
+								"value": "m1_both_low"
+							}
+						],
+						"question": "Looking at the ghost curves from resampling at $M = 1$ versus $M = 10$, how do the two models compare in **bias** (systematic miss of the average fit from $f(x)$) and **variance** (spread of the fitted curves across different training samples)?",
+						"type": "predict"
+					}
+				}
+			],
+			"api": "antigravity-acp",
+			"provider": "antigravity",
+			"model": "gemini-4-neon",
+			"usage": {
+				"input": 2120,
+				"output": 1746,
+				"cacheRead": 82975,
+				"cacheWrite": 0,
+				"totalTokens": 86268,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797374040121,
+			"cliContextWindow": 1048576,
+			"cliContextUsed": 86268,
+			"id": "msg_mxpa3mvy_5622ee04"
 		}
 	],
 	"version": 2,
@@ -2215,6 +2358,22 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "3dc445b2-caa7-4d55-987d-9a41154f4fa9",
+			"messageId": "msg_mxpa3mvy_5622ee04",
+			"at": "2026-12-15T22:34:07.415Z",
+			"model": "antigravity:gemini-4-neon",
+			"steps": [
+				{
+					"inputTokens": 2120,
+					"outputTokens": 1746,
+					"cacheReadTokens": 82975,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -2350,7 +2509,7 @@
 	},
 	"antigravityResume": {
 		"sessionId": "d11cf811-aa02-4173-8155-d04495a36bd4",
-		"messageCount": 47,
-		"fingerprint": "v3:f518ba75f1287c684309f6a1d82f1dee9a8c8b6eca7926b600d1462a29af40ee:4d4309d2c8932de780ca18390e085b57163a9c6050c4d03a71d0aeb2471752d6:15bffbf0b0d654f9b098326e0c19296a1cd28dc20bff08312e344523185f2863"
+		"messageCount": 50,
+		"fingerprint": "v3:f518ba75f1287c684309f6a1d82f1dee9a8c8b6eca7926b600d1462a29af40ee:4d4309d2c8932de780ca18390e085b57163a9c6050c4d03a71d0aeb2471752d6:82c470e59dc8234c70fff603e5b2f99fc19b20ce9b8aa29e1a952c67aa09d813"
 	}
 }
