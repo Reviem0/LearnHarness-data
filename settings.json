@@ -27,8 +27,8 @@
 		},
 		"vision": {
 			"model": {
-				"provider": "claude-code",
-				"id": "opus"
+				"provider": "antigravity",
+				"id": "gemini-4-hydrogen"
 			},
 			"thinkingLevel": "medium"
 		}

@@ -1,25 +1,25 @@
 {
-	"id": "chat_mxp9267s_009d2b1e",
+	"id": "chat_mxp94msg_a7de8793",
 	"title": "Teach me this lesson using the captions and slides…",
-	"createdAt": "2026-12-15T22:04:59.512Z",
-	"updatedAt": "2026-12-15T22:05:21.949Z",
+	"createdAt": "2026-12-15T22:06:54.304Z",
+	"updatedAt": "2026-12-15T22:07:32.294Z",
 	"messages": [
 		{
-			"id": "msg_mxp926ad_d5397ab6",
+			"id": "msg_mxp94mug_25ac5529",
 			"role": "user",
-			"content": "Teach me this lesson using the captions and slides `C:\\Users\\iftee\\Desktop\\week2.pdf` `C:\\Users\\iftee\\Desktop\\Captions.txt`",
-			"timestamp": 1797372299605
+			"content": "Teach me this lesson using the captions and slides `C:\\Users\\iftee\\Desktop\\Captions.txt` `C:\\Users\\iftee\\Desktop\\week2.pdf`",
+			"timestamp": 1797372414376
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "thinking",
-					"thinking": "Target paths point to local study materials intended for a lesson sequence. Current phase requires probing available workspace tools to inspect file contents before structuring the teaching session.\n\n"
+					"thinking": "Request targets specific instructional materials from local paths. Initial assumption is direct file ingestion, but checking existing knowledge graph sessions first to prevent redundant coverage and tailor the pedagogy effectively.\n\n"
 				},
 				{
 					"type": "toolCall",
-					"id": "agy_df5ee523-cd66-44f4-b3df-d98cf9180dc2",
+					"id": "agy_517998db-d318-4f68-8b64-5f971a4d1457",
 					"name": "read",
 					"arguments": {
 						"path": "C:\\Users\\iftee\\Desktop\\Captions.txt"
@@ -44,14 +44,14 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372305689,
+			"timestamp": 1797372419691,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 20968,
-			"id": "msg_mxp92nj0_5409ab33"
+			"cliContextUsed": 21027,
+			"id": "msg_mxp95g3p_fcb6ed09"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_df5ee523-cd66-44f4-b3df-d98cf9180dc2",
+			"toolCallId": "agy_517998db-d318-4f68-8b64-5f971a4d1457",
 			"toolName": "read",
 			"content": [
 				{
@@ -61,19 +61,19 @@
 			],
 			"details": "You just don't get those. I think that's it.\r\n0:08\r\nSo it's not like that. Yeah, I like it.\r\n0:20\r\nYeah. Oh, yeah.\r\n0:29\r\nYeah. I figured out how to figure out.\r\n0:33\r\nYeah. Yeah.\r\n0:39\r\nYeah. Yeah.\r\n0:52\r\nLike. It's kind. Of.\r\n0:56\r\nLike. The last.\r\n1:08\r\nThing you did. Yeah.\r\n1:14\r\nYeah. Let me tell you. Something.\r\n1:21\r\nI think. Yeah.\r\n1:28\r\nThat's. Awesome. And.\r\n1:40\r\nYes. No no no no no.\r\n2:00\r\nNo no no no. What are you.\r\n2:12\r\nSaying what time? Passes.\r\n2:49\r\nJust. A public. Place.\r\n2:56\r\nYeah yeah yeah. Yeah.\r\n3:07\r\nYeah. Yeah.\r\n3:18\r\nYeah. Yeah. Yeah.\r\n3:25\r\nThe devil. Comes up as.\r\n3:54\r\nSoon as I get around. I'd like to ask.\r\n4:08\r\nYou? Something?\r\n4:15\r\nYes. Exactly.\r\n4:36\r\nWhat do you do? Yeah.\r\n4:44\r\nI can't help you. You don't get. It.\r\n4:51\r\nWhat are you doing? Uh. Uh, yes.\r\n5:04\r\nWe're gonna start. Uh, so from this lecture, we will go into the real foundation of machine learning.\r\n5:09\r\nSo, uh, so before the lecture, I might, uh,\r\n5:17\r\ngive some announcement about some underlying adjustment according to your feedbacks regarding the yesterday's labs.\r\n5:21\r\nRight. So the. Yeah, so. So, first, about the labs.\r\n5:29\r\nUh, so I, I designed the lab purposely as it would be to be difficult.\r\n5:33\r\nAnd, you know, it's kind of a math intensive because you have you to, uh, to explore some new concept, you know, new, you know, new tools,\r\n5:39\r\nnew mathematics from the calculus linear algebra of probability and statistics to understand the foundation of machine learning deeply.\r\n5:48\r\nSo, uh, so the purpose is not to scare you to see that this course is this.\r\n5:55\r\nThis module is super difficult. It's not worried about the future.\r\n6:01\r\nLevels will be much easier if we go into the more details about what is the machine learning about.\r\n6:05\r\nSo not worry about that.\r\n6:11\r\nSo because I, I also I did just that is because we have in total we have eight labs right.\r\n6:15\r\nSo we stability into two. So for the first, for the first of four labs you have, you know, you have five weeks to prepare all the four labs together.\r\n6:23\r\nThen submit one single report. But it contains the four labs solutions.\r\n6:35\r\nRight. So the deadline is, you know, in five weeks.\r\n6:41\r\nYeah. 4 or 6 weeks for you to to learn it.\r\n6:46\r\nSo I entirely understand some, you know, some for some students who is because for the mass this is really, really not that familiar with that.\r\n6:49\r\nSo but don't worry about it as we will go into more detail about the during the lectures,\r\n7:01\r\nbecause some bullets of the lab questions will go over and over during lectures in some particular machine learning tasks.\r\n7:06\r\nSo don't worry about it. So about the mark.\r\n7:15\r\nSo some of them you consider about the mark. So finally we we decide to make some adjustments.\r\n7:19\r\nYou need to submit to all the eight labs.\r\n7:27\r\nWe will mark out them and choose the top four for the average for your final score for the for the lab report is that five?\r\n7:30\r\nOkay. So so the exams do you know still the same as before okay.\r\n7:40\r\nUh, uh, about the, uh, undergraduates, the tutorial sessions.\r\n7:46\r\nSo I think it's because, you know, the on the work type or the, you know, module setting is optional.\r\n7:52\r\nBut I feel really it's important for you to know some mathematical foundations for understanding machine learning.\r\n7:59\r\nSo but there might be some collapses because, you know, this this course is an optional course for some undergraduates.\r\n8:05\r\nYou might have some, you know, class conditions with other courses for the tutorial.\r\n8:12\r\nSo we finally we finally decided to to arrange it on the, uh, every Monday, three total coverage linear algebra, calculus,\r\n8:19\r\nthe probability, the statistics respectively from the 2 to 3 p.m. slot, you know, to maximise the number of students attend.\r\n8:30\r\nYeah. So starting from next week it's online.\r\n8:39\r\nis online, so I will let my one of my PhD students introduce the three PhD students who introduce a different subject.\r\n8:44\r\nSo yeah. Okay. So for the students who cannot attend the tutorial we will record it.\r\n8:53\r\nOkay. You can still check it. Okay. So any other questions regarding the admin.\r\n9:01\r\nNo. Okay. So if no so just to go ahead.\r\n9:11\r\nOkay. So in this lecture we will talk about we talk about a very basic knowledge about the maximum likelihood estimation and the linear regression.\r\n9:19\r\nYeah. So okay this is a very fundamental concept.\r\n9:29\r\nIt's the go over all the machine learning deep learning scenario.\r\n9:33\r\nThis is what is a ML. That is a maximum likelihood estimator.\r\n9:38\r\nOkay. So the the problem we want to tackle here is the parameter estimation.\r\n9:42\r\nRight. So if you still remember that I talked to so many times about this,\r\n9:49\r\nthis machine learning is about you want to fit the data to this model to find the optimal parameters theta here.\r\n9:56\r\nRight. So this is basically the parameter estimation problem right.\r\n10:04\r\nSo this lecture we will talk about how to estimate this theta okay.\r\n10:09\r\nSo we will start with the start with very simple very simple statistical example to see what is parameter estimation here.\r\n10:15\r\nRight. Then we apply it to linear regression the very basic machine learning model.\r\n10:25\r\nOkay. So. The setup here is we have we have observed kind of a data set D here.\r\n10:30\r\nFrom some probabilistic distributions generated. So this is easiest okay.\r\n10:42\r\nWe assume this data set is a data set.\r\n10:53\r\nMaybe it contains multiple multiple data points but it's a general form of underlying probabilistic distribution.\r\n10:57\r\nSo the probabilistic distribution has the parametrised data. Then we want to estimate you know we want to estimate.\r\n11:06\r\nSo how how can we choose the best this data such that this this distribution can explain the data.\r\n11:15\r\nOkay. So I can give you give you some example here.\r\n11:25\r\nSo for example we observed the height of the students or the people for example 100 people height.\r\n11:28\r\nNow we assume we have to assume the probability distribution. The form of this probability distribution.\r\n11:37\r\nFor example, we can assume this. The data comes from the Gaussian distribution or normal distribution.\r\n11:43\r\nWe denote with that the cap. You know this kind of n here.\r\n11:49\r\nSo this distribution I think is you in the yesterdays lab you might also see that this notation which use n to denote this is a normal distribution.\r\n11:55\r\nThe first parameter mu here is the mean. The second parameter here is the variance.\r\n12:05\r\nSo there are two parameters we need to estimate estimated the mu and the second I mean mean and variance.\r\n12:13\r\nRight. Then we assume this okay.\r\n12:22\r\nSo another example is that for the coin flipping we observed data is a 100 times the flipping of the coin head or tail?\r\n12:25\r\nRight head or tail. Then we assume this data from a Bernoulli distribution with the parameter phi.\r\n12:37\r\nThe. The parameter is basically the probability of being a hat, right?\r\n12:44\r\nThis is the Bernoulli distribution parameter. Then we want to estimate one to see that.\r\n12:49\r\nWhat is the best theta? Can you explain the observed data right.\r\n12:53\r\nLearning from data right. Learning the optimal parameter from the data you observe.\r\n13:01\r\nOkay. So how do you do it. So the the principle is called the maximum likelihood estimator or shortest as ML.\r\n13:07\r\nThe principle is the final parameter theta that makes the observed data most probable.\r\n13:19\r\nMost probable. Okay. So later we interpret explain what that This most probable means.\r\n13:28\r\nOkay. So we will first define the likelihood function as here such as this one we define it as this likelihood function uh l theta.\r\n13:36\r\nSo this theta is the variable the the optimisation variable.\r\n13:48\r\nYou want to you want to find right. This is the data.\r\n13:53\r\nThis is the likelihood function. Okay. So sometimes the data you are the data point you observe is composed of multiple data points here.\r\n13:57\r\nRight. For example n data points like the the high the number of students is the height here.\r\n14:08\r\nRight. That acts here right. So there's a very important assumptions in machine learning.\r\n14:15\r\nIt's called i.i.d. assumption.\r\n14:22\r\nSo the idea substance means that all these all this data point x one to x n is uh, independent and identically distributed.\r\n14:24\r\nThe sampling of the observation of x I doesn't affect x.\r\n14:41\r\nThis means this is independent between each other.\r\n14:46\r\nIf this is independent, right? If this is an independent given this is theta.\r\n14:51\r\nIf XIX12XN is independent with each other.\r\n15:11\r\nNow I can decompose into product of probabilities right.\r\n15:18\r\nSo this is a rule for the independence in probabilities right.\r\n15:22\r\nIs that clear. Okay. If you have any questions, just, you know, just your hand to ask.\r\n15:28\r\nOkay. So if this if assume this x one to n is independent with each other, then we can decompose into product for each data point.\r\n15:35\r\nHere. Okay. This is the assumption.\r\n15:49\r\nIt is the assumption. Machine learning is not it doesn't always hold.\r\n15:55\r\nI can give you an example. In some cases this ID assumption doesn't hold.\r\n16:00\r\nFor example the time series data. Right.\r\n16:05\r\nSo it's like you know like the the traffic data.\r\n16:09\r\nRight. Just for example, the the speed of the road.\r\n16:16\r\nRight. If the data is to look like this one. This is the time T and this is the beat of the the average speed running.\r\n16:20\r\nThe running speed for the vehicles in the Sacramento. Right.\r\n16:31\r\nSo it is look it might look like this one.\r\n16:35\r\nSo if you if you send a sample it's the same speed.\r\n16:40\r\nIt doesn't. They are not independent because the previous previous speed times of the speed might affect the future ones.\r\n16:46\r\nThey are not independent. But here for the for example for the heights of the students, they are independent.\r\n16:55\r\nYou assume there's an independent, right? Is that clear?\r\n17:02\r\nOkay. So here we assume this is i.i.d. case okay.\r\n17:07\r\nSo the ML principle is that we want to find the parameter that maximises the likelihood.\r\n17:12\r\nLikelihood function basically means this uh we find we find the set of theta such that this happening of this observation of the axe is most probable.\r\n17:17\r\nWe will let this likelihood function maximise. Okay.\r\n17:31\r\nFind this data such that. This likelihood function maximised.\r\n17:38\r\nOkay. Is that clear? Okay so this is ML principles.\r\n17:44\r\nOkay. So sometimes when you think about when you think about this, uh, product of the probabilities, it might reach a kind of an issue with computers.\r\n17:51\r\nRight. Because the probability is some it is a value between between 0 to 1.\r\n18:02\r\nRight. If you product them together, for example you have the n is a very large number.\r\n18:08\r\nAssume n is millions, right. You basically multiply millions of very small numbers.\r\n18:15\r\nRight. So then this product probability might be very, very super small even under the below the machine precision.\r\n18:22\r\nRight. So why? This is the reason why I, I design a question.\r\n18:32\r\nIn the labs that you talk talking about the machine. Machine precision.\r\n18:37\r\nRight. Because if you below the machine precision you can cannot represent this number correctly.\r\n18:41\r\nSo one way to handle this is that we will not maximise the likelihood directly.\r\n18:51\r\nWe maximise the log likelihood. We we we I we apply a lot logarithm transformation over this probability over this likelihood function.\r\n18:58\r\nThe final solution maximises. The solution should be the same for the theta because the logarithm function is monotonically Increasing.\r\n19:15\r\nRight. So this is.\r\n19:24\r\nThis is a this is the logarithm function.\r\n19:29\r\nRight. You apply this logarithm function over a over a likelihood function.\r\n19:32\r\nIt doesn't change the optimal of the function. Uh is that clear.\r\n19:42\r\nOkay. And it also gives us some, you know, some kind of computational easiness here is that when you apply this log logarithm transformation,\r\n19:52\r\nthen the product becomes the sums right. Product of probabilities.\r\n20:05\r\nIt becomes the sum of probabilities with the log probabilities.\r\n20:12\r\nSo this number will be well represented by within the machine precision.\r\n20:16\r\nOkay. For example, I can give you an example here.\r\n20:25\r\nSuppose one probability of x x I theta here is.\r\n20:32\r\nIs this number. It's a super small number. Write the tiny number value here.\r\n20:41\r\nIf you apply the log probability here. So this number is not a lot below the machine precision anymore.\r\n20:46\r\nOkay. So so so in the future we mostly talk about maximising the log likelihood.\r\n21:08\r\nRight. Okay. Uh, yep.\r\n21:15\r\nSo this is a we use this this Celtic l to represent this log likelihood.\r\n21:20\r\nThe maximise the log likelihood also equivalent to the minimise its negative log likelihood.\r\n21:27\r\nRight. Okay. Now how to find the optimal solution for, for this uh for this objective function.\r\n21:32\r\nOne way to do is for this. That's the gradient would be zero right.\r\n21:41\r\nRight. So when you have this when you have this loss function here for example this is a negative log likelihood right.\r\n21:45\r\nSo this is this theta. It is a function of this theta phi.\r\n21:56\r\nThis is negative log likelihood here. How do you find a is optimal here.\r\n22:01\r\nOptimal here right. This is theta ML.\r\n22:07\r\nWe're going to achieve here how to find it We first evaluate the derivative of this log likelihood.\r\n22:13\r\nNegative log likelihood is. Suppose theta that the derivative would be zero because here the derivative is zero.\r\n22:23\r\nDoes that make sense? Okay. Yeah.\r\n22:36\r\nOr by gradient descent we will talk about it next week. Okay.\r\n22:42\r\nFor logistic regression we talk about how to find the uh the optimal using gradient descent.\r\n22:46\r\nRight. Okay. Any questions.\r\n22:53\r\nOh go ahead. Yeah. So if you use the log likelihood instead of the products, there's the graph that you draw basically look the same.\r\n22:59\r\nOr the graph you draw here is different.\r\n23:08\r\nBut the optimal is the same because you apply the.\r\n23:13\r\nYou apply the logarithm transformation over function here, right?\r\n23:18\r\nThis doesn't change the optimum the maximum the minimum here.\r\n23:22\r\nYeah. It might change the shape.\r\n23:27\r\nYou are right. Right. But this this position doesn't change.\r\n23:30\r\nRight. Any questions?\r\n23:37\r\nNope. Okay. I give you several examples to how to apply this ML principle to the Astin parameters here.\r\n23:46\r\nOkay. So this is a coin tossing uh, tossing example here we toss a coin n times n times the observed data points.\r\n23:58\r\nRight. Then we let the n h be the number of heads and the NPP.\r\n24:08\r\nThe number of tails. Right. So.\r\n24:14\r\nSo the sum of the sum of NIH and T should be the N, right?\r\n24:19\r\nBegan here. Okay. Then we assume this.\r\n24:25\r\nWe assume this, uh, theta is from the Bernoulli distribution.\r\n24:29\r\nRight. So for Bernoulli distribution, the likelihood function, the probability distribution density function looks like this one.\r\n24:34\r\nRight. So the phi here is the probability being the hat.\r\n24:42\r\nThen the one minus five. Here is the probability being the tail right.\r\n24:47\r\nSo if the if x equal to one basically means this coin you observed coin is hat right.\r\n24:52\r\nThen this probability becomes phi here. Then this then this number y minus x equal to zero.\r\n25:04\r\nRight. Basically means that this is one. This terms one. So this is the PDF for the probability density function of Bernoulli distribution.\r\n25:15\r\nThat basically means that if you observe the hat the probability will be five.\r\n25:24\r\nIf you observe tail the probability will be one minus five.\r\n25:29\r\nRight. Okay. Then we can write.\r\n25:34\r\nWe can write it down for the entire entire n data points like likelihood function.\r\n25:39\r\nNow d here basically it's a product of this single data likelihood right.\r\n25:46\r\nYou put you product this n times.\r\n25:54\r\nSo for those being observed to be one this is the number of n h.\r\n26:01\r\nHere you observe a zero. Then this would be empty.\r\n26:06\r\nHere. Clear.\r\n26:10\r\nOkay, then what is the log likelihood? This must be a very small number product together, right?\r\n26:14\r\nSuppose it is. Meaning the billings. Right. Okay, so we have.\r\n26:21\r\nThen we apply this log transformation over this likelihood function here log.\r\n26:26\r\nThen the logarithm of this function to be an h times log phi.\r\n26:34\r\nPlus n t times log one minus five. Super clear.\r\n26:38\r\nOkay. Yeah. So now how to how to find the ML estimator for the phi parameter here.\r\n26:44\r\nYou compute you evaluate to the derivative of the l theta here L5 here right.\r\n26:52\r\nThen set it to be zero. Okay.\r\n26:58\r\nYou evaluate the derivative. The derivative of this.\r\n27:06\r\nThe derivative is. The last equation here is with respect to five.\r\n27:24\r\nHere for the first time is NH. Right.\r\n27:28\r\nBecause it's a log of the derivative which is one over phi right.\r\n27:36\r\nThe second one. And. You apply chain rule.\r\n27:41\r\nYou first compute the derivative with respect to one over one minus five here.\r\n27:52\r\nRight. Then you compute the derivative Of minus five with this up to five here.\r\n28:01\r\nThis should be here, right? This is calculus.\r\n28:10\r\nThat's why it's super important to let you be here with the calculus to evaluate the gradient.\r\n28:16\r\nOtherwise, you don't know what's happened here, right? Okay, so, uh, then you have this, this, this derivative here.\r\n28:20\r\nYou set it to be zero. Right?\r\n28:29\r\nThen solve this equation. This is one variable equation. Right. Solve it.\r\n28:33\r\nThen you will have the ML estimate for five.\r\n28:39\r\nHere is the NH. Over NH times.\r\n28:42\r\nNo sorry. Uh plus n t.\r\n28:48\r\nHere is the number of hats over total tosses.\r\n28:51\r\nNumber of tosses. This is quite intuitively correct right.\r\n28:55\r\nOkay. Any questions now. Now we go to the next example will be a little fast because.\r\n28:59\r\nSo I assume the data point is from the Gaussian distribution, not a Bernoulli distribution.\r\n29:07\r\nFor Bernoulli distribution, the axis should be zero as the binary either 1 or 0.\r\n29:13\r\nFor a Gaussian distribution, the axis is real value, right? This is real value.\r\n29:20\r\nSo you assume here, right? So the PDF for a single data point is the Gaussian distribution.\r\n29:24\r\nThis is the formula of the Gaussian distribution. This is the mean.\r\n29:31\r\nThis is the mean actually minus mean over the two sigma square square here minus this is the normalisation constant here.\r\n29:35\r\nThis is normal distribution right. You have learned a new probability statistics right.\r\n29:45\r\nOkay. For single data points then for all the data points apply log transformation over it.\r\n29:49\r\nThen the product becomes the sum then the log probability Here you are.\r\n29:57\r\nThen you apply the log log transformation over a Gaussian distribution that becomes.\r\n30:05\r\nThis is the normalisation term here.\r\n30:12\r\nBy this the second term is the exponent exponent here right here.\r\n30:16\r\nClear. Okay then we do some you know we do do some cleaning due to cleaning to make.\r\n30:25\r\nThis is because this is a minus n. This term is entirely constant right.\r\n30:34\r\nEntirely constant. The second term is this has the depends on.\r\n30:39\r\nIt depends on the state of the square. And the third term term depends both the sigma square and the mu.\r\n30:43\r\nHere you want to estimate mu and sigma right for this okay.\r\n30:50\r\nNow we want to maximise this function to find the optimal Sigma square and mu here.\r\n30:56\r\nHow to do it? Compute the partial derivative with respect to mu and sigma.\r\n31:03\r\nSet them to be zero. Okay.\r\n31:08\r\nThe first compute the evaluate to the derivative with respect to mu with this log likelihood function of the Gaussian distribution.\r\n31:16\r\nThis term you observe. This log likelihood function contains the three terms.\r\n31:22\r\nThe first constant. The second term depends on sigma squared. The third term depends on.\r\n31:27\r\nThe third term depends on the mu. Here. Then you evaluate this derivative okay.\r\n31:32\r\nSo studio chain rule you first compute this uh square write the derivative.\r\n31:38\r\nThen these two minus the two times. Uh x I minus mu here.\r\n31:46\r\nThen you compute the derivative of a minus mu with respect to mu.\r\n31:52\r\nThis is minus one here, right? Okay, then we do do some arrangement and cleaning that becomes this one.\r\n31:57\r\nClear. Okay, then set this this set this term to be zero.\r\n32:06\r\nSet this term to be zero. Then you you will find the mu.\r\n32:14\r\nHere is the one over n the average the sample mean of the how you observed XI.\r\n32:18\r\nOkay. So this is the sample mean. So the basic means that ML estimate for the Gaussian distribution is empirical sample sample mean right.\r\n32:29\r\nOkay. Then what is the sigma square. The variance part still same.\r\n32:38\r\nYou you compute the compute derivative with respect to sigma square.\r\n32:43\r\nLook at the three terms. The last two terms it depends on the sigma square you need to evaluate.\r\n32:49\r\nRight. The first term is the. The derivative should be one over sigma squared times some some some constant here.\r\n32:55\r\nThe second term should be this one right. Because it's in the uh in the numerator denominator.\r\n33:03\r\nYeah. Okay. So then it becomes this one because you already estimate the mu in the first step.\r\n33:11\r\nRight. Then you insert your answer to this equation to find what's the optimal sigma squared.\r\n33:19\r\nThe variance should be the you know what is this example.\r\n33:26\r\nSample variance for the for the or your observer samples.\r\n33:32\r\nRight. Okay. Then you got the mu the ML estimator for mu and sigma squared right.\r\n33:36\r\nIs that clear. Okay. So this is a typical steps.\r\n33:47\r\nYou assume the data generated from a centred distribution, right?\r\n33:52\r\nEither Bernoulli or Gaussian. You specify the parameter you want to estimate in the probability distribution.\r\n33:57\r\nYou write it down the log likelihood function with the containing all the n terms observed data.\r\n34:05\r\nThen you evaluate the gradient with respect to the parameters you want to estimate, sets them to be zero.\r\n34:11\r\nGet the result. Okay. Yeah. Uh, yeah.\r\n34:18\r\nNow, because this is our standard statistics.\r\n34:23\r\nBecause if you take a statistics course, they might also tell you that, uh, this is the same as the machine learning.\r\n34:26\r\nBut now we go to the we go to the machine learning part, how to apply this ML principle into linear regression.\r\n34:33\r\nRight. Linear regression tasks okay. So the model here is a linear regression.\r\n34:41\r\nThen we want to estimate make some regression weights w here literally w Okay, so what is the model?\r\n34:47\r\nThe model? I assume that the you observe the data contains the both the x I that's the input and output y.\r\n35:04\r\nI hear the data is generated based non-linear model.\r\n35:10\r\nYou first compute this linear you know inner product between the x I your input and your width weight.\r\n35:17\r\nThis is the parameter you want to estimate plus the observed observed noise.\r\n35:24\r\nHere you have plus I'm sorry this is not observing noise.\r\n35:29\r\nIt's just noise here. Here we can assume this is a Gaussian noise.\r\n35:33\r\nSigma epsilon I here. Yeah.\r\n35:37\r\nBecause the way you I use the inner product here basically indicates that this x the features of input of data is a d dimensional.\r\n35:41\r\nIt's a vector. It's the element of this x y.\r\n35:49\r\nHere is the feature, right? For example, if I want to predict the housing price.\r\n35:53\r\nSo the x I hear is a vector.\r\n35:59\r\nMaybe the first element is the area of the house. The second element is the location of the house.\r\n36:04\r\nRight. Okay. So that's why I use the inner product.\r\n36:10\r\nHere w is the house vector which should be has the same dimension with the x eye.\r\n36:14\r\nOtherwise you cannot make an inner product here. All this you can guess it implicitly.\r\n36:20\r\nRight. Okay. So the parameter here, the weights here.\r\n36:26\r\nWant to ask me to this the w here. Okay.\r\n36:30\r\nThen the data the data you observed becomes becomes the data set you observe becomes a pair input output pair.\r\n36:33\r\nThat is x I y I. Right?\r\n36:45\r\nOkay. Because we assume we assume that the absolute that's the noise here is a Gaussian distribution.\r\n36:52\r\nWe assume this is zero mean and the weighted sum variance sigma square here right.\r\n37:02\r\nSo because of this the noise here is a you know it's a random variable right.\r\n37:10\r\nEpsilon here is a random variable. Your probability here because epsilon here is a random variable.\r\n37:19\r\nIf you give a if you give a data point x I here then this term here is a this a is a number not a random variable.\r\n37:28\r\nRight. Then the y here becomes a random variable right.\r\n37:37\r\nYou give a constant plus some random variable. Then the wire here is random variable.\r\n37:43\r\nIf a wire is a random variable, it must have some probability density function.\r\n37:48\r\nProbability distribution. Right. Okay. So the why is probability distribution is look like this one is also a Gaussian distribution with the mean.\r\n37:54\r\nIs that the constant. That's the linear correlation.\r\n38:06\r\nThe linear inner product two w transpose transpose xi.\r\n38:10\r\nThe. The variance of this output is also inherited from this noise.\r\n38:15\r\nSigma square here right. Go ahead.\r\n38:21\r\nWhat is the problem in the normal distribution? Sorry.\r\n38:26\r\nThat's cool. Ah, you mean this part, right? Yeah.\r\n38:30\r\nSo this part basically means, uh, if I write it down, uh, a general notation.\r\n38:33\r\nNot not y here. If I assume, for example, here I assume x here is a follow a Gaussian Distribution.\r\n38:39\r\nThis is a two way to write it down it. One way is to just assume this is a sigma square mu and sigma square.\r\n38:45\r\nSo basically means this mean and variance part.\r\n38:53\r\nAnother part is to write a more explicitly to denote the, which is a random variable for this distribution.\r\n38:56\r\nI can write it down as to this one. Basically it's a conditional on this parameters.\r\n39:03\r\nConditional probability parameter mu and sigma. This probability.\r\n39:11\r\nThis is a very variable distribution is what you can think about this conditional distribution with the given parameters.\r\n39:15\r\nYeah okay. Go ahead with linear regression.\r\n39:23\r\nWhat do you do if the is actually a value at zero. If you have a constant value.\r\n39:29\r\nSo you have something like you're measuring things that don't go to zero at zero.\r\n39:34\r\nUh Hear this because this is a condition.\r\n39:42\r\nDistribution. You assume. You first assume this. This w is a given x I is a given.\r\n39:46\r\nThen this becomes a constant for this. For this data point.\r\n39:52\r\nFor this output y here. Yes I set epsilon to be a very small parameter.\r\n39:58\r\nAbsolute. It's a random variable. Yes. But it's also noise isn't it.\r\n40:06\r\nYes. A noise to follow a Gaussian distribution. Yes. If I'm modelling, say something physical.\r\n40:11\r\nI often have constants that come out of a regression. Like you're actually solving for some some value.\r\n40:16\r\nAnd when all your other axes are zero uh, no I.\r\n40:24\r\nSo here the assumption is that when you, whenever you observe a data, the, the output y here is much less affected by kind of observation noise.\r\n40:28\r\nThe noise might be for example you your measurement error.\r\n40:38\r\nYou know. You know your instrument, the message, the why here.\r\n40:42\r\nThat might have some error. So I assume this is you have some noise or error.\r\n40:46\r\nYou assume this error noise to follow Gaussian distribution. This is the model's assumption.\r\n40:52\r\nOf course, if you have more knowledge regarding this metric noise epsilon here you can assume other different distribution, not Gaussian.\r\n40:57\r\nFor example, you can assume Laplacian distribution or not a Gaussian.\r\n41:07\r\nThis is. This is the sense of the statistical modelling I understand.\r\n41:13\r\nBut I guess I'm getting confused because all the linear regression I've ever done.\r\n41:19\r\nYou're solving for both how you fit it and also what is the what is like pressure at altitude?\r\n41:25\r\nYeah. Altitude. It has a value quite significantly. Mhm.\r\n41:33\r\nYou can assume this this epsilon is the error? Yes, the error.\r\n41:37\r\nBut we assume the error forward distribution is a Gaussian because you consider that all the n data points, right?\r\n41:42\r\nYou assume the population follows a population distribution. Yeah, yeah.\r\n41:50\r\nSo the bias is in Excel. Uh, not bias.\r\n41:53\r\nNot biased data bias. Yeah. Or you can.\r\n41:58\r\nOh, sorry. I, I realise what you were talking about.\r\n42:02\r\nYou were talking about this this model. Right? Yeah. Yeah.\r\n42:05\r\nEven for this model, you still have some. You still have some.\r\n42:11\r\nSome noise here. Yeah. Okay. Because it is for same simplification I ignore this this this constant this this we call this bias.\r\n42:16\r\nBut you can end it. Yeah. Yeah. Understood. Yeah.\r\n42:26\r\nYeah. Thanks. Yeah. Yeah. No problem. Is that clear?\r\n42:30\r\nBecause this is this is a linear linear regression. Right? If I assume the linear relationship?\r\n42:35\r\nIt might be also adding a bias term here or interception here.\r\n42:39\r\nInception. Here is the bias vector of the same length as well.\r\n42:43\r\nI think the yes data point is the same. Yeah. This you can also.\r\n42:49\r\nThis is the parameter of the model W and the bias also parameter of the model.\r\n42:53\r\nYeah. Uh, the reason that I put only put a w transpose x I here because now I want to make this simpler not to introduce this one.\r\n42:59\r\nYeah. Another way to handle it is you can you can absorb this, uh, this bias, uh, absorb this bias into the, this vector here.\r\n43:10\r\nRight. Then. It's also the same because the inner product between this b and And being the one, here is the one.\r\n43:21\r\nIt's B so you can write it out. It's the same. So then you assume this is the W and the this is the x.\r\n43:38\r\nOkay. Yeah. Is that clear? Okay.\r\n43:45\r\nYep. So the parameter becomes the w here.\r\n43:52\r\nWe want to estimate. So the key thing here is that then the likelihood function becomes this one right.\r\n43:57\r\nThe the y here the output has the mean of mean with the w transpose x I.\r\n44:05\r\nAnd the variance is sigma squared. Follow a normal distribution.\r\n44:11\r\nRight. So what if I just the if I have additional a different prior knowledge over this error,\r\n44:15\r\nthis noise I can assume a different probability distribution here, not a Gaussian.\r\n44:24\r\nThen this distribution becomes a different as well, right?\r\n44:31\r\nOkay. Yeah. So then the parameter you want to estimate is w and the sigma square.\r\n44:37\r\nRight. Mostly we we only care about the w here.\r\n44:44\r\nYeah. Okay. So it's the same right.\r\n44:49\r\nSo we just just write it down the log likelihood for the linear regression.\r\n44:52\r\nRight. So because this look like this one right.\r\n44:57\r\nThis is a Gaussian distribution with mean this one this one.\r\n45:02\r\nThen you write a log log likelihood. So this is a probability distribution right.\r\n45:07\r\nThis is the normalised constant. This is the exponent here because this is a mean right.\r\n45:15\r\nSo you y I minus mean divided by the two sigma square right.\r\n45:22\r\nOkay. Yeah. Then it's the same. Same, you know, transformation.\r\n45:30\r\nHere's a lock. The second term is the secondary becomes the you know, there's no the exponent to disappear.\r\n45:36\r\nYou become this one. This is this is squared error squared error between the your between your observation and your model.\r\n45:46\r\nYour linear model here. Okay. Squared.\r\n45:57\r\nRight. You do some arrangement. This is some of this square squared error between your model's prediction and your observed data.\r\n46:02\r\nRight. Yeah. The difference between data use security. Okay.\r\n46:14\r\nYeah. So this is your objective function. You want to maximise your you want to minimise now how to do it.\r\n46:18\r\nWe still do the same. Right.\r\n46:25\r\nOr just the compute the Derivative with of this objective function with respect to the w right, we compute the to compute this one right.\r\n46:27\r\nOkay. So. So before doing that so the with respect to w the the objective function we want to maximise it look like this one.\r\n46:42\r\nUh it has another different terms in this literature.\r\n46:54\r\nSo for example they call the sometimes they call the residual sum for square residual\r\n46:58\r\nmeans that the residual between the yi and the model's prediction or they call the,\r\n47:04\r\nuh, sometimes you call the mean or sum of a squared errors because it's squared errors.\r\n47:10\r\nThat's a different name but basically represent the same thing. Right.\r\n47:14\r\nOkay. You can think about that is under this Gaussian assumption of the noise observation noise.\r\n47:19\r\nThen the maximum likelihood estimation is of linear regression is equivalent to the sum of a square.\r\n47:29\r\nIt's a very intuitively sum square. Right. So basically you want to measure the difference between the the model and your observed data.\r\n47:37\r\nAnd the squared together sum over all the data points on being overlaid.\r\n47:46\r\nOkay. Is that clear? Okay. So.\r\n47:50\r\nBefore doing that before doing that we want to make it, you know, uh, make it a little compact.\r\n47:57\r\nUse matrix notation to denote this objective function.\r\n48:07\r\nThat's exactly what's the the first lab doing.\r\n48:11\r\nOkay. So when you have this objective function, we can represent the new matrix form in a more compact form.\r\n48:16\r\nWe can represent this objective function j w here as the inner product between two vectors.\r\n48:24\r\nOkay. Let me explain it a little bit.\r\n48:34\r\nOkay. The original j w here is the sum over one to n is the y I.\r\n48:37\r\nThe difference between the ground truth, the observed data and the model is the prediction and the square.\r\n48:56\r\nRight. So this is some square or ML objective function here.\r\n49:04\r\nIt is equivalent to this one. I will show what it is equivalent.\r\n49:14\r\nto. This is L2 norm of a vector.\r\n49:24\r\nSo what is L2 norm. For for for a vector.\r\n49:34\r\nFor vector a here. L2 norm squared means that.\r\n49:40\r\nIs it a1 a2 plus a d squared.\r\n49:43\r\nThe a here is look like this one. A1 a2 a d a vector.\r\n49:53\r\nL2 norm squared look like this one. Right. It's just a linear algebra right.\r\n50:01\r\nSo you can also write it down this square as a.\r\n50:07\r\nInner product with itself. Same.\r\n50:11\r\nRight. Okay. Then for this one we can write it down as Y.\r\n50:15\r\nSo what is the x here? X is a matrix. X is a matrix.\r\n50:26\r\nLook like this one. This is the x is a matrix.\r\n50:36\r\nIs n times d matrix. It's a column.\r\n50:42\r\nIt's a row. Is a data point.\r\n50:47\r\nYou observe the data point. For example this is x1. First data point.\r\n50:54\r\nThe second data point. This is the last data point.\r\n51:00\r\nRight. Okay. So what's the column of the x.\r\n51:04\r\nIf I only look at the column like this x.\r\n51:14\r\nThis is a you know this is a you know, you can think about the, the, the this feature vector for all the data points.\r\n51:18\r\nRight. So I mean, if you're doing the this, uh, house price prediction, this, this column might be for all the houses, all the houses.\r\n51:29\r\nWhat is the area of it. Right. Yeah.\r\n51:40\r\nMhm. I don't know because I run out of time.\r\n51:52\r\nSo, so we can uh, we can talk about the architecture uh, to regarding to how,\r\n51:56\r\nwhat's equivalent to between why this is the two, this is equivalent to you write down into a matrix form.\r\n52:04\r\nOkay. Yeah.\r\n52:10\r\n\r\nSo I think. And the bottom.\r\n0:01\r\nLine is that. Yeah I don't want to.\r\n0:08\r\nDo that. What do you mean? Yes. Thank you.\r\n0:16\r\nYeah. Did you use. That.\r\n0:22\r\nYeah. Yeah. Yeah.\r\n0:30\r\nYeah. I was.\r\n0:43\r\nJust going. Yeah.\r\n0:54\r\nMaybe more crowns is just the right way. To.\r\n1:35\r\nUm, you know, we got.\r\n1:57\r\nWe got you. Know, really good songs that you get.\r\n2:06\r\nReady for. I'm.\r\n2:17\r\nSorry about your face, but this is great for the rest of.\r\n2:43\r\nGood luck. Yes.\r\n2:55\r\nYes. Yes.\r\n3:02\r\nYes. Thank you.\r\n3:31\r\nYou said that you should. Uh, so we're gonna start, uh, we will continue from the, uh, from the last lecture to talk about the linear regression.\r\n3:40\r\nRight. So linear linear regression is the most the simplest model for the machine learning for neural regression setting.\r\n4:08\r\nThat is one to predict where you want to predict the y here from x.\r\n4:16\r\nThe model here is f x is essentially a linear function with respect to the x right.\r\n4:21\r\nSo the parameter you want to estimate from the maximum likelihood estimation is the w here right.\r\n4:27\r\nSo if we assume the the noise of observation noise of the model epsilon follows a Gaussian distribution or the normal distribution,\r\n4:34\r\nthen the the ML estimator is equivalent to the mean squared error or the.\r\n4:44\r\nusage of some error. So that's the what we have talked about in the last two lecture.\r\n4:52\r\nSo now we want to compare to this this original loss function.\r\n4:59\r\nThis is the squared error of your model prediction and your ground truth.\r\n5:07\r\nThis is a great error error. So then we can write it in a more more compact form in matrix multiplication form to represent this sum.\r\n5:12\r\nThis is some of n terms. Okay. So so suppose because you're currently you are handling each term.\r\n5:23\r\nHere is y minus this one right squared here.\r\n5:31\r\nSo. If we arrange out n data points the output y here as a column vector here right.\r\n5:38\r\nSo we represent this. This vector y here is just its element.\r\n5:50\r\nIt is one one data points output.\r\n5:55\r\nSo here is a big n here. You have n data point here.\r\n6:00\r\nWe arranged this y as key. Okay then for the big for the capital X here this matrix the size is this matrix the size is this.\r\n6:03\r\nThis is n times d here the size of the matrix I here.\r\n6:16\r\nSo it basically means that basically means it's it's a row of this matrix.\r\n6:22\r\nThis is one single data point x right.\r\n6:27\r\nSo I use the transpose of this vector because the for vector axa for vector w I assume it's a column vector right.\r\n6:30\r\nSo then we use transpose to put it as a row vector as each row of a matrix.\r\n6:39\r\nThat's a clear right. Then the size of this big capital X here is n times D okay.\r\n6:44\r\nSo because the the the inner product between the the parameter w and the the input x is the inner product.\r\n6:52\r\nHere it's also equivalent to the inner product of this one.\r\n7:03\r\nRight. Here. Right.\r\n7:07\r\nSo that's that's why I wrote it here for for each data point this is the x transpose that this is the column.\r\n7:10\r\nThis is the column vector w here. This is a matrix vector multiplication rule.\r\n7:18\r\nRight. So this is the equivalent equivalent. So the final the here the x times the w here is equivalent to the to the column vector.\r\n7:25\r\nThat's the model output for the n data point right.\r\n7:38\r\nAny questions? It's just an A ring. A ring to the data points into a matrix form.\r\n7:46\r\nUh, I'm really not sure about you are clear about this or that because we use this matrix and notation,\r\n7:56\r\nall the I's terminology or machinery terminology are always in the future.\r\n8:04\r\nSo is that clear? Okay.\r\n8:10\r\nAll right. So the big axe times W is the column vector forms the column vector of the model's output for the n data points.\r\n8:13\r\nRight. Because each data point of x is. Listed here.\r\n8:25\r\nRight. Okay. Any questions?\r\n8:31\r\nYeah. Okay. No questions. So then if I subtract two y.\r\n8:36\r\nusing this x w is basically the message, the difference between the ground truth vector and the model's output vector.\r\n8:44\r\nRight? So this vector is the n dimensional vector.\r\n8:52\r\nSo if we want to measure the error of the sum of the one over n, it's basically the norm the L2 norm of this vector squared.\r\n8:59\r\nRight. That's the reason why we came out to this.\r\n9:12\r\nThis objective function w here is equivalent to the inner product between the difference between y and the x w clear.\r\n9:18\r\nOkay. So this is quite a compact form.\r\n9:30\r\nIf you write this in terms of loss function look like this one right.\r\n9:33\r\nThen what we do for the ML estimator We want to evaluate the gradient of the w with with respect to w,\r\n9:39\r\nand then let it to be zero to solve the optimal w right. So this.\r\n9:48\r\nThen we can expand this equation. Expand this equation as follows right.\r\n9:53\r\nThis is you know, just the just the inner product here from here to here is clear okay.\r\n10:04\r\nI don't know I just really not sure about it. Yeah. Now. So this is y transpose right.\r\n10:15\r\nFor the first term we transpose this is a w transpose r x transpose times y x w.\r\n10:21\r\nRight. Okay. So it expanded here.\r\n10:32\r\nThis is y t y this term Times this term.\r\n10:36\r\nThis is a y t x w this term.\r\n10:42\r\nTimes this term y w t x y.\r\n10:46\r\nAnd the last term w t x t x w.\r\n10:52\r\nRight. Because these two terms are the same right.\r\n10:58\r\nThis is the inner product of this one inner product. This one right.\r\n11:02\r\nThis is a scalar. This is two times here.\r\n11:06\r\nSo now I can do it here. Here. Right. Okay. Uh, yeah.\r\n11:10\r\nClear. Okay. Now we evaluate to the gradient of this one.\r\n11:17\r\nThis is the Y. This is the lab question. The first lab questions. Right.\r\n11:21\r\nYou have this quadratic term with respect to W here in the matrix form here.\r\n11:25\r\nThen you evaluate this uh this gradient of this term is basically two times Two times x transpose x w.\r\n11:31\r\nThese terms the derivatives look like this one. Right. Okay.\r\n11:42\r\nAnd these terms create derivatives gradients to look like this one.\r\n11:46\r\nRight. Okay then will that this going to be zero.\r\n11:51\r\nSet this gradient to be zero. Then we have this equation to solve w optimal w right.\r\n11:57\r\nOkay. So this we call the normal equation. So this is basically the statistical terminology.\r\n12:03\r\nStatistical terminology called the normal equation. This one. So how does that solve this equation.\r\n12:10\r\nRight. This is linear linear algebra. You know study is a lot of different ways to solve that right.\r\n12:15\r\nYou first you can you know you can expand this one is this expand this x t x into a matrix and then solve this linear equation.\r\n12:22\r\nAnother way to solve it is just to to compute this inverse of this matrix.\r\n12:32\r\nRight. Multiply the both the universe both sides.\r\n12:38\r\nIf this. If this matrix has inverse. Right.\r\n12:42\r\nOkay. So if this matrix has inverse this x t times x has inverse.\r\n12:46\r\nYou just you know, then you've got this estimator of a w with this form.\r\n12:55\r\nRight. Everybody clear.\r\n13:07\r\nRight. Okay. Now you have this one which we call the ordinary least squares solution.\r\n13:11\r\nOrdinary white is ordinary. We will let you know later.\r\n13:17\r\nSo okay. Yeah. This is a this is how you get the how you get to the ML estimator for the linear regression problem.\r\n13:21\r\nRight. Why are we here? Well, you can see it's this.\r\n13:33\r\nThe solution is quite a compact form. Right. Use matrix notation.\r\n13:39\r\nRight. Otherwise, if you if we use this, you know this notation.\r\n13:43\r\nThis is the way I access stuff and data points is quite complicated here.\r\n13:49\r\nBut now we arrange that in the matrix form is quite compact and concise for you to understand memorise.\r\n13:54\r\nOkay. Yeah. Okay. So now the question comes out.\r\n14:01\r\nThat's whether this XT x here is always has an inverse.\r\n14:07\r\nNo actually in many cases in real world this matrix is not invertible.\r\n14:14\r\nRight. There's a two cases. There's this matrix is not invertible.\r\n14:21\r\nThe first case is that the the feature is collinear.\r\n14:27\r\nWhat are the meanings of the feature is called linear. So as I said, the x the the x the size is the n times t.\r\n14:32\r\nSo you can think about it as is this one. Right.\r\n14:42\r\nSo this is x a for some features basically means there's some columns.\r\n14:46\r\nHere is the linear is the linear dependent.\r\n14:54\r\nWith other columns this is the matrix. This is a matrix linear algebra with knowledge right.\r\n14:59\r\nIf this column is linearly dependent on the other columns we call this collinearity.\r\n15:06\r\nHere basically means this. This column can be linearly represented by other columns.\r\n15:12\r\nOther features. Right then means that the rank of this matrix.\r\n15:18\r\nRight? Okay.\r\n15:32\r\nJust have a very careful review of linear algebra. This mathematical foundation is super important for you to understand the machine learning.\r\n15:35\r\nRight. Okay. So this I intentionally designed question to be difficult.\r\n15:42\r\nRight. Sorry about that. So this is wrong. This is the collinearity.\r\n15:46\r\nAnd then the rank of x becomes less than d here. Right.\r\n15:50\r\nThen this xt xt x is not full rank right.\r\n15:55\r\nBecause it's a d times d matrix is not full rank anymore.\r\n16:01\r\nYou if A for a matrix is not not full rank, you cannot invert it because its determinant is zero.\r\n16:05\r\nRight. Okay. Another case is that.\r\n16:17\r\nAnother case is that you have you. You have less data points than the number of dimensions.\r\n16:22\r\nGo ahead. What are you really mean?\r\n16:31\r\nYeah. Uh, okay. Uh, so the rank here means the, uh.\r\n16:35\r\nHow many, how many independent basis for this column?\r\n16:42\r\nMatrix. Column. Right. So what's the most number?\r\n16:48\r\nWhat's the least number of number of columns. You can represent these other columns.\r\n16:52\r\nYeah. So this is a column rank. Yeah. Uh, this is a quite standard linear algebra knowledge.\r\n16:58\r\nI think you should have a review of the linear algebra.\r\n17:05\r\nYeah. Okay. Other questions? No.\r\n17:09\r\nOkay. So making sense. Is this. The second case is you have less number of data points than the number of dimensions.\r\n17:17\r\nRight. Basically you want to estimate you have an equation, but you have a small number of equations,\r\n17:24\r\nbut a lot, a lot more number of the variables you want to estimate.\r\n17:31\r\nRight. So that linear equation linear system is under determined.\r\n17:37\r\nRight. So for under determine the linear system the universe doesn't exist here right.\r\n17:43\r\nSo. We sometimes called this also called this L condition.\r\n17:55\r\nRight. This matrix is called the air condition. Air conditioned means that the the largest the largest eigenvalue.\r\n18:05\r\nLargest.\r\n18:13\r\nThe eigenvalue of the matrix X times x ratio between the largest and the minimum value of the eigen value of this matrix is a very small number.\r\n18:13\r\nIt's a very small number. This we call the air condition. Yeah, right.\r\n18:31\r\nSuppose. Sorry. This is a very large. Slightly larger than that very large number.\r\n18:37\r\nSorry. So my part is numerous. So you can think about it as if the matrix matrix X is very is very low rank than the d here.\r\n18:43\r\nThen the eigenvalue of this matrix here the matrix C is zero right.\r\n18:55\r\nThen this number is huge. Yeah. Okay. So why this is we called a condition.\r\n19:01\r\nYeah. In either future in the whatever you use AI machine learning for solving some industrial tasks\r\n19:10\r\nor whatever you for some research problems you will come because this kind of concepts of many,\r\n19:18\r\nmany times is so frequently I realised that we should have a deep understanding of it.\r\n19:23\r\nWhy the features have come out. Because this is just a feature in the real world, right?\r\n19:30\r\nData you want to solve. Okay, so. Uh, what's the consequence of this l condition?\r\n19:36\r\nUh, the x transpose, uh, times x here.\r\n19:45\r\nThen. Then it will make the weights super large.\r\n19:50\r\nRight? Right. If this if this is not that nearly non invertible.\r\n19:54\r\nSo this number is huge right. Then this w this will be super large quite quite unstable.\r\n20:02\r\nWe don't want to have this kind of this kind of a solution for the ML.\r\n20:11\r\nSo how to handle it. Right.\r\n20:16\r\nSo this time we will this the lecture we talk about the several strategies to counter this instability or the air conditioning of the features.\r\n20:18\r\nOkay, so one way to do it is a very simple way.\r\n20:30\r\nAnd we do it we call the ridge regression.\r\n20:34\r\nIf this matrix is not invertible we can add this small perturbation over the uh over the diagonal of the matrix with just a plus and the lambda I.\r\n20:39\r\nHere I is the identity matrix I did in the matrix.\r\n20:52\r\nSo to this to this XT here right.\r\n20:56\r\nThen this matrix becomes u becomes invertible.\r\n21:02\r\nRight. Uh, anyway, could anyway let me know why if I end this a much more positive, you know, Identity matrix then makes this matrix invertible again.\r\n21:07\r\nDoes anyone have any thoughts regarding why?\r\n21:29\r\nThen I can write right down this inverse of a matrix to safely go ahead.\r\n21:32\r\nBecause you fill the space with the nonlinear column.\r\n21:38\r\nYeah. Yes. Once with lambda and lambda plus I about column of rows.\r\n21:44\r\nYes. And you fill the rank. Yes, exactly. Correct.\r\n21:53\r\nOkay. Thank you. Yeah. All right. Uh. Other alternative.\r\n21:57\r\nAlternatively, alternative interpretation over why this matrix invertible gain from eigenvalue perspective.\r\n22:03\r\nI can write down a little bit. Okay. See? If you look at this matrix.\r\n22:16\r\nRight. This is a d times d matrix. This is a matrix symmetric matrix.\r\n22:27\r\nRight. Right. It's a symmetric matrix.\r\n22:32\r\nAnd it's also semi post positive definite. What does mean by positive definite means.\r\n22:37\r\nMeans whatever you times the vector here is always this one.\r\n22:45\r\nFor any vector here then this is defined.\r\n22:51\r\nThis matrix is a systemic positive definite linear algebra knowledge.\r\n22:54\r\nOkay. So if the first post plot is the matrix semidefinite matrix here it can be diagonalised right.\r\n23:01\r\nHow do Diagonalised here. Because it's the magical matrix.\r\n23:13\r\nSo you can write down if you write. So here is a column of you.\r\n23:22\r\nHere is the eigen eigenvector of this matrix.\r\n23:26\r\nIt's lambda. Here is the diagonal matrix. This is the eigenvalue decomposition over this matrix.\r\n23:31\r\nYou can have this one. This is a this is a diagonal matrix of zero.\r\n23:51\r\nSo if you plus some diagonal matrix lambda here right.\r\n23:57\r\nIt's equivalent to product this one plus this one.\r\n24:09\r\nBecause this is the orthonormal matrix for uh, eigenvector.\r\n24:19\r\nRight. It's column of a matrix I orthonormal orthogonal between each other.\r\n24:24\r\nIt's the norm is one right. Then you can plot this this then this this lambda I here is equivalent to lambda u transpose iu.\r\n24:31\r\nRight. Because you transpose is.\r\n24:43\r\nOkay. Now you have this one right. Then then you can ring and arrange it a little bit to become this one.\r\n24:50\r\nRight. Okay. So now you think about the the condition number for this matrix is it becomes.\r\n25:06\r\nRight. So it will reduce the air conditioning of this matrix x t transpose x right.\r\n25:21\r\nUse it and so on. Okay. This is totally clear. Go ahead. Now when you transform the I matrix I would say like yeah unitary matrix.\r\n25:29\r\nYeah. When you do that with the I um before you rub it off okay.\r\n25:39\r\nYou mean the what is lambda I here. Like if you were to like chance perform the transformation.\r\n25:43\r\nThis is to be diagonal in that basis.\r\n25:50\r\nSo would it not be diagonal or does it say that you mean the transpose diagonalise this matrix of lambda I equals.\r\n25:52\r\nOh, okay. Yeah. Okay. Right. Yeah. This is too bad on that basis.\r\n26:02\r\nYeah. Does it change for any for any orthonormal matrix.\r\n26:06\r\nRight. The diagonal this eigenspace is here. So this.\r\n\n[Showing lines 1-1276 of 1737 (50.0KB limit). Use offset=1277 to continue.]",
 			"isError": false,
-			"timestamp": 1797372307951,
-			"id": "msg_mxp92nj1_75776edf"
+			"timestamp": 1797372421566,
+			"id": "msg_mxp95g3p_f6771533"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "toolCall",
-					"id": "agy_2b676f05-85ef-46cb-8b84-026fee4dfe43",
+					"id": "agy_750cf4cc-35e7-4e5f-b0e2-8a294ed41fde",
 					"name": "pdf",
 					"arguments": {
 						"path": "C:\\Users\\iftee\\Desktop\\week2.pdf",
-						"question": "Provide a complete, structured overview of week2.pdf: every slide/section topic, key definitions, formulas, diagrams, and worked examples, with page citations. This will be used to plan and probe prerequisites for teaching the lesson."
+						"question": "Give a structured overview of all topics, key definitions, equations, diagrams, and worked examples in week2.pdf, with page citations, so I can identify the lesson's learning goals and dependency strands."
 					}
 				}
 			],
@@ -95,32 +95,32 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372307958,
+			"timestamp": 1797372421582,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 20968,
-			"id": "msg_mxp92nj1_4142a323"
+			"cliContextUsed": 21027,
+			"id": "msg_mxp95g3p_6584c244"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_2b676f05-85ef-46cb-8b84-026fee4dfe43",
+			"toolCallId": "agy_750cf4cc-35e7-4e5f-b0e2-8a294ed41fde",
 			"toolName": "pdf",
 			"content": [
 				{
 					"type": "text",
-					"text": "Dispatched (job job_mxp92cqn_5856f8d9). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages."
+					"text": "Dispatched (job job_mxp94seu_c2a03eef). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages."
 				}
 			],
-			"details": "Dispatched (job job_mxp92cqn_5856f8d9). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages.",
+			"details": "Dispatched (job job_mxp94seu_c2a03eef). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages.",
 			"isError": false,
-			"timestamp": 1797372307979,
-			"id": "msg_mxp92nj1_52423ab3"
+			"timestamp": 1797372421605,
+			"id": "msg_mxp95g3p_85421a30"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "toolCall",
-					"id": "agy_c432f6ae-81e1-4298-9c3a-1f843c5fdde8",
+					"id": "agy_9dfd92a9-e037-4144-a0c0-28e579c54685",
 					"name": "list_sessions",
 					"arguments": {}
 				}
@@ -143,14 +143,14 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372307994,
+			"timestamp": 1797372421624,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 20968,
-			"id": "msg_mxp92nj1_4f1d4213"
+			"cliContextUsed": 21027,
+			"id": "msg_mxp95g3p_a5711d9f"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_c432f6ae-81e1-4298-9c3a-1f843c5fdde8",
+			"toolCallId": "agy_9dfd92a9-e037-4144-a0c0-28e579c54685",
 			"toolName": "list_sessions",
 			"content": [
 				{
@@ -160,39 +160,19 @@
 			],
 			"details": "9 session(s) in the knowledge graph, most recent first:\n1. MLEs, Linear Regression and Learning Theory (chat, 36 propositions, born 2026-12-10T15:54:07.079Z, last active 2026-12-15T22:01:46.773Z) — id: chat_mxhqlysn_446eb995\n2. Group Operators (chat, 15 propositions, born 2026-12-03T19:21:02.412Z, last active 2026-12-13T16:00:02.302Z) — id: chat_mx7xx3v0_14160ab8\n3. Foundations of Machine Learning/Lectures/W02 L1 - Linear Regression & MLE.md (file, 10 propositions, born 2026-12-10T15:47:49.972Z, last active 2026-12-10T15:47:49.972Z) — id: src_9a24f91276e9\n4. Foundations of Machine Learning/Lectures/W01 L2 - Mathematical Foundations.md (file, 16 propositions, born 2026-12-10T15:47:44.053Z, last active 2026-12-10T15:47:44.053Z) — id: src_6a26e67e5944\n5. Point Operators (chat, 35 propositions, born 2026-12-02T15:17:42.054Z, last active 2026-12-03T19:11:00.770Z) — id: chat_mx69sbhi_c71b627b\n6. Image Sampling (chat, 19 propositions, born 2026-11-25T19:31:42.828Z, last active 2026-12-01T22:18:10.675Z) — id: chat_mwwis0oc_7b92a9a9\n7. Image Formation (chat, 44 propositions, born 2026-11-24T22:16:42.780Z, last active 2026-11-25T16:44:39.137Z) — id: chat_mwv98cv0_f5cfea08\n8. Robotics Transformation 2D (chat, 23 propositions, born 2026-11-17T20:18:52.345Z, last active 2026-11-24T21:44:24.689Z) — id: chat_mwl4xum1_0661bcab\n9. Robotics Terminology (chat, 43 propositions, born 2026-11-16T21:40:25.689Z, last active 2026-11-17T20:03:18.680Z) — id: chat_mwjsevo9_0a624d70",
 			"isError": false,
-			"timestamp": 1797372308006,
-			"id": "msg_mxp92nj1_1d4276b2"
-		},
-		{
-			"id": "steer_job_mxp92cqn_5856f8d9",
-			"role": "custom",
-			"customType": "subagent-steer",
-			"content": "PDF failed: the reader crashed — You've hit your 5-hour limit · resets 1:10am (Europe/London) · out of usage credits\n\nContinue with what you can establish from the session and flag the gap to the learner.",
-			"display": true,
-			"details": {
-				"jobId": "job_mxp92cqn_5856f8d9",
-				"kind": "pdf",
-				"toolCallId": "agy_2b676f05-85ef-46cb-8b84-026fee4dfe43",
-				"result": {
-					"path": "C:\\Users\\iftee\\Desktop\\week2.pdf",
-					"question": "Provide a complete, structured overview of week2.pdf: every slide/section topic, key definitions, formulas, diagrams, and worked examples, with page citations. This will be used to plan and probe prerequisites for teaching the lesson.",
-					"brief": "PDF failed: the reader crashed — You've hit your 5-hour limit · resets 1:10am (Europe/London) · out of usage credits",
-					"pagesRead": [],
-					"pagesConsulted": []
-				}
-			},
-			"timestamp": 1797372308919
+			"timestamp": 1797372421636,
+			"id": "msg_mxp95g3p_e79774ed"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "thinking",
-					"thinking": "Active session logs confirm recent interaction on linear regression and learning theory within the past few minutes, aligning with related document sources in the directory. Prioritizing context retrieval from these specific file identifiers and chat history to resolve the query.\n\n"
+					"thinking": "Discovered existing chat and file sessions containing linear regression and machine learning lecture notes. Initial expectation was a single chat session, but distinct file-based knowledge stores are present as well. Shifting focus to extract relevant propositions from both the historical chat and the markdown source files.\n\n"
 				},
 				{
 					"type": "toolCall",
-					"id": "agy_725c96cd-04f1-4bc0-b7d1-edf6183334fe",
+					"id": "agy_8b478ea7-f5c1-4dab-ab61-96d6e03aec16",
 					"name": "read",
 					"arguments": {
 						"offset": 1277,
@@ -218,14 +198,14 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372311851,
+			"timestamp": 1797372426163,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 25531,
-			"id": "msg_mxp92nj1_3b4bc498"
+			"cliContextUsed": 25791,
+			"id": "msg_mxp95g3p_4c4348a1"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_725c96cd-04f1-4bc0-b7d1-edf6183334fe",
+			"toolCallId": "agy_8b478ea7-f5c1-4dab-ab61-96d6e03aec16",
 			"toolName": "read",
 			"content": [
 				{
@@ -235,15 +215,15 @@
 			],
 			"details": "26:11\r\nThis this equality. Equality holds. Yeah. Right. Because this because it's a column of the.\r\n26:15\r\nYou here. You what you ud here.\r\n26:22\r\nRight. It's column here. It's orthogonal with each other and its norm.\r\n26:29\r\nIts norm is it's it's it's unity. It's one.\r\n26:34\r\nRight. Then why. You can write it here. Write down as one okay.\r\n26:38\r\nFor this matrix. So for any, any column here its norm is one.\r\n26:45\r\nRight. For this orthonormal matrix right.\r\n26:53\r\nThat eigenvector because this is the eigenvector of the matrix here.\r\n27:01\r\nAnd for any, you know So I know you and I, you, I, you, I and the Gia here is if I is not here, then equal to G.\r\n27:05\r\nSo this this becomes zero. Orthogonal with this height.\r\n27:16\r\nRight. So that's the reason I can write the identity matrix as equal to the product of the u transpose u.\r\n27:23\r\nRight. Because if for any of the diagonal terms here this is zero.\r\n27:33\r\nClear. Any questions. Clear.\r\n27:45\r\nYeah. Okay. Great. Then that's the reason I explain to why.\r\n27:49\r\nAnd some more jittering over the diagonal of this matrix.\r\n27:59\r\nDiagonal of this matrix become this invertible, then you can use it.\r\n28:03\r\nYou use the invertible safely of this matrix. So we call this regression.\r\n28:07\r\nThere are different interpretations of how this ridge regression comes from.\r\n28:14\r\nIt's actually the solution of this regularised the objective function here.\r\n28:18\r\nSo recall this is a linear regression.\r\n28:23\r\nIt's the original objective function here is basically one to this model this linear model to fit your data well right.\r\n28:26\r\nSo this is the norm we call the data fitting terms here. So in order to fit in order to, you know, constrain the solution for w, we add another term.\r\n28:33\r\nWe call the L2 penalty term here to to let the w to be small right.\r\n28:45\r\nThen you want to minimise the both the data fitting term and this L2 penalty term.\r\n28:54\r\nTo minimise this norm of this L2 two norm.\r\n29:05\r\nThis w here okay.\r\n29:10\r\nBecause you remember that if you if this matrix is if this matrix is, uh air conditioning right then it will make w super large right.\r\n29:12\r\nThen we want to penalise this, this super large magnitude of a W.\r\n29:24\r\nThen we add this L2 norm to minimise the norm of the W such that it makes the norm.\r\n29:28\r\nIs not that large. Clear.\r\n29:35\r\nOkay. Yeah. So that's it right. So in general we call these terms regularisation terms.\r\n29:42\r\nIn machine learning this is called the data fitting term. This is regularisation term.\r\n29:50\r\nUh L2 norm is just the one one particular form of irregular adhesion.\r\n29:56\r\nWe will come across other different regularisation terms here, but L2 is the basic one is the most effective one in some times in many cases.\r\n30:03\r\nSo in general, the regularisation terms effect is that we want to model simply right.\r\n30:13\r\nWe want to we want to make the model as simple as possible, not to make for example, the the the norm of the W's is super large.\r\n30:19\r\nAnother thing here is that you want we want to make you want. We want to incorporate some prior knowledge over the model.\r\n30:29\r\nRight? If you have some prior knowledge or background knowledge about about the what's the parameter of a W should be right,\r\n30:37\r\nthen you can incorporate it into as a objective function term, a regularisation term to recognise the the solution for w okay.\r\n30:45\r\nYeah. So the the lambda here we call the hyper parameter to control how you balance the data fitting term and this penalty to this positive value.\r\n30:55\r\nLater I tell you how to determine this optimal value of the lambda in real world.\r\n31:08\r\nOkay, so that's the regularisation.\r\n31:15\r\nUh. Why this is equivalent to the to the, you know, to this to this solution.\r\n31:20\r\nBecause you can you can compute the derivative of this term.\r\n31:30\r\nRight. The derivative of this gradient of this term is the. Is two times w times lambda.\r\n31:34\r\nRight. Okay.\r\n31:44\r\nUh, I just want to leave your exercise to show that maybe I want to let you know as well in the lectures why this solution is equivalent to the to.\r\n31:48\r\nSorry to this solution. I did I leave you to derive the after the lecture.\r\n31:59\r\nOkay, so it's following the same sense that you need to evaluate the gradient of the.\r\n32:05\r\nThe ridge regression is ridge regression is the gradient with this w then that b zero.\r\n32:11\r\nRight okay. The first term is the same as the linear regression.\r\n32:18\r\nThe second term is just the. The derivative of the second term is just the lambda w right.\r\n32:24\r\nThat can put it into p zero. Then you can cause the the solution here okay.\r\n32:29\r\nTry it. Do some practice after the lecture okay. Yeah.\r\n32:35\r\nSo so another way to interpret the interpret the regularisation in terms of this ridge regression is through the basic Bayesian perspective.\r\n32:40\r\nSo, uh, have you learned the Bayes theorem in the probability statistics?\r\n32:55\r\nRight. Okay. So I can write down the what is PS one zero here.\r\n33:03\r\nOkay. This is the Bayesian formula right.\r\n33:11\r\nOkay. Here what we interpret is a little bit different here in machine learning is that we\r\n33:29\r\nwill replace a little bit replace the A here with w the parameter we want to estimate.\r\n33:35\r\nThen the conditioning here is the data we have observed.\r\n33:44\r\nBasically we want to see that given the data we observed what the posterior distribution of the w.\r\n33:50\r\nThe parameter we are interested in. Yeah.\r\n33:57\r\nRight. Okay. So according to the Bayes theorem.\r\n34:01\r\nSo this is D this is the w. This is the w okay.\r\n34:05\r\nThis is D right. Then this term we call the likelihood.\r\n34:12\r\nWhat is the likelihood given the the parameter w what's the probability of a observed data.\r\n34:20\r\nThis is the likelihood and this is the prior W basically means that okay before observed any data what our prior knowledge over the w.\r\n34:27\r\nRight. Okay. So because the the this term PD here is what we call the evidence is not related to W.\r\n34:39\r\nWe can drop it here. Then we can write denote this proportional terms here.\r\n34:46\r\nOkay. So basically the posterior distribution is proportional to the data likelihood times the prior.\r\n34:51\r\nRight. If we want to maximise this posterior to to get an estimate of the w here we call the maximal posterior map estimation.\r\n34:59\r\nThen it's equivalent to argmax of this posterior distribution equivalent to argmax.\r\n35:12\r\nThe log likelihood plus this prior right. Okay.\r\n35:18\r\nSo compared to the maximum likelihood estimation the only difference here for the map here is you add the at the prior term w here right.\r\n35:26\r\nBecause this is the log likelihood term right. Then you have this prior term here.\r\n35:37\r\nOkay. If we assume the prior w is a Gaussian distribution.\r\n35:42\r\nWhat does zero mean? Gaussian distribution. It basically means that okay, before observing any data, I assume that data is the I assume the weights.\r\n35:52\r\nThe distribution is it's a Gaussian. There's most of the weights. It's near the zero.\r\n36:04\r\nIt's a small one, not super large. So that's the prior.\r\n36:08\r\nOkay. Now if we have this Gaussian prior here then we can compute the log p w here.\r\n36:12\r\nSo it's just the you know minus one over two to tau squared w t w.\r\n36:20\r\nRight. Because this is a normal distribution. Any questions.\r\n36:29\r\nGo ahead. I must find the variance by the density matrix.\r\n36:38\r\nOkay. Why do you multiply the variance by the identity matrix. The town How's the town square?\r\n36:42\r\nYeah. So this is a this is the covariance. Covariance of this this normal distribution.\r\n36:49\r\nBut remember but note that this w here is a multivariate Gaussian not a not as scalar Gaussian because w here is the vector.\r\n36:59\r\nYeah. Okay. We can assume this, uh, this normal distribution with uh, with a, you know,\r\n37:11\r\nit's a constant of variance of the tau square here for each dimension w here.\r\n37:17\r\nRight. Okay. Then you can evaluate this log P has to look like this one okay.\r\n37:23\r\nGo ahead move by the variance. By the variance is a scalar right.\r\n37:30\r\nYes. So we create this diagonal matrix alone. Yes. But y has to be a matrix.\r\n37:35\r\nWhy can't you just like divide it by town and like why do you pass in the matrix of this.\r\n37:41\r\nOh, okay I see. So you are asking whether normally that, uh, this term is not divided by the type of security for multivariate.\r\n37:47\r\nUh, this is the normal distribution, right? Why do you pass in the matrix and not just the variance for the Gaussian distribution okay.\r\n37:55\r\nYeah. So it should look like this one. So. Uh, so for general for general multivariate Gaussian distribution p w here.\r\n38:03\r\nRight. So we denote ss for example as mu and the sigma right.\r\n38:19\r\nSo the because this w the w here is d dimensional right.\r\n38:29\r\nThen this is this is basically the vector's distribution not as the galaxy distribution.\r\n38:35\r\nRight. So it's mainly it's also a vector, and its variance here is not a circle anymore.\r\n38:41\r\nIn most general case this is a matrix covariance matrix.\r\n38:49\r\nThis is d times a matrix. If you write it down a little bit, it's proportional to the exponential.\r\n38:53\r\nThis is the most general form for multivariate Gaussian distribution.\r\n39:17\r\nOkay. So you have this. You have this you know sigma sigma here.\r\n39:23\r\nThis is a matrix. But now we make it simpler.\r\n39:30\r\nWe like this this sigma here is we like this sigma here it's a diagonal matrix.\r\n39:33\r\nThe diagonal is the top. Right.\r\n39:43\r\nThen you have this. You can arrange a little bit. This is just divided by two.\r\n39:48\r\nTau squared okay. Is that clear? So after the lecture reviews, the multivariate Gaussian distribution looks like.\r\n39:52\r\nRight. Okay. Any questions?\r\n40:00\r\nNo. Okay. So now we have this log p w as this this this form here.\r\n40:09\r\nThen we can compute the map's estimator of this argument of the negative log likelihood negative prior here.\r\n40:15\r\nRight. Then this is you know this is a log likelihood term for linear regression in last lecture.\r\n40:24\r\nAnd this is brighter. You look at this you you look at this term.\r\n40:31\r\nThis is the L2 regularisation term right. Norm of the W.\r\n40:36\r\nRight. Okay. Then this. And this is Sigma Square.\r\n40:43\r\nOver Tau square is the lambda. That's the regularisation stress regularisation parameter of the of the ridge regression okay.\r\n40:49\r\nSo this is you can use this map estimation or map perspective to to also to interpret the ridge regression.\r\n40:59\r\nWhy we add the lambda I here to, to enforce the inevitability of the XT x okay.\r\n41:07\r\nYeah. No questions okay.\r\n41:20\r\nGo ahead. How would you multiply by two sigma squared and preserve the left hand side of the equation.\r\n41:24\r\nUh, you mean here. Yeah. From the second to the third row.\r\n41:33\r\nUh, to buy this second studio here, right? So you multiply it by two times.\r\n41:38\r\nSigma square. Yes, I multiply the. Yes.\r\n41:44\r\nOh, sorry. This is a typo. Here. No typo.\r\n41:48\r\nThis I multiply two sigma square. Yeah. And how would you preserve the.\r\n41:52\r\nThis is the minimum going to be the same if you divide.\r\n41:56\r\nIf you multiply both. Yeah. Because the sigma I assume the sigma square is the constant.\r\n42:01\r\nUse the positive constant. Yeah. Yeah.\r\n42:06\r\nAny other questions? Nope. Okay. Yeah.\r\n42:12\r\nThis is, uh, another objective.\r\n42:16\r\nSo as I said, the besides the L2 regularisation is basically that the, you know, that's the way to tend to be very small, right?\r\n42:18\r\nIt's a way to be very small. Not that super large. So what if we what if we change the regularisation term to other form.\r\n42:27\r\nThere are another very popular and a well known regularisation term we call the L1 regularisation.\r\n42:37\r\nCompared to the ridge regression, it's l2 l2 norm. The L1 norm here is.\r\n42:43\r\nThis basically means how you add the regularisation term as the L2 norm of the w vector.\r\n42:48\r\nHere L2 norm means that you just compute the absolute value sum of the absolute value of this element here, right?\r\n42:53\r\nBecause for L2 is you have this L, you have this square here.\r\n43:01\r\nBut for L2 norm it's just no square, just absolute value of a W.\r\n43:06\r\nEven for this is the most the subtle difference. It will produce the very huge difference for the final solution for the w.\r\n43:12\r\nNow if you add l L1 regularisation terms as like this one very key property and the super important property is.\r\n43:20\r\nThe solution for this W will be quite sparse.\r\n43:29\r\nWhat does it mean by the client? Sparse. Sparsity means that because W is a vector, right?\r\n43:36\r\nIt's the it's a parameter vector. This is a w w1 w2.\r\n43:48\r\nYou have w d right. So if you think about the linear regression so it's a w the weights here we also call the weights.\r\n43:56\r\nThe parameter here is basically to want to represent the importance for each feature right.\r\n44:05\r\nBecause you say the the f x w you can think about it is just the sum over one to d, that is x I w I right.\r\n44:12\r\nSo the basically each weights w here represents the importance of this feature x I.\r\n44:25\r\nHere it's a dimensional feature out of here.\r\n44:31\r\nSo the sparsity means that if you add this L1 regularisation some terms of this will tend to be very nearly zero.\r\n44:34\r\nIt will it.\r\n44:48\r\nFinally if you use a very large lambda here, this regularisation strategy here it will lead to the solution has a very small number of non-zero terms.\r\n44:49\r\nSo the non-zero term basically means that this input.\r\n45:02\r\nThis feature for this problem is super important than others.\r\n45:05\r\nFor those with the nearest zero terms, it basically means this feature is not,\r\n45:11\r\nyou know, not that important for you to predict the correct answer for this problem.\r\n45:16\r\nOkay. So why this is important. Suppose you know, suppose we you know, in our human body we have we have more than 20, 20,000 genes.\r\n45:22\r\nRight? So some genes by jointly determining determines that disease disease occurrence in your lifespan.\r\n45:33\r\nSo the problem here is can we identify. If we have some observed data.\r\n45:42\r\nThe via here is whether this from one person whether this disease occurs or not in his life or her lifespan.\r\n45:47\r\nThen the problem the task here is can we identify which genes?\r\n45:56\r\nWhich group of genes are responsible for this this disease?\r\n46:01\r\nRight. So this, this this particular task of L2 regularisation, this is lasso we call that lasso is a super important.\r\n46:07\r\nIt's very proper to solve this task because it can shrink the the unimportant features towards zero.\r\n46:15\r\nYeah. Clear. Okay. Now we can we can see why.\r\n46:24\r\nThis is why this is sparse. Why? Why you just change the W.\r\n46:28\r\nYou change the w square to two w absolute values and then produce the sparse solution.\r\n46:32\r\nOkay. So yeah. Okay. Mhm.\r\n46:39\r\nUh it also because we can also use the use the base map estimation to interpret the\r\n46:43\r\nlasso because we know we didn't uh no we didn't put the Gaussian prior over the w here.\r\n46:50\r\nWe put we put a Laplacian prior. So Laplacian distribution is not like this is a Gaussian like the Laplacian.\r\n46:58\r\nJust like you know it's a proportional to proportional to just the.\r\n47:06\r\nAbsolute value of the weights. The distribution of the of the of the w not to the square here.\r\n47:17\r\nOkay. So this is the Laplace. We call the Laplacian prior. Okay.\r\n47:24\r\nSo. Yeah.\r\n47:28\r\nSo now we can we can give you several, you know, several interpretation.\r\n47:32\r\nWhy this why this, produce this the best solution. At what time?\r\n47:37\r\nWell, it's not so much time. So I can give you 1 or 2 explanation why we have sparse solution.\r\n47:41\r\nThe one here is that we call this a gap estimation.\r\n47:49\r\nThe interpretation here. Right. So we compare to the probability distribution over the w.\r\n47:54\r\nBetween the Gaussian prior and the Laplacian prior.\r\n48:03\r\nSo if you think about this uh probability distribution of the Gaussian prior is like a bell shape right.\r\n48:07\r\nThe by shape. This is a this is the blue uh, blue curve here.\r\n48:15\r\nNow you compare it to this this Laplace prior. This is a substitute value.\r\n48:21\r\nValue over here. Absolute value here. This is the Laplace supply. This is red curve here.\r\n48:25\r\nYou will see that it has a very sharp peak around the zero.\r\n48:30\r\nThe basic means it has a very strong preference over the zero.\r\n48:40\r\nYou know there are occurrences of the W.\r\n48:45\r\nWhy? It is it tends to be zero. Okay. Okay. You can also plot it as a log log scale of the probability density here.\r\n48:49\r\nYou can still observe the very, you know, obvious difference between the near the peak near zero ry.\r\n49:01\r\nSo that's why the you know why the. I still prefer the sparse solution here.\r\n49:09\r\nOkay. So yeah. Any questions regarding the first interpretation?\r\n49:16\r\nBasically for lasso and ridge regression. They put a different prior over the dispute over the weights.\r\n49:25\r\nSo white one is tends to be quite sharply, tends to be zero, another tends to be quite small but not so close to zero.\r\n49:32\r\nOkay. Yeah. Okay. Uh, another thing here is that the for the for some closed form, the solution for the lasso and the range.\r\n49:44\r\nWhy why they have difference. Okay. Uh.\r\n49:55\r\nFor the ridge regression, the closed form for one particular dimension of the weights here, particular weight here is to look like this one.\r\n50:02\r\nSo it's basically it's basically the ordinary least squares solution divided by one over lambda.\r\n50:10\r\nThe lambda is the regularisation stress up there. You can derive this a closed form for the rule to look like this one.\r\n50:18\r\nSo then you can see that. So this if I, if I, I plot this figure along the.\r\n50:25\r\nSo this is a after this I will stop.\r\n50:35\r\nOkay. So uh so this axis is the ordinary least squares solution.\r\n50:40\r\nIs the original regularised the solution and the y axis is the regularised solution here.\r\n50:46\r\nRight. So if you look at the, uh, this dashed line is that this is a ordinary least squares solution, right?\r\n50:54\r\nThis is just the, uh, just the angle 45 degree align.\r\n51:03\r\nRight. It tends to change anything if you have a particular, uh, ordinary solution here.\r\n51:08\r\nBut if we look at the root regression because it's divided by one over one.\r\n51:14\r\nOver. Lambda. Right. Lambda is positive. Are positive numbers, so it will change the slope.\r\n51:20\r\nChange the slope of this line. They basically make this a ridge regression.\r\n51:30\r\nRidge regression which is the model smaller than the ordinary least squares solution.\r\n51:37\r\nRight. Okay. So but if we compute the compute the closed form of the lasso, it has this formula here.\r\n51:43\r\nUh we call this soft soft thresholding. Uh, I don't know.\r\n51:53\r\nDon't worry. You don't have to memorise the closed form solution for lasso, but I just here provide it here for you to interpret.\r\n51:59\r\nY lasso can can provide, uh, sparse solution.\r\n52:06\r\nYou don't have to memorise a derive it. Don't worry about it. It will not appear in the exam paper.\r\n52:10\r\nOkay. So. So this is a lactose solution.\r\n52:17\r\nSo it's basically it's a sign. It's a sign of the uh ordinary solution and maximise, uh, this term and the zero here.\r\n52:21\r\nOkay. You can think about this. This if the w if the was OLS, which is less than two is.\r\n52:31\r\nIs 0.5 lambda, then this number will be zero. Yeah.\r\n52:41\r\nSo the if I plot to the solution of the of the lasso as a line, is this red line here.\r\n52:47\r\nIt's like a, like this one. It has that kink here.\r\n52:57\r\nSo basically means if, if for some goals if, if it is settled located in this region it will become zero.\r\n53:01\r\nSo that's why, you know, so sometimes, many times if you increase the lambda here,\r\n53:15\r\nit will increase the range of the the king make the most the weight of the zero.\r\n53:21\r\nThat's probably provide you a very sparse solution compared to this lasso compared to this read line here.\r\n53:27\r\nOkay. Is that clear? Okay, good.\r\n53:35\r\nOkay then that's the course. So I don't know. It's it's a slightly slightly slow pace compared to last year's experience.\r\n53:40\r\nBut but I really want you feedback. For most of the students feedback is the pace fast or slow or normal.\r\n53:50\r\nOkay. If you have any, you know, any ideas or comments or email me, you know, don't worry about that.\r\n54:02\r\nI will adjust it a bit. Okay. Yep. Thank you.\r\n54:07",
 			"isError": false,
-			"timestamp": 1797372313904,
-			"id": "msg_mxp92nj1_eb475376"
+			"timestamp": 1797372429427,
+			"id": "msg_mxp95g3p_1a884a32"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "toolCall",
-					"id": "agy_277cec65-aac1-443f-a913-63891171545f",
+					"id": "agy_4b6d4385-f802-4175-90cf-e5d422194668",
 					"name": "list_propositions",
 					"arguments": {
 						"session": "chat_mxhqlysn_446eb995"
@@ -268,14 +248,14 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372313912,
+			"timestamp": 1797372429437,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 25531,
-			"id": "msg_mxp92nj1_7e03eb5d"
+			"cliContextUsed": 25791,
+			"id": "msg_mxp95g3p_fe861d14"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_277cec65-aac1-443f-a913-63891171545f",
+			"toolCallId": "agy_4b6d4385-f802-4175-90cf-e5d422194668",
 			"toolName": "list_propositions",
 			"content": [
 				{
@@ -285,68 +265,18 @@
 			],
 			"details": "36 proposition(s) covered in this session:\n- Likelihood is not a distribution over parameters\n- Linear regression with Gaussian noise\n- MLE without a prior can overfit small samples\n- Gradient of a quadratic form\n- Matrix inverse\n- Least-squares loss in matrix form\n- Condition number\n- Too many features makes X^T X singular\n- Flat direction makes weights unstable\n- Normal equations\n- Regression log-likelihood\n- Laplace noise density\n- Least-squares minimiser not unique under collinearity\n- Stationarity at a smooth optimum\n- Gaussian density\n- Matrix-vector product gives all predictions\n- Eigenvalue sets loss steepness along its eigenvector\n- X^T X singular under collinearity\n- Squared L2 norm of a vector\n- Negative log-likelihood\n- MLE satisfies zero derivative\n- Matrix with nonzero null vector has no inverse\n- Intercept absorbed into weights\n- Expanded least-squares loss\n- Laplace noise gives absolute error\n- Transpose of a product reverses order\n- OLS closed-form solution\n- MLE variance is biased low\n- Gradient of least-squares loss\n- Logarithm is strictly increasing\n- Collinearity gives a null direction\n- Noise density determines the loss\n- Gaussian noise gives least squares\n- Gaussian iid log-likelihood\n- Gradient of a linear form\n- Wide data matrix has a null vector",
 			"isError": false,
-			"timestamp": 1797372313914,
-			"id": "msg_mxp92nj1_045aa508"
+			"timestamp": 1797372429438,
+			"id": "msg_mxp95g3p_a02ac01d"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "toolCall",
-					"id": "agy_0feaf5ec-d4a7-4ebe-a585-1f1651148eb1",
-					"name": "list_propositions",
-					"arguments": {
-						"session": "src_9a24f91276e9"
-					}
-				}
-			],
-			"api": "antigravity-acp",
-			"provider": "antigravity",
-			"model": "gemini-4-neon",
-			"usage": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
-				"cacheWrite": 0,
-				"totalTokens": 0,
-				"cost": {
-					"input": 0,
-					"output": 0,
-					"cacheRead": 0,
-					"cacheWrite": 0,
-					"total": 0
-				}
-			},
-			"stopReason": "toolUse",
-			"timestamp": 1797372313924,
-			"cliContextWindow": 1048576,
-			"cliContextUsed": 25531,
-			"id": "msg_mxp92nj1_e6add5a1"
-		},
-		{
-			"role": "toolResult",
-			"toolCallId": "agy_0feaf5ec-d4a7-4ebe-a585-1f1651148eb1",
-			"toolName": "list_propositions",
-			"content": [
-				{
-					"type": "text",
-					"text": "10 proposition(s) covered in this session:\n- Gaussian MLE of the mean\n- Bernoulli likelihood of one outcome\n- Multi-parameter MLE via partial derivatives\n- Gaussian MLE of the variance\n- Gaussian log-density\n- Likelihood function\n- Bernoulli sequence likelihood\n- Log-likelihood\n- IID likelihood factorization\n- Bernoulli MLE"
-				}
-			],
-			"details": "10 proposition(s) covered in this session:\n- Gaussian MLE of the mean\n- Bernoulli likelihood of one outcome\n- Multi-parameter MLE via partial derivatives\n- Gaussian MLE of the variance\n- Gaussian log-density\n- Likelihood function\n- Bernoulli sequence likelihood\n- Log-likelihood\n- IID likelihood factorization\n- Bernoulli MLE",
-			"isError": false,
-			"timestamp": 1797372313925,
-			"id": "msg_mxp92nj1_9fb3fc8c"
-		},
-		{
-			"role": "assistant",
-			"content": [
-				{
-					"type": "toolCall",
-					"id": "agy_0981b203-94fe-46a5-b987-4604f5fd8511",
+					"id": "agy_50c1aecd-a92b-4b42-a9b1-4dab2803cee3",
 					"name": "query_sessions",
 					"arguments": {
-						"sql": "SELECT s.session_id, s.title, COUNT(*) AS event_count, MAX(e.at_ms) AS last_ms FROM sessions s JOIN events e ON e.session_id = s.session_id WHERE s.session_id = 'chat_mxhqlysn_446eb995' GROUP BY s.session_id;"
+						"sql": "SELECT s.title, s.session_id, COUNT(*) AS event_count, MAX(e.message_index) AS max_msg FROM sessions s LEFT JOIN events e ON e.session_id = s.session_id WHERE s.session_id = 'chat_mxhqlysn_446eb995' GROUP BY s.session_id;"
 					}
 				}
 			],
@@ -368,34 +298,34 @@
 				}
 			},
 			"stopReason": "toolUse",
-			"timestamp": 1797372313935,
+			"timestamp": 1797372429445,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 25531,
-			"id": "msg_mxp92nj1_d120bed7"
+			"cliContextUsed": 25791,
+			"id": "msg_mxp95g3p_f3835f86"
 		},
 		{
 			"role": "toolResult",
-			"toolCallId": "agy_0981b203-94fe-46a5-b987-4604f5fd8511",
+			"toolCallId": "agy_50c1aecd-a92b-4b42-a9b1-4dab2803cee3",
 			"toolName": "query_sessions",
 			"content": [
 				{
 					"type": "text",
-					"text": "{\"columns\":[\"session_id\",\"title\",\"event_count\",\"last_ms\"],\"rows\":[[\"chat_mxhqlysn_446eb995\",\"MLEs, Linear Regression and Learning Theory\",110,1797372106710]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":8,\"skipped\":0,\"complete\":true}}"
+					"text": "{\"columns\":[\"title\",\"session_id\",\"event_count\",\"max_msg\"],\"rows\":[[\"MLEs, Linear Regression and Learning Theory\",\"chat_mxhqlysn_446eb995\",110,195]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":8,\"skipped\":0,\"complete\":true}}"
 				}
 			],
 			"details": {
 				"columns": [
-					"session_id",
 					"title",
+					"session_id",
 					"event_count",
-					"last_ms"
+					"max_msg"
 				],
 				"rows": [
 					[
-						"chat_mxhqlysn_446eb995",
 						"MLEs, Linear Regression and Learning Theory",
+						"chat_mxhqlysn_446eb995",
 						110,
-						1797372106710
+						195
 					]
 				],
 				"truncated": {
@@ -410,26 +340,401 @@
 				}
 			},
 			"isError": false,
-			"timestamp": 1797372314013,
-			"id": "msg_mxp92nj1_63d5ae4f"
+			"timestamp": 1797372429515,
+			"id": "msg_mxp95g3p_3e7d8dca"
 		},
 		{
 			"role": "assistant",
 			"content": [
 				{
 					"type": "thinking",
-					"thinking": "PDF reading utility failed from usage limits, halting external extraction. Local file reading utility provides an alternative path to access the target document, though capability limits require verification before proceeding.\n\nLocal file access applies directly to the target path without breaching workspace boundaries. Reviewing session logs alongside truncated transcript segments reveals core topics covering maximum likelihood estimation, ridge regression mechanics, and L1 regularization properties.\n\n"
+					"thinking": "Recent session context indicates deep coverage of maximum likelihood estimation, least squares, and collinearity impacts on weight stability. Examining caption contents next to trace ongoing conceptual links.\n\nTranscript mapping reveals a progression from normal equations and ill-conditioned matrices into Ridge regularization mechanics. Eigenvalue shifts clarify matrix invertibility, while subsequent Bayesian interpretations link Gaussian priors to $L_2$ penalties and Laplace priors to $L_1$ sparsity. Diverges toward soft-thresholding properties in the 1D orthonormal case, prompting a re-evaluation of whether to cover the entire curriculum span or isolate the regularization and Bayesian MAP sections.\n\n"
+				},
+				{
+					"type": "toolCall",
+					"id": "agy_68ddc7d9-2bf8-4e63-bc08-22f1c1aa0543",
+					"name": "read",
+					"arguments": {
+						"limit": 250,
+						"offset": 1420,
+						"path": "C:\\Users\\iftee\\Desktop\\Captions.txt"
+					}
 				}
 			],
 			"api": "antigravity-acp",
 			"provider": "antigravity",
 			"model": "gemini-4-neon",
 			"usage": {
-				"input": 8684,
-				"output": 2415,
-				"cacheRead": 45446,
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
 				"cacheWrite": 0,
-				"totalTokens": 55570,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797372433967,
+			"cliContextWindow": 1048576,
+			"cliContextUsed": 30049,
+			"id": "msg_mxp95g3p_4e891474"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "agy_68ddc7d9-2bf8-4e63-bc08-22f1c1aa0543",
+			"toolName": "read",
+			"content": [
+				{
+					"type": "text",
+					"text": "Right. If we want to maximise this posterior to to get an estimate of the w here we call the maximal posterior map estimation.\r\n34:59\r\nThen it's equivalent to argmax of this posterior distribution equivalent to argmax.\r\n35:12\r\nThe log likelihood plus this prior right. Okay.\r\n35:18\r\nSo compared to the maximum likelihood estimation the only difference here for the map here is you add the at the prior term w here right.\r\n35:26\r\nBecause this is the log likelihood term right. Then you have this prior term here.\r\n35:37\r\nOkay. If we assume the prior w is a Gaussian distribution.\r\n35:42\r\nWhat does zero mean? Gaussian distribution. It basically means that okay, before observing any data, I assume that data is the I assume the weights.\r\n35:52\r\nThe distribution is it's a Gaussian. There's most of the weights. It's near the zero.\r\n36:04\r\nIt's a small one, not super large. So that's the prior.\r\n36:08\r\nOkay. Now if we have this Gaussian prior here then we can compute the log p w here.\r\n36:12\r\nSo it's just the you know minus one over two to tau squared w t w.\r\n36:20\r\nRight. Because this is a normal distribution. Any questions.\r\n36:29\r\nGo ahead. I must find the variance by the density matrix.\r\n36:38\r\nOkay. Why do you multiply the variance by the identity matrix. The town How's the town square?\r\n36:42\r\nYeah. So this is a this is the covariance. Covariance of this this normal distribution.\r\n36:49\r\nBut remember but note that this w here is a multivariate Gaussian not a not as scalar Gaussian because w here is the vector.\r\n36:59\r\nYeah. Okay. We can assume this, uh, this normal distribution with uh, with a, you know,\r\n37:11\r\nit's a constant of variance of the tau square here for each dimension w here.\r\n37:17\r\nRight. Okay. Then you can evaluate this log P has to look like this one okay.\r\n37:23\r\nGo ahead move by the variance. By the variance is a scalar right.\r\n37:30\r\nYes. So we create this diagonal matrix alone. Yes. But y has to be a matrix.\r\n37:35\r\nWhy can't you just like divide it by town and like why do you pass in the matrix of this.\r\n37:41\r\nOh, okay I see. So you are asking whether normally that, uh, this term is not divided by the type of security for multivariate.\r\n37:47\r\nUh, this is the normal distribution, right? Why do you pass in the matrix and not just the variance for the Gaussian distribution okay.\r\n37:55\r\nYeah. So it should look like this one. So. Uh, so for general for general multivariate Gaussian distribution p w here.\r\n38:03\r\nRight. So we denote ss for example as mu and the sigma right.\r\n38:19\r\nSo the because this w the w here is d dimensional right.\r\n38:29\r\nThen this is this is basically the vector's distribution not as the galaxy distribution.\r\n38:35\r\nRight. So it's mainly it's also a vector, and its variance here is not a circle anymore.\r\n38:41\r\nIn most general case this is a matrix covariance matrix.\r\n38:49\r\nThis is d times a matrix. If you write it down a little bit, it's proportional to the exponential.\r\n38:53\r\nThis is the most general form for multivariate Gaussian distribution.\r\n39:17\r\nOkay. So you have this. You have this you know sigma sigma here.\r\n39:23\r\nThis is a matrix. But now we make it simpler.\r\n39:30\r\nWe like this this sigma here is we like this sigma here it's a diagonal matrix.\r\n39:33\r\nThe diagonal is the top. Right.\r\n39:43\r\nThen you have this. You can arrange a little bit. This is just divided by two.\r\n39:48\r\nTau squared okay. Is that clear? So after the lecture reviews, the multivariate Gaussian distribution looks like.\r\n39:52\r\nRight. Okay. Any questions?\r\n40:00\r\nNo. Okay. So now we have this log p w as this this this form here.\r\n40:09\r\nThen we can compute the map's estimator of this argument of the negative log likelihood negative prior here.\r\n40:15\r\nRight. Then this is you know this is a log likelihood term for linear regression in last lecture.\r\n40:24\r\nAnd this is brighter. You look at this you you look at this term.\r\n40:31\r\nThis is the L2 regularisation term right. Norm of the W.\r\n40:36\r\nRight. Okay. Then this. And this is Sigma Square.\r\n40:43\r\nOver Tau square is the lambda. That's the regularisation stress regularisation parameter of the of the ridge regression okay.\r\n40:49\r\nSo this is you can use this map estimation or map perspective to to also to interpret the ridge regression.\r\n40:59\r\nWhy we add the lambda I here to, to enforce the inevitability of the XT x okay.\r\n41:07\r\nYeah. No questions okay.\r\n41:20\r\nGo ahead. How would you multiply by two sigma squared and preserve the left hand side of the equation.\r\n41:24\r\nUh, you mean here. Yeah. From the second to the third row.\r\n41:33\r\nUh, to buy this second studio here, right? So you multiply it by two times.\r\n41:38\r\nSigma square. Yes, I multiply the. Yes.\r\n41:44\r\nOh, sorry. This is a typo. Here. No typo.\r\n41:48\r\nThis I multiply two sigma square. Yeah. And how would you preserve the.\r\n41:52\r\nThis is the minimum going to be the same if you divide.\r\n41:56\r\nIf you multiply both. Yeah. Because the sigma I assume the sigma square is the constant.\r\n42:01\r\nUse the positive constant. Yeah. Yeah.\r\n42:06\r\nAny other questions? Nope. Okay. Yeah.\r\n42:12\r\nThis is, uh, another objective.\r\n42:16\r\nSo as I said, the besides the L2 regularisation is basically that the, you know, that's the way to tend to be very small, right?\r\n42:18\r\nIt's a way to be very small. Not that super large. So what if we what if we change the regularisation term to other form.\r\n42:27\r\nThere are another very popular and a well known regularisation term we call the L1 regularisation.\r\n42:37\r\nCompared to the ridge regression, it's l2 l2 norm. The L1 norm here is.\r\n42:43\r\nThis basically means how you add the regularisation term as the L2 norm of the w vector.\r\n42:48\r\nHere L2 norm means that you just compute the absolute value sum of the absolute value of this element here, right?\r\n42:53\r\nBecause for L2 is you have this L, you have this square here.\r\n43:01\r\nBut for L2 norm it's just no square, just absolute value of a W.\r\n43:06\r\nEven for this is the most the subtle difference. It will produce the very huge difference for the final solution for the w.\r\n43:12\r\nNow if you add l L1 regularisation terms as like this one very key property and the super important property is.\r\n43:20\r\nThe solution for this W will be quite sparse.\r\n43:29\r\nWhat does it mean by the client? Sparse. Sparsity means that because W is a vector, right?\r\n43:36\r\nIt's the it's a parameter vector. This is a w w1 w2.\r\n43:48\r\nYou have w d right. So if you think about the linear regression so it's a w the weights here we also call the weights.\r\n43:56\r\nThe parameter here is basically to want to represent the importance for each feature right.\r\n44:05\r\nBecause you say the the f x w you can think about it is just the sum over one to d, that is x I w I right.\r\n44:12\r\nSo the basically each weights w here represents the importance of this feature x I.\r\n44:25\r\nHere it's a dimensional feature out of here.\r\n44:31\r\nSo the sparsity means that if you add this L1 regularisation some terms of this will tend to be very nearly zero.\r\n44:34\r\nIt will it.\r\n44:48\r\nFinally if you use a very large lambda here, this regularisation strategy here it will lead to the solution has a very small number of non-zero terms.\r\n44:49\r\nSo the non-zero term basically means that this input.\r\n45:02\r\nThis feature for this problem is super important than others.\r\n45:05\r\nFor those with the nearest zero terms, it basically means this feature is not,\r\n45:11\r\nyou know, not that important for you to predict the correct answer for this problem.\r\n45:16\r\nOkay. So why this is important. Suppose you know, suppose we you know, in our human body we have we have more than 20, 20,000 genes.\r\n45:22\r\nRight? So some genes by jointly determining determines that disease disease occurrence in your lifespan.\r\n45:33\r\nSo the problem here is can we identify. If we have some observed data.\r\n45:42\r\nThe via here is whether this from one person whether this disease occurs or not in his life or her lifespan.\r\n45:47\r\nThen the problem the task here is can we identify which genes?\r\n45:56\r\nWhich group of genes are responsible for this this disease?\r\n46:01\r\nRight. So this, this this particular task of L2 regularisation, this is lasso we call that lasso is a super important.\r\n46:07\r\nIt's very proper to solve this task because it can shrink the the unimportant features towards zero.\r\n46:15\r\nYeah. Clear. Okay. Now we can we can see why.\r\n46:24\r\nThis is why this is sparse. Why? Why you just change the W.\r\n46:28\r\nYou change the w square to two w absolute values and then produce the sparse solution.\r\n46:32\r\nOkay. So yeah. Okay. Mhm.\r\n46:39\r\nUh it also because we can also use the use the base map estimation to interpret the\r\n46:43\r\nlasso because we know we didn't uh no we didn't put the Gaussian prior over the w here.\r\n46:50\r\nWe put we put a Laplacian prior. So Laplacian distribution is not like this is a Gaussian like the Laplacian.\r\n46:58\r\nJust like you know it's a proportional to proportional to just the.\r\n47:06\r\nAbsolute value of the weights. The distribution of the of the of the w not to the square here.\r\n47:17\r\nOkay. So this is the Laplace. We call the Laplacian prior. Okay.\r\n47:24\r\nSo. Yeah.\r\n47:28\r\nSo now we can we can give you several, you know, several interpretation.\r\n47:32\r\nWhy this why this, produce this the best solution. At what time?\r\n47:37\r\nWell, it's not so much time. So I can give you 1 or 2 explanation why we have sparse solution.\r\n47:41\r\nThe one here is that we call this a gap estimation.\r\n47:49\r\nThe interpretation here. Right. So we compare to the probability distribution over the w.\r\n47:54\r\nBetween the Gaussian prior and the Laplacian prior.\r\n48:03\r\nSo if you think about this uh probability distribution of the Gaussian prior is like a bell shape right.\r\n48:07\r\nThe by shape. This is a this is the blue uh, blue curve here.\r\n48:15\r\nNow you compare it to this this Laplace prior. This is a substitute value.\r\n48:21\r\nValue over here. Absolute value here. This is the Laplace supply. This is red curve here.\r\n48:25\r\nYou will see that it has a very sharp peak around the zero.\r\n48:30\r\nThe basic means it has a very strong preference over the zero.\r\n48:40\r\nYou know there are occurrences of the W.\r\n48:45\r\nWhy? It is it tends to be zero. Okay. Okay. You can also plot it as a log log scale of the probability density here.\r\n48:49\r\nYou can still observe the very, you know, obvious difference between the near the peak near zero ry.\r\n49:01\r\nSo that's why the you know why the. I still prefer the sparse solution here.\r\n49:09\r\nOkay. So yeah. Any questions regarding the first interpretation?\r\n49:16\r\nBasically for lasso and ridge regression. They put a different prior over the dispute over the weights.\r\n49:25\r\nSo white one is tends to be quite sharply, tends to be zero, another tends to be quite small but not so close to zero.\r\n49:32\r\nOkay. Yeah. Okay. Uh, another thing here is that the for the for some closed form, the solution for the lasso and the range.\r\n49:44\r\nWhy why they have difference. Okay. Uh.\r\n49:55\r\n\n[68 more lines in file. Use offset=1670 to continue.]"
+				}
+			],
+			"details": "Right. If we want to maximise this posterior to to get an estimate of the w here we call the maximal posterior map estimation.\r\n34:59\r\nThen it's equivalent to argmax of this posterior distribution equivalent to argmax.\r\n35:12\r\nThe log likelihood plus this prior right. Okay.\r\n35:18\r\nSo compared to the maximum likelihood estimation the only difference here for the map here is you add the at the prior term w here right.\r\n35:26\r\nBecause this is the log likelihood term right. Then you have this prior term here.\r\n35:37\r\nOkay. If we assume the prior w is a Gaussian distribution.\r\n35:42\r\nWhat does zero mean? Gaussian distribution. It basically means that okay, before observing any data, I assume that data is the I assume the weights.\r\n35:52\r\nThe distribution is it's a Gaussian. There's most of the weights. It's near the zero.\r\n36:04\r\nIt's a small one, not super large. So that's the prior.\r\n36:08\r\nOkay. Now if we have this Gaussian prior here then we can compute the log p w here.\r\n36:12\r\nSo it's just the you know minus one over two to tau squared w t w.\r\n36:20\r\nRight. Because this is a normal distribution. Any questions.\r\n36:29\r\nGo ahead. I must find the variance by the density matrix.\r\n36:38\r\nOkay. Why do you multiply the variance by the identity matrix. The town How's the town square?\r\n36:42\r\nYeah. So this is a this is the covariance. Covariance of this this normal distribution.\r\n36:49\r\nBut remember but note that this w here is a multivariate Gaussian not a not as scalar Gaussian because w here is the vector.\r\n36:59\r\nYeah. Okay. We can assume this, uh, this normal distribution with uh, with a, you know,\r\n37:11\r\nit's a constant of variance of the tau square here for each dimension w here.\r\n37:17\r\nRight. Okay. Then you can evaluate this log P has to look like this one okay.\r\n37:23\r\nGo ahead move by the variance. By the variance is a scalar right.\r\n37:30\r\nYes. So we create this diagonal matrix alone. Yes. But y has to be a matrix.\r\n37:35\r\nWhy can't you just like divide it by town and like why do you pass in the matrix of this.\r\n37:41\r\nOh, okay I see. So you are asking whether normally that, uh, this term is not divided by the type of security for multivariate.\r\n37:47\r\nUh, this is the normal distribution, right? Why do you pass in the matrix and not just the variance for the Gaussian distribution okay.\r\n37:55\r\nYeah. So it should look like this one. So. Uh, so for general for general multivariate Gaussian distribution p w here.\r\n38:03\r\nRight. So we denote ss for example as mu and the sigma right.\r\n38:19\r\nSo the because this w the w here is d dimensional right.\r\n38:29\r\nThen this is this is basically the vector's distribution not as the galaxy distribution.\r\n38:35\r\nRight. So it's mainly it's also a vector, and its variance here is not a circle anymore.\r\n38:41\r\nIn most general case this is a matrix covariance matrix.\r\n38:49\r\nThis is d times a matrix. If you write it down a little bit, it's proportional to the exponential.\r\n38:53\r\nThis is the most general form for multivariate Gaussian distribution.\r\n39:17\r\nOkay. So you have this. You have this you know sigma sigma here.\r\n39:23\r\nThis is a matrix. But now we make it simpler.\r\n39:30\r\nWe like this this sigma here is we like this sigma here it's a diagonal matrix.\r\n39:33\r\nThe diagonal is the top. Right.\r\n39:43\r\nThen you have this. You can arrange a little bit. This is just divided by two.\r\n39:48\r\nTau squared okay. Is that clear? So after the lecture reviews, the multivariate Gaussian distribution looks like.\r\n39:52\r\nRight. Okay. Any questions?\r\n40:00\r\nNo. Okay. So now we have this log p w as this this this form here.\r\n40:09\r\nThen we can compute the map's estimator of this argument of the negative log likelihood negative prior here.\r\n40:15\r\nRight. Then this is you know this is a log likelihood term for linear regression in last lecture.\r\n40:24\r\nAnd this is brighter. You look at this you you look at this term.\r\n40:31\r\nThis is the L2 regularisation term right. Norm of the W.\r\n40:36\r\nRight. Okay. Then this. And this is Sigma Square.\r\n40:43\r\nOver Tau square is the lambda. That's the regularisation stress regularisation parameter of the of the ridge regression okay.\r\n40:49\r\nSo this is you can use this map estimation or map perspective to to also to interpret the ridge regression.\r\n40:59\r\nWhy we add the lambda I here to, to enforce the inevitability of the XT x okay.\r\n41:07\r\nYeah. No questions okay.\r\n41:20\r\nGo ahead. How would you multiply by two sigma squared and preserve the left hand side of the equation.\r\n41:24\r\nUh, you mean here. Yeah. From the second to the third row.\r\n41:33\r\nUh, to buy this second studio here, right? So you multiply it by two times.\r\n41:38\r\nSigma square. Yes, I multiply the. Yes.\r\n41:44\r\nOh, sorry. This is a typo. Here. No typo.\r\n41:48\r\nThis I multiply two sigma square. Yeah. And how would you preserve the.\r\n41:52\r\nThis is the minimum going to be the same if you divide.\r\n41:56\r\nIf you multiply both. Yeah. Because the sigma I assume the sigma square is the constant.\r\n42:01\r\nUse the positive constant. Yeah. Yeah.\r\n42:06\r\nAny other questions? Nope. Okay. Yeah.\r\n42:12\r\nThis is, uh, another objective.\r\n42:16\r\nSo as I said, the besides the L2 regularisation is basically that the, you know, that's the way to tend to be very small, right?\r\n42:18\r\nIt's a way to be very small. Not that super large. So what if we what if we change the regularisation term to other form.\r\n42:27\r\nThere are another very popular and a well known regularisation term we call the L1 regularisation.\r\n42:37\r\nCompared to the ridge regression, it's l2 l2 norm. The L1 norm here is.\r\n42:43\r\nThis basically means how you add the regularisation term as the L2 norm of the w vector.\r\n42:48\r\nHere L2 norm means that you just compute the absolute value sum of the absolute value of this element here, right?\r\n42:53\r\nBecause for L2 is you have this L, you have this square here.\r\n43:01\r\nBut for L2 norm it's just no square, just absolute value of a W.\r\n43:06\r\nEven for this is the most the subtle difference. It will produce the very huge difference for the final solution for the w.\r\n43:12\r\nNow if you add l L1 regularisation terms as like this one very key property and the super important property is.\r\n43:20\r\nThe solution for this W will be quite sparse.\r\n43:29\r\nWhat does it mean by the client? Sparse. Sparsity means that because W is a vector, right?\r\n43:36\r\nIt's the it's a parameter vector. This is a w w1 w2.\r\n43:48\r\nYou have w d right. So if you think about the linear regression so it's a w the weights here we also call the weights.\r\n43:56\r\nThe parameter here is basically to want to represent the importance for each feature right.\r\n44:05\r\nBecause you say the the f x w you can think about it is just the sum over one to d, that is x I w I right.\r\n44:12\r\nSo the basically each weights w here represents the importance of this feature x I.\r\n44:25\r\nHere it's a dimensional feature out of here.\r\n44:31\r\nSo the sparsity means that if you add this L1 regularisation some terms of this will tend to be very nearly zero.\r\n44:34\r\nIt will it.\r\n44:48\r\nFinally if you use a very large lambda here, this regularisation strategy here it will lead to the solution has a very small number of non-zero terms.\r\n44:49\r\nSo the non-zero term basically means that this input.\r\n45:02\r\nThis feature for this problem is super important than others.\r\n45:05\r\nFor those with the nearest zero terms, it basically means this feature is not,\r\n45:11\r\nyou know, not that important for you to predict the correct answer for this problem.\r\n45:16\r\nOkay. So why this is important. Suppose you know, suppose we you know, in our human body we have we have more than 20, 20,000 genes.\r\n45:22\r\nRight? So some genes by jointly determining determines that disease disease occurrence in your lifespan.\r\n45:33\r\nSo the problem here is can we identify. If we have some observed data.\r\n45:42\r\nThe via here is whether this from one person whether this disease occurs or not in his life or her lifespan.\r\n45:47\r\nThen the problem the task here is can we identify which genes?\r\n45:56\r\nWhich group of genes are responsible for this this disease?\r\n46:01\r\nRight. So this, this this particular task of L2 regularisation, this is lasso we call that lasso is a super important.\r\n46:07\r\nIt's very proper to solve this task because it can shrink the the unimportant features towards zero.\r\n46:15\r\nYeah. Clear. Okay. Now we can we can see why.\r\n46:24\r\nThis is why this is sparse. Why? Why you just change the W.\r\n46:28\r\nYou change the w square to two w absolute values and then produce the sparse solution.\r\n46:32\r\nOkay. So yeah. Okay. Mhm.\r\n46:39\r\nUh it also because we can also use the use the base map estimation to interpret the\r\n46:43\r\nlasso because we know we didn't uh no we didn't put the Gaussian prior over the w here.\r\n46:50\r\nWe put we put a Laplacian prior. So Laplacian distribution is not like this is a Gaussian like the Laplacian.\r\n46:58\r\nJust like you know it's a proportional to proportional to just the.\r\n47:06\r\nAbsolute value of the weights. The distribution of the of the of the w not to the square here.\r\n47:17\r\nOkay. So this is the Laplace. We call the Laplacian prior. Okay.\r\n47:24\r\nSo. Yeah.\r\n47:28\r\nSo now we can we can give you several, you know, several interpretation.\r\n47:32\r\nWhy this why this, produce this the best solution. At what time?\r\n47:37\r\nWell, it's not so much time. So I can give you 1 or 2 explanation why we have sparse solution.\r\n47:41\r\nThe one here is that we call this a gap estimation.\r\n47:49\r\nThe interpretation here. Right. So we compare to the probability distribution over the w.\r\n47:54\r\nBetween the Gaussian prior and the Laplacian prior.\r\n48:03\r\nSo if you think about this uh probability distribution of the Gaussian prior is like a bell shape right.\r\n48:07\r\nThe by shape. This is a this is the blue uh, blue curve here.\r\n48:15\r\nNow you compare it to this this Laplace prior. This is a substitute value.\r\n48:21\r\nValue over here. Absolute value here. This is the Laplace supply. This is red curve here.\r\n48:25\r\nYou will see that it has a very sharp peak around the zero.\r\n48:30\r\nThe basic means it has a very strong preference over the zero.\r\n48:40\r\nYou know there are occurrences of the W.\r\n48:45\r\nWhy? It is it tends to be zero. Okay. Okay. You can also plot it as a log log scale of the probability density here.\r\n48:49\r\nYou can still observe the very, you know, obvious difference between the near the peak near zero ry.\r\n49:01\r\nSo that's why the you know why the. I still prefer the sparse solution here.\r\n49:09\r\nOkay. So yeah. Any questions regarding the first interpretation?\r\n49:16\r\nBasically for lasso and ridge regression. They put a different prior over the dispute over the weights.\r\n49:25\r\nSo white one is tends to be quite sharply, tends to be zero, another tends to be quite small but not so close to zero.\r\n49:32\r\nOkay. Yeah. Okay. Uh, another thing here is that the for the for some closed form, the solution for the lasso and the range.\r\n49:44\r\nWhy why they have difference. Okay. Uh.\r\n49:55\r\n\n[68 more lines in file. Use offset=1670 to continue.]",
+			"isError": false,
+			"timestamp": 1797372438629,
+			"id": "msg_mxp95g3p_aa86156a"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "agy_3a698b4c-273d-40b7-9e1a-19a188a86ff9",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT message_index, kind, substr(text, 1, 200) AS excerpt, correct, confidence FROM events WHERE session_id = 'chat_mxhqlysn_446eb995' AND message_index >= 175 ORDER BY message_index, part_index;"
+					}
+				}
+			],
+			"api": "antigravity-acp",
+			"provider": "antigravity",
+			"model": "gemini-4-neon",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797372438638,
+			"cliContextWindow": 1048576,
+			"cliContextUsed": 30049,
+			"id": "msg_mxp95g3p_23257200"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "agy_3a698b4c-273d-40b7-9e1a-19a188a86ff9",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"message_index\",\"kind\",\"excerpt\",\"correct\",\"confidence\"],\"rows\":[[176,\"tutor_text\",\"You answered \\\"I don't know\\\", and the last message packed too much in before getting to the 1D formula. Let's isolate just that piece.\\n\\n## Ridge with one feature ($D = 1$)\\n\\nWhen there is only one featu\",null,null],[177,\"learner_text\",\"you didn't make the question\",null,null],[182,\"tutor_text\",\"Missed firing the check — here it is. If the helper's step from $c^{-1}$ to $\\\\frac{1}{c}$ still feels off, note it in your thinking field.\",null,null],[182,\"question\",\"One feature, with $a = \\\\sum_{i=1}^N x_i^2 = 2$ and $b = \\\\sum_{i=1}^N x_i y_i = -6$. What are $\\\\hat w_{\\\\text{OLS}}$ and $\\\\hat w_{\\\\text{ridge}}$ for $\\\\lambda = 4$, and what happens to $\\\\hat w_{\\\\text{rid\",null,null],[183,\"answer\",null,1,100],[193,\"tutor_text\",\"Correct: $\\\\hat w_{\\\\text{OLS}} = -3$, $\\\\hat w_{\\\\text{ridge}} = -1$, and as $\\\\lambda \\\\to \\\\infty$ the weight shrinks toward $0$ from below without ever equalling $0$ or flipping sign.\\n\\n## From MLE to MAP\",null,null],[195,\"question\",\"Starting from $\\\\hat\\\\theta_{\\\\text{MAP}} = \\\\arg\\\\max_\\\\theta\\\\, \\\\dfrac{p(D \\\\mid \\\\theta)\\\\, p(\\\\theta)}{p(D)}$, drop what does not affect the $\\\\arg\\\\max$ and take $\\\\log$. What do you get?\",null,null]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":8,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"message_index",
+					"kind",
+					"excerpt",
+					"correct",
+					"confidence"
+				],
+				"rows": [
+					[
+						176,
+						"tutor_text",
+						"You answered \"I don't know\", and the last message packed too much in before getting to the 1D formula. Let's isolate just that piece.\n\n## Ridge with one feature ($D = 1$)\n\nWhen there is only one featu",
+						null,
+						null
+					],
+					[
+						177,
+						"learner_text",
+						"you didn't make the question",
+						null,
+						null
+					],
+					[
+						182,
+						"tutor_text",
+						"Missed firing the check — here it is. If the helper's step from $c^{-1}$ to $\\frac{1}{c}$ still feels off, note it in your thinking field.",
+						null,
+						null
+					],
+					[
+						182,
+						"question",
+						"One feature, with $a = \\sum_{i=1}^N x_i^2 = 2$ and $b = \\sum_{i=1}^N x_i y_i = -6$. What are $\\hat w_{\\text{OLS}}$ and $\\hat w_{\\text{ridge}}$ for $\\lambda = 4$, and what happens to $\\hat w_{\\text{rid",
+						null,
+						null
+					],
+					[
+						183,
+						"answer",
+						null,
+						1,
+						100
+					],
+					[
+						193,
+						"tutor_text",
+						"Correct: $\\hat w_{\\text{OLS}} = -3$, $\\hat w_{\\text{ridge}} = -1$, and as $\\lambda \\to \\infty$ the weight shrinks toward $0$ from below without ever equalling $0$ or flipping sign.\n\n## From MLE to MAP",
+						null,
+						null
+					],
+					[
+						195,
+						"question",
+						"Starting from $\\hat\\theta_{\\text{MAP}} = \\arg\\max_\\theta\\, \\dfrac{p(D \\mid \\theta)\\, p(\\theta)}{p(D)}$, drop what does not affect the $\\arg\\max$ and take $\\log$. What do you get?",
+						null,
+						null
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": false,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 8,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"timestamp": 1797372438708,
+			"id": "msg_mxp95g3p_3dedd20b"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "Recent history indicates prior progression through Ridge regression up to maximum a posteriori estimation. Reviewing preceding dialogue logs to establish exact concept coverage before resuming instruction.\n\nInitial assumption assumes immediate continuation of prior probabilistic regression topics. However, session history reveals a broader Week 2 scope spanning maximum likelihood through sparsity. Posing a direct scoping question clarifies whether to resume previous concepts or cover the complete lecture continuum.\n\n"
+				},
+				{
+					"type": "toolCall",
+					"id": "agy_fbaf8d7d-452c-4184-b100-b0d38a3bda6c",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT message_index, kind, substr(text, 1, 200) AS excerpt, correct, confidence FROM events WHERE session_id = 'chat_mxhqlysn_446eb995' AND message_index BETWEEN 130 AND 175 AND kind IN ('question', 'answer') ORDER BY message_index, part_index;"
+					}
+				}
+			],
+			"api": "antigravity-acp",
+			"provider": "antigravity",
+			"model": "gemini-4-neon",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797372442116,
+			"cliContextWindow": 1048576,
+			"cliContextUsed": 34246,
+			"id": "msg_mxp95g3p_481b597c"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "agy_fbaf8d7d-452c-4184-b100-b0d38a3bda6c",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"message_index\",\"kind\",\"excerpt\",\"correct\",\"confidence\"],\"rows\":[[134,\"question\",\"For some dataset you compute\\n$$X^\\\\top X = \\\\begin{pmatrix}2&1\\\\\\\\1&1\\\\end{pmatrix},\\\\qquad X^\\\\top y = \\\\begin{pmatrix}5\\\\\\\\3\\\\end{pmatrix},\\\\qquad (X^\\\\top X)^{-1} = \\\\begin{pmatrix}1&-1\\\\\\\\-1&2\\\\end{pmatrix}.$$\\nWha\",null,null],[135,\"answer\",null,1,100],[138,\"question\",\"With $X = \\\\begin{pmatrix} 170 & 1.70 \\\\\\\\ 180 & 1.80 \\\\\\\\ 160 & 1.60 \\\\end{pmatrix}$, compute $Xv$ for $v = \\\\begin{pmatrix}1\\\\\\\\-100\\\\end{pmatrix}$. Suppose $\\\\hat w$ fits the data with some loss $J(\\\\hat w)$. \",null,null],[139,\"answer\",null,null,null],[144,\"question\",\"A design matrix has 3 features, and the third column is the sum of the first two:\\n$$X = \\\\begin{pmatrix} 1 & 2 & 3 \\\\\\\\ 0 & 1 & 1 \\\\\\\\ 4 & 0 & 4 \\\\end{pmatrix}.$$\\nWhich two weight vectors give **identical**\",null,null],[145,\"answer\",null,1,100],[149,\"question\",\"The cm and m columns are now *nearly* proportional: $Xv$ is tiny but not exactly $0$ for $v=(1,-100)^\\\\top$. $(X^\\\\top X)^{-1}$ exists. What do you expect the loss surface and $\\\\hat w_{\\\\text{OLS}}$ to l\",null,null],[150,\"answer\",null,1,0],[153,\"question\",\"Two datasets have $X^\\\\top X$ with these eigenvalues:\\n\\n- Dataset P: $\\\\lambda = 500,\\\\ 0.005$\\n- Dataset Q: $\\\\lambda = 20,\\\\ 10$\\n\\nWhich dataset gives an unstable $\\\\hat w_{\\\\text{OLS}}$, and why?\",null,null],[154,\"answer\",null,1,90],[157,\"question\",\"Let $u$ be an eigenvector of $X^\\\\top X$ with eigenvalue $\\\\lambda_j$, so $X^\\\\top X\\\\,u = \\\\lambda_j u$. Compute $(X^\\\\top X + \\\\lambda I)\\\\,u$. What does adding $\\\\lambda I$ do to the eigenvalues?\",null,null],[158,\"answer\",null,null,null],[161,\"question\",\"A dataset has collinear features, and $X^\\\\top X$ has eigenvalues $9$ and $0$. You use ridge with $\\\\lambda = 1$. What are the eigenvalues of $X^\\\\top X + \\\\lambda I$, and what is the result?\",null,null],[162,\"answer\",null,1,90],[169,\"question\",\"Which loss, once you set its gradient to zero, gives exactly $(X^\\\\top X + \\\\lambda I)\\\\,w = X^\\\\top y$?\",null,null],[170,\"answer\",null,1,0],[173,\"question\",\"One feature, with $a = \\\\sum_i x_i^2 = 4$ and $b = \\\\sum_i x_i y_i = 8$. What are $\\\\hat w_{\\\\text{OLS}}$ and $\\\\hat w_{\\\\text{ridge}}$ for $\\\\lambda = 4$, and what happens to $\\\\hat w_{\\\\text{ridge}}$ as $\\\\la\",null,null],[174,\"answer\",null,null,null]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":8,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"message_index",
+					"kind",
+					"excerpt",
+					"correct",
+					"confidence"
+				],
+				"rows": [
+					[
+						134,
+						"question",
+						"For some dataset you compute\n$$X^\\top X = \\begin{pmatrix}2&1\\\\1&1\\end{pmatrix},\\qquad X^\\top y = \\begin{pmatrix}5\\\\3\\end{pmatrix},\\qquad (X^\\top X)^{-1} = \\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}.$$\nWha",
+						null,
+						null
+					],
+					[
+						135,
+						"answer",
+						null,
+						1,
+						100
+					],
+					[
+						138,
+						"question",
+						"With $X = \\begin{pmatrix} 170 & 1.70 \\\\ 180 & 1.80 \\\\ 160 & 1.60 \\end{pmatrix}$, compute $Xv$ for $v = \\begin{pmatrix}1\\\\-100\\end{pmatrix}$. Suppose $\\hat w$ fits the data with some loss $J(\\hat w)$. ",
+						null,
+						null
+					],
+					[
+						139,
+						"answer",
+						null,
+						null,
+						null
+					],
+					[
+						144,
+						"question",
+						"A design matrix has 3 features, and the third column is the sum of the first two:\n$$X = \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 1 \\\\ 4 & 0 & 4 \\end{pmatrix}.$$\nWhich two weight vectors give **identical**",
+						null,
+						null
+					],
+					[
+						145,
+						"answer",
+						null,
+						1,
+						100
+					],
+					[
+						149,
+						"question",
+						"The cm and m columns are now *nearly* proportional: $Xv$ is tiny but not exactly $0$ for $v=(1,-100)^\\top$. $(X^\\top X)^{-1}$ exists. What do you expect the loss surface and $\\hat w_{\\text{OLS}}$ to l",
+						null,
+						null
+					],
+					[
+						150,
+						"answer",
+						null,
+						1,
+						0
+					],
+					[
+						153,
+						"question",
+						"Two datasets have $X^\\top X$ with these eigenvalues:\n\n- Dataset P: $\\lambda = 500,\\ 0.005$\n- Dataset Q: $\\lambda = 20,\\ 10$\n\nWhich dataset gives an unstable $\\hat w_{\\text{OLS}}$, and why?",
+						null,
+						null
+					],
+					[
+						154,
+						"answer",
+						null,
+						1,
+						90
+					],
+					[
+						157,
+						"question",
+						"Let $u$ be an eigenvector of $X^\\top X$ with eigenvalue $\\lambda_j$, so $X^\\top X\\,u = \\lambda_j u$. Compute $(X^\\top X + \\lambda I)\\,u$. What does adding $\\lambda I$ do to the eigenvalues?",
+						null,
+						null
+					],
+					[
+						158,
+						"answer",
+						null,
+						null,
+						null
+					],
+					[
+						161,
+						"question",
+						"A dataset has collinear features, and $X^\\top X$ has eigenvalues $9$ and $0$. You use ridge with $\\lambda = 1$. What are the eigenvalues of $X^\\top X + \\lambda I$, and what is the result?",
+						null,
+						null
+					],
+					[
+						162,
+						"answer",
+						null,
+						1,
+						90
+					],
+					[
+						169,
+						"question",
+						"Which loss, once you set its gradient to zero, gives exactly $(X^\\top X + \\lambda I)\\,w = X^\\top y$?",
+						null,
+						null
+					],
+					[
+						170,
+						"answer",
+						null,
+						1,
+						0
+					],
+					[
+						173,
+						"question",
+						"One feature, with $a = \\sum_i x_i^2 = 4$ and $b = \\sum_i x_i y_i = 8$. What are $\\hat w_{\\text{OLS}}$ and $\\hat w_{\\text{ridge}}$ for $\\lambda = 4$, and what happens to $\\hat w_{\\text{ridge}}$ as $\\la",
+						null,
+						null
+					],
+					[
+						174,
+						"answer",
+						null,
+						null,
+						null
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": false,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 8,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"timestamp": 1797372446448,
+			"id": "msg_mxp95g3p_7a5b2382"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "Condition number analysis and ridge loss gradients confirm regularization stabilizes near-collinearity. Initial doubt remains regarding the precise matrix formulation, requiring validation of the normal equations against the shrinkage derivations before finalizing the response structure.\n\n"
+				}
+			],
+			"api": "antigravity-acp",
+			"provider": "antigravity",
+			"model": "gemini-4-neon",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
 				"cost": {
 					"input": 0,
 					"output": 0,
@@ -439,10 +744,217 @@
 				}
 			},
 			"stopReason": "stop",
-			"timestamp": 1797372317300,
+			"timestamp": 1797372449467,
 			"cliContextWindow": 1048576,
-			"cliContextUsed": 30039,
-			"id": "msg_mxp92nj1_0072807e"
+			"cliContextUsed": 34246,
+			"id": "msg_mxp95g3p_84d3a730"
+		},
+		{
+			"id": "steer_job_mxp94seu_c2a03eef",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "PDF reading complete — the reader's brief on \"C:\\Users\\iftee\\Desktop\\week2.pdf\" follows, with page citations. Weave it into the lesson and cite pages when you use it:\n\n**Course Context & Structure**\nThis 66-page slide deck is for *COMP3223/6245: Foundation of Machine Learning — Week 2: MLEs, Linear Regression and Learning Theory* (referencing PML Book Ch. 4 and 11) (p. 2). It is divided into Lecture 1 on Maximum Likelihood Estimation (MLE) and Linear Regression (pp. 3–26), Lecture 2 on Regularization, Bayesian MAP estimation, Sparsity, and Cross-Validation (pp. 3, 27–51), and a final section on the Bias–Variance Tradeoff (pp. 52–65), ending with a preview of Classification/Logistic Regression (p. 66).\n\n**Lecture 1: MLE, Worked Examples, & Linear Regression**\n- **Definitions & Equations**: Given data $D$ from a probabilistic model $p(D|\\theta)$, the likelihood is $L(\\theta; D) = p(D|\\theta) = \\prod_{i=1}^N p(x_i|\\theta)$ for i.i.d. data, and MLE finds $\\hat{\\theta}_{\\text{MLE}} = \\arg\\max_\\theta L(\\theta; D)$ (p. 7). To avoid numerical underflow and simplify derivatives, we maximize the log-likelihood $\\mathcal{L}(\\theta) = \\sum_{i=1}^N \\log p(x_i|\\theta)$ (or minimize $-\\mathcal{L}(\\theta)$) (pp. 8–9).\n- **Worked Example 1 — Biased Coin (Bernoulli MLE)**: With $N_H$ heads and $N_T$ tails and parameter $\\phi$, maximizing $\\mathcal{L}(\\phi) = N_H \\log \\phi + N_T \\log(1-\\phi)$ by setting $d\\mathcal{L}/d\\phi = 0$ yields $\\hat{\\phi}_{\\text{MLE}} = \\frac{N_H}{N_H + N_T}$ (pp. 10–11).\n- **Worked Example 2 — Univariate Gaussian MLE**: For i.i.d. $x_i \\sim \\mathcal{N}(\\mu, \\sigma^2)$, taking partial derivatives of $\\mathcal{L}(\\mu, \\sigma^2) = -\\frac{N}{2}\\log(2\\pi) - \\frac{N}{2}\\log(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_{i=1}^N (x_i - \\mu)^2$ gives the sample mean $\\hat{\\mu}_{\\text{MLE}} = \\frac{1}{N}\\sum_{i=1}^N x_i$ and sample variance $\\hat{\\sigma}^2_{\\text{MLE}} = \\frac{1}{N}\\sum_{i=1}^N (x_i - \\hat{\\mu}_{\\text{MLE}})^2$ (pp. 12–17).\n- **Linear Regression & OLS**: Modeling $y_i = \\mathbf{w}^T\\mathbf{x}_i + \\epsilon_i$ with $\\epsilon_i \\sim \\mathcal{N}(0, \\sigma^2)$ gives $p(y_i|\\mathbf{x}_i, \\mathbf{w}, \\sigma^2) = \\mathcal{N}(y_i|\\mathbf{w}^T\\mathbf{x}_i, \\sigma^2)$ (pp. 19–20). Maximizing the log-likelihood over $\\mathbf{w}$ is equivalent to minimizing the Residual Sum of Squares (RSS), $J(\\mathbf{w}) = \\sum_{i=1}^N (y_i - \\mathbf{w}^T\\mathbf{x}_i)^2 = (\\mathbf{y} - X\\mathbf{w})^T(\\mathbf{y} - X\\mathbf{w})$ (pp. 21–23). Setting $\\nabla_{\\mathbf{w}} J(\\mathbf{w}) = 0$ yields the Normal Equations $X^T X \\mathbf{w} = X^T \\mathbf{y}$ and the OLS solution $\\hat{\\mathbf{w}}_{\\text{MLE}} = (X^T X)^{-1} X^T \\mathbf{y}$ (pp. 23–24), which fails or becomes ill-conditioned under multicollinearity or when $D > N$ (pp. 25, 29).\n\n**Lecture 2: Regularization, MAP Equivalence, Sparsity, & Model Selection**\n- **Ridge Regression ($L_2$)**: Adds $\\lambda I$ ($\\lambda > 0$) to guarantee invertibility: $\\hat{\\mathbf{w}}_{\\text{ridge}} = (X^T X + \\lambda I)^{-1} X^T \\mathbf{y}$, minimizing $J_{\\text{ridge}}(\\mathbf{w}) = \\|\\mathbf{y} - X\\mathbf{w}\\|_2^2 + \\lambda \\|\\mathbf{w}\\|_2^2$ (pp. 30–31).\n- **Bayesian MAP View**: Maximum a Posteriori estimation maximizes $\\log p(D|\\mathbf{w}) + \\log p(\\mathbf{w})$ (p. 32). A zero-mean Gaussian prior $p(\\mathbf{w}) = \\mathcal{N}(\\mathbf{w}|0, \\tau^2 I)$ yields Ridge Regression with $\\lambda = \\sigma^2/\\tau^2$ (pp. 33–34), whereas a Laplace prior yields Lasso ($L_1$) (pp. 35–36, 38).\n- **Lasso ($L_1$) & Sparsity**: Minimizing $J_{\\text{lasso}}(\\mathbf{w}) = \\|\\mathbf{y} - X\\mathbf{w}\\|_2^2 + \\lambda \\sum_{j=1}^D |w_j|$ drives irrelevant weights to zero (automatic feature selection) (pp. 35–37). Three explanations are given: (1) Laplace prior's peak at zero and V-shaped log-density (p. 38); (2) analytical soft-thresholding under orthonormal design ($X^T X = I$), $\\hat{w}_j = \\text{sign}(\\hat{w}_j^{\\text{OLS}})\\max(|\\hat{w}_j^{\\text{OLS}}| - \\lambda/2, 0)$, setting $\\hat{w}_j = 0$ for $|\\hat{w}_j^{\\text{OLS}}| \\le \\lambda/2$ (p. 39); and (3) geometric constraint regions where expanding RSS ellipses hit the sharp corners of the $L_1$ diamond ($|w_1| + |w_2| \\le t$) on the axes rather than the smooth $L_2$ circle (pp. 40–42, 45). Because $|w_j|$ is non-differentiable at $0$, Lasso requires subgradient methods, Coordinate Descent, or LARS instead of standard gradient descent (pp. 36, 43–44).\n- **Cross-Validation & Polynomial Regression**: K-Fold Cross-Validation splits training data into $K$ folds and averages validation error $E_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^K E_k$ inside a 5-step tuning workflow (initial train/test split, grid search over $\\lambda$, select $\\lambda^*$, retrain on full training set, single final test evaluation) (pp. 46–49). Polynomial regression $\\hat{y}(x) = \\mathbf{w}^T\\phi(x)$ with $\\phi(x) = [1, x, \\dots, x^M]^T$ illustrates how degree $M$ controls complexity and how regularization prevents oscillating weights/overfitting (pp. 50–51).\n\n**Learning Theory: Bias–Variance Tradeoff**\n- **Error Decomposition**: Expected squared prediction error at $x$ (where $y = f(x) + \\epsilon$) decomposes as $\\mathbb{E}[(y - \\hat{f}(x))^2] = (\\mathbb{E}[\\hat{f}(x)] - f(x))^2 + \\mathbb{E}[(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)])^2] + \\sigma_\\epsilon^2$ ($\\text{Bias}^2 + \\text{Variance} + \\text{Irreducible Error}$) (p. 55).\n- **Definitions & Tradeoff**: Bias is systematic error from faulty assumptions (underfitting), while variance is sensitivity to the specific training set (overfitting) (p. 56). Simple models have high bias/low variance and complex models have low bias/high variance; model selection seeks the complexity \"sweet spot\" minimizing total error (pp. 58–65).\n\n**Diagrams & Visuals**\n- *Gaussian vs. Laplace density and log-density plots* comparing peakedness at zero and tails (p. 38); *Ridge vs. Lasso shrinkage plot* ($\\lambda = 2$) showing Lasso's flat zero region (p. 39); *Constraint-region diagrams* comparing $L_2$ circle vs. $L_1$ diamond with RSS ellipses and a 3D $L_1$ octahedron (Figure 1, pp. 40–41); *5-Fold Cross-Validation split diagram* (Figure 2, p. 48); *Underfitted, good, and overfitted curve panels* (p. 50); and *Bias–Variance bullseye targets and complexity vs. error U-curve* (Figure 3, p. 57).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66",
+			"display": true,
+			"details": {
+				"jobId": "job_mxp94seu_c2a03eef",
+				"kind": "pdf",
+				"toolCallId": "agy_750cf4cc-35e7-4e5f-b0e2-8a294ed41fde",
+				"result": {
+					"path": "C:\\Users\\iftee\\Desktop\\week2.pdf",
+					"question": "Give a structured overview of all topics, key definitions, equations, diagrams, and worked examples in week2.pdf, with page citations, so I can identify the lesson's learning goals and dependency strands.",
+					"brief": "**Course Context & Structure**\nThis 66-page slide deck is for *COMP3223/6245: Foundation of Machine Learning — Week 2: MLEs, Linear Regression and Learning Theory* (referencing PML Book Ch. 4 and 11) (p. 2). It is divided into Lecture 1 on Maximum Likelihood Estimation (MLE) and Linear Regression (pp. 3–26), Lecture 2 on Regularization, Bayesian MAP estimation, Sparsity, and Cross-Validation (pp. 3, 27–51), and a final section on the Bias–Variance Tradeoff (pp. 52–65), ending with a preview of Classification/Logistic Regression (p. 66).\n\n**Lecture 1: MLE, Worked Examples, & Linear Regression**\n- **Definitions & Equations**: Given data $D$ from a probabilistic model $p(D|\\theta)$, the likelihood is $L(\\theta; D) = p(D|\\theta) = \\prod_{i=1}^N p(x_i|\\theta)$ for i.i.d. data, and MLE finds $\\hat{\\theta}_{\\text{MLE}} = \\arg\\max_\\theta L(\\theta; D)$ (p. 7). To avoid numerical underflow and simplify derivatives, we maximize the log-likelihood $\\mathcal{L}(\\theta) = \\sum_{i=1}^N \\log p(x_i|\\theta)$ (or minimize $-\\mathcal{L}(\\theta)$) (pp. 8–9).\n- **Worked Example 1 — Biased Coin (Bernoulli MLE)**: With $N_H$ heads and $N_T$ tails and parameter $\\phi$, maximizing $\\mathcal{L}(\\phi) = N_H \\log \\phi + N_T \\log(1-\\phi)$ by setting $d\\mathcal{L}/d\\phi = 0$ yields $\\hat{\\phi}_{\\text{MLE}} = \\frac{N_H}{N_H + N_T}$ (pp. 10–11).\n- **Worked Example 2 — Univariate Gaussian MLE**: For i.i.d. $x_i \\sim \\mathcal{N}(\\mu, \\sigma^2)$, taking partial derivatives of $\\mathcal{L}(\\mu, \\sigma^2) = -\\frac{N}{2}\\log(2\\pi) - \\frac{N}{2}\\log(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_{i=1}^N (x_i - \\mu)^2$ gives the sample mean $\\hat{\\mu}_{\\text{MLE}} = \\frac{1}{N}\\sum_{i=1}^N x_i$ and sample variance $\\hat{\\sigma}^2_{\\text{MLE}} = \\frac{1}{N}\\sum_{i=1}^N (x_i - \\hat{\\mu}_{\\text{MLE}})^2$ (pp. 12–17).\n- **Linear Regression & OLS**: Modeling $y_i = \\mathbf{w}^T\\mathbf{x}_i + \\epsilon_i$ with $\\epsilon_i \\sim \\mathcal{N}(0, \\sigma^2)$ gives $p(y_i|\\mathbf{x}_i, \\mathbf{w}, \\sigma^2) = \\mathcal{N}(y_i|\\mathbf{w}^T\\mathbf{x}_i, \\sigma^2)$ (pp. 19–20). Maximizing the log-likelihood over $\\mathbf{w}$ is equivalent to minimizing the Residual Sum of Squares (RSS), $J(\\mathbf{w}) = \\sum_{i=1}^N (y_i - \\mathbf{w}^T\\mathbf{x}_i)^2 = (\\mathbf{y} - X\\mathbf{w})^T(\\mathbf{y} - X\\mathbf{w})$ (pp. 21–23). Setting $\\nabla_{\\mathbf{w}} J(\\mathbf{w}) = 0$ yields the Normal Equations $X^T X \\mathbf{w} = X^T \\mathbf{y}$ and the OLS solution $\\hat{\\mathbf{w}}_{\\text{MLE}} = (X^T X)^{-1} X^T \\mathbf{y}$ (pp. 23–24), which fails or becomes ill-conditioned under multicollinearity or when $D > N$ (pp. 25, 29).\n\n**Lecture 2: Regularization, MAP Equivalence, Sparsity, & Model Selection**\n- **Ridge Regression ($L_2$)**: Adds $\\lambda I$ ($\\lambda > 0$) to guarantee invertibility: $\\hat{\\mathbf{w}}_{\\text{ridge}} = (X^T X + \\lambda I)^{-1} X^T \\mathbf{y}$, minimizing $J_{\\text{ridge}}(\\mathbf{w}) = \\|\\mathbf{y} - X\\mathbf{w}\\|_2^2 + \\lambda \\|\\mathbf{w}\\|_2^2$ (pp. 30–31).\n- **Bayesian MAP View**: Maximum a Posteriori estimation maximizes $\\log p(D|\\mathbf{w}) + \\log p(\\mathbf{w})$ (p. 32). A zero-mean Gaussian prior $p(\\mathbf{w}) = \\mathcal{N}(\\mathbf{w}|0, \\tau^2 I)$ yields Ridge Regression with $\\lambda = \\sigma^2/\\tau^2$ (pp. 33–34), whereas a Laplace prior yields Lasso ($L_1$) (pp. 35–36, 38).\n- **Lasso ($L_1$) & Sparsity**: Minimizing $J_{\\text{lasso}}(\\mathbf{w}) = \\|\\mathbf{y} - X\\mathbf{w}\\|_2^2 + \\lambda \\sum_{j=1}^D |w_j|$ drives irrelevant weights to zero (automatic feature selection) (pp. 35–37). Three explanations are given: (1) Laplace prior's peak at zero and V-shaped log-density (p. 38); (2) analytical soft-thresholding under orthonormal design ($X^T X = I$), $\\hat{w}_j = \\text{sign}(\\hat{w}_j^{\\text{OLS}})\\max(|\\hat{w}_j^{\\text{OLS}}| - \\lambda/2, 0)$, setting $\\hat{w}_j = 0$ for $|\\hat{w}_j^{\\text{OLS}}| \\le \\lambda/2$ (p. 39); and (3) geometric constraint regions where expanding RSS ellipses hit the sharp corners of the $L_1$ diamond ($|w_1| + |w_2| \\le t$) on the axes rather than the smooth $L_2$ circle (pp. 40–42, 45). Because $|w_j|$ is non-differentiable at $0$, Lasso requires subgradient methods, Coordinate Descent, or LARS instead of standard gradient descent (pp. 36, 43–44).\n- **Cross-Validation & Polynomial Regression**: K-Fold Cross-Validation splits training data into $K$ folds and averages validation error $E_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^K E_k$ inside a 5-step tuning workflow (initial train/test split, grid search over $\\lambda$, select $\\lambda^*$, retrain on full training set, single final test evaluation) (pp. 46–49). Polynomial regression $\\hat{y}(x) = \\mathbf{w}^T\\phi(x)$ with $\\phi(x) = [1, x, \\dots, x^M]^T$ illustrates how degree $M$ controls complexity and how regularization prevents oscillating weights/overfitting (pp. 50–51).\n\n**Learning Theory: Bias–Variance Tradeoff**\n- **Error Decomposition**: Expected squared prediction error at $x$ (where $y = f(x) + \\epsilon$) decomposes as $\\mathbb{E}[(y - \\hat{f}(x))^2] = (\\mathbb{E}[\\hat{f}(x)] - f(x))^2 + \\mathbb{E}[(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)])^2] + \\sigma_\\epsilon^2$ ($\\text{Bias}^2 + \\text{Variance} + \\text{Irreducible Error}$) (p. 55).\n- **Definitions & Tradeoff**: Bias is systematic error from faulty assumptions (underfitting), while variance is sensitivity to the specific training set (overfitting) (p. 56). Simple models have high bias/low variance and complex models have low bias/high variance; model selection seeks the complexity \"sweet spot\" minimizing total error (pp. 58–65).\n\n**Diagrams & Visuals**\n- *Gaussian vs. Laplace density and log-density plots* comparing peakedness at zero and tails (p. 38); *Ridge vs. Lasso shrinkage plot* ($\\lambda = 2$) showing Lasso's flat zero region (p. 39); *Constraint-region diagrams* comparing $L_2$ circle vs. $L_1$ diamond with RSS ellipses and a 3D $L_1$ octahedron (Figure 1, pp. 40–41); *5-Fold Cross-Validation split diagram* (Figure 2, p. 48); *Underfitted, good, and overfitted curve panels* (p. 50); and *Bias–Variance bullseye targets and complexity vs. error U-curve* (Figure 3, p. 57).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66",
+					"pagesRead": [
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49,
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62,
+						63,
+						64,
+						65,
+						66
+					],
+					"pagesConsulted": [
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49,
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62,
+						63,
+						64,
+						65,
+						66
+					]
+				}
+			},
+			"timestamp": 1797372451431
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "agy_6109a9f5-379d-4544-8596-8d215334146c",
+					"name": "ask_user_question",
+					"arguments": {
+						"details": "The lecture captions cover MLE and OLS, ill-conditioning of $X^\\top X$, Ridge regression (eigenvalue shift and $L_2$ loss), MAP estimation with Gaussian and Laplace priors, and Lasso sparsity.",
+						"options": [
+							{
+								"description": "Start from MAP estimation (Gaussian/Laplace priors) through Lasso and sparsity, checking any remaining gaps in Ridge along the way.",
+								"label": "Continue from Ridge into MAP and Lasso (Recommended)",
+								"value": "continue_from_map"
+							},
+							{
+								"description": "Walk through the full Week 2 lecture from MLE and OLS through Ridge, MAP, and Lasso.",
+								"label": "Cover the entire Week 2 lecture from the start",
+								"value": "full_lecture"
+							},
+							{
+								"description": "Focus on exam-relevant derivations and conceptual interpretations from the slides.",
+								"label": "Focus specifically on derivations and exam preparation",
+								"value": "exam_derivations"
+							}
+						],
+						"question": "How much of the Week 2 material do you want this lesson to cover?"
+					}
+				}
+			],
+			"api": "antigravity-acp",
+			"provider": "antigravity",
+			"model": "gemini-4-neon",
+			"usage": {
+				"input": 3694,
+				"output": 860,
+				"cacheRead": 31470,
+				"cacheWrite": 0,
+				"totalTokens": 35720,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797372452251,
+			"cliContextWindow": 1048576,
+			"cliContextUsed": 35720,
+			"id": "msg_mxp95g3p_ac78b918"
 		}
 	],
 	"version": 2,
@@ -455,23 +967,23 @@
 	},
 	"turns": [
 		{
-			"id": "591d4826-331d-4c67-a956-d1ad4e3b3767",
-			"messageId": "msg_mxp92nj0_5409ab33",
-			"at": "2026-12-15T22:05:21.959Z",
+			"id": "cd948726-11c6-4465-a3e9-e492a9fdb23e",
+			"messageId": "msg_mxp95g3p_fcb6ed09",
+			"at": "2026-12-15T22:07:32.320Z",
 			"model": "antigravity:gemini-4-neon",
 			"steps": [
 				{
-					"inputTokens": 20485,
-					"outputTokens": 791,
-					"cacheReadTokens": 0,
+					"inputTokens": 33522,
+					"outputTokens": 5052,
+					"cacheReadTokens": 74729,
 					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
 				{
-					"inputTokens": 8684,
-					"outputTokens": 2415,
-					"cacheReadTokens": 45446,
+					"inputTokens": 3694,
+					"outputTokens": 860,
+					"cacheReadTokens": 31470,
 					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
@@ -480,8 +992,8 @@
 		}
 	],
 	"antigravityResume": {
-		"sessionId": "dfa8d362-3608-4a26-85dc-429afb85425f",
-		"messageCount": 17,
-		"fingerprint": "v3:0eeca3e00c9b4253038d72a773272a8a1c92ef662e3aa2ce9bd19742deeefa51:48e77f8d28718ea1cf98294791595b28ffb292f3cf928ef5c8be1f35908638a7:523ca769313533043a96bef081d26e468b976c8e2c83e04422b1e53701a44924"
+		"sessionId": "3c1c99aa-d055-4a0a-8d81-7786c30e3146",
+		"messageCount": 22,
+		"fingerprint": "v3:0eeca3e00c9b4253038d72a773272a8a1c92ef662e3aa2ce9bd19742deeefa51:48e77f8d28718ea1cf98294791595b28ffb292f3cf928ef5c8be1f35908638a7:25080f74c8fc0c5d7ff93bf34d5cb71f7199cbed1869b996baf5402b230c5230"
 	}
 }
