@@ -2,7 +2,7 @@
 	"id": "chat_mxhqlysn_446eb995",
 	"title": "MLEs, Linear Regression and Learning Theory",
 	"createdAt": "2026-12-10T15:54:07.079Z",
-	"updatedAt": "2026-12-15T01:14:34.017Z",
+	"updatedAt": "2026-12-15T01:29:07.210Z",
 	"messages": [
 		{
 			"id": "msg_mxhqlyyx_9fcb28f2",
@@ -6981,6 +6981,179 @@
 			"durationMs": 16,
 			"thinkingLevel": "medium",
 			"id": "msg_mxo0e467_463725b0"
+		},
+		{
+			"id": "msg_mxo0w8mw_5053263e",
+			"role": "toolResult",
+			"toolCallId": "toolu_01TAK96HTTWjh5qGztyYMhNS",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":1,\"label\":\"$\\\\|y - Xw\\\\|^2 + \\\\lambda\\\\, w^\\\\top w$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":0}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Which loss, once you set its gradient to zero, gives exactly $(X^\\top X + \\lambda I)\\,w = X^\\top y$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\|y - Xw\\|^2 + \\lambda\\, w^\\top w$"
+					},
+					{
+						"index": 2,
+						"label": "$\\|y - Xw\\|^2 + \\lambda$"
+					},
+					{
+						"index": 3,
+						"label": "$\\|y - Xw\\|^2 + \\lambda \\sum_j |w_j|$"
+					},
+					{
+						"index": 4,
+						"label": "$\\|y - Xw\\|^2 - \\lambda\\, w^\\top w$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\|y - Xw\\|^2 + \\lambda\\, w^\\top w$",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-15T01:28:39.585Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "The gradient of $\\lambda\\,w^\\top w$ is $2\\lambda w$ (use $\\nabla(w^\\top A w)=2Aw$ with $A=I$). So\n$$\\nabla_w\\big(\\|y-Xw\\|^2 + \\lambda w^\\top w\\big) = -2X^\\top y + 2X^\\top X w + 2\\lambda w = 0.$$\nDivide by 2 and write $\\lambda w = \\lambda I w$ to get $(X^\\top X + \\lambda I)w = X^\\top y$. Since $w^\\top w = \\sum_j w_j^2 = \\|w\\|_2^2$, the extra term penalises large weights.\n- (b) has the sign flipped. It gives $(X^\\top X - \\lambda I)w = X^\\top y$, which lowers the eigenvalues and makes the problem worse.\n- (c), the absolute-value penalty, is lasso. Its gradient is not $\\lambda w$, and it gives no closed form.\n- (d) adds a constant. A constant has gradient $0$, so it gives back plain OLS.",
+				"correct": true,
+				"confidence": 0
+			},
+			"isError": false,
+			"timestamp": 1797298119608
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01Gpkwoikq2rnqUAykRh5cK1",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Resolving your prediction\n\nCorrect, but your confidence was 0, so here is the check written out in full. Differentiate each piece of\n$$J_{\\text{ridge}}(w) = \\|y - Xw\\|^2 + \\lambda\\, w^\\top w$$\n\n- **First piece:** this is the OLS loss, and you already have its gradient: $-2X^\\top y + 2X^\\top X w$.\n- **Second piece:** $w^\\top w$ is $w^\\top A w$ with $A = I$, so its gradient is $2Iw = 2w$. Multiplying by the constant $\\lambda$ gives $2\\lambda w$.\n\nSet the total gradient to zero and divide by 2:\n$$-X^\\top y + X^\\top X w + \\lambda w = 0 \\;\\Longrightarrow\\; (X^\\top X + \\lambda I)\\,w = X^\\top y$$\nTo get the last step, write $\\lambda w$ as $\\lambda I w$ so it can be grouped with $X^\\top X w$. The result is exactly the ridge equation. So the \"$+\\lambda I$ patch\" is really the minimum of a loss with one extra term.\n\nThe other options fail as follows:\n- With $-\\lambda w^\\top w$ you'd get $X^\\top X - \\lambda I$. That **lowers** every eigenvalue, which makes the valley flatter rather than steeper.\n- A plain constant $+\\lambda$ has gradient zero, so you'd just get OLS back.\n- $\\sum_j|w_j|$ is a different penalty. That's lasso, and we'll get to it shortly.\n\n## The ridge objective (slide p. 31)\n\n$w^\\top w = \\sum_j w_j^2 = \\|w\\|_2^2$, so the objective reads:\n\n> [!IMPORTANT]\n> $$J_{\\text{ridge}}(w) = \\underbrace{\\|y - Xw\\|_2^2}_{\\text{data-fit term (RSS)}} \\;+\\; \\underbrace{\\lambda\\,\\|w\\|_2^2}_{\\text{L2 penalty}}$$\n> - Ridge looks for weights that fit the data well **and** stay small.\n> - $\\lambda$ sets how much weight goes on each of those two goals.\n\n### Why this cures the instability\n\nGo back to the cm/m example. OLS had a whole valley of equally good fits, from $(1, 0)$ to $(+500, -49{,}800)$, and it had no reason to prefer any of them. The penalty supplies a reason: among weight vectors that fit about equally well, the one with the smallest $\\|w\\|^2$ wins. Huge weights that cancel each other cost a great deal of penalty while improving the fit very little, so ridge rejects them. In the valley picture, the penalty $\\lambda\\|w\\|^2$ is a bowl centred at the origin. Adding it tilts the flat floor up so that it has a bottom, and that is the \"+λ on every eigenvalue\" seen from the geometry side.\n\n### Regularisation in general\n\nThe lecturer called this a **regularisation term**. Its general form is\n\n$$\\text{loss} = \\text{data-fit term} + \\lambda \\cdot \\text{regulariser}(w)$$\n\nHe gave two reasons for adding one:\n1. **Prefer simpler models.** Large weights let a model bend sharply to chase noise, and the penalty discourages that. We'll come back to this with the overfitting panels.\n2. **Encode prior knowledge.** If you believe before seeing any data that the weights should be small, the penalty is how you put that belief into the objective. The next node makes this precise: it is literally a prior in the Bayesian sense.\n\n### The knob $\\lambda$: a hyperparameter\n\n$\\lambda > 0$ is **chosen by you**, not learned from the training loss. (Minimising the training loss over $\\lambda$ as well would always pick $\\lambda = 0$, because the penalty only ever adds to the loss.) Parameters like this are called **hyperparameters**.\n\n- $\\lambda \\to 0$: the penalty disappears and you get OLS back.\n- $\\lambda$ large: the penalty dominates and $\\hat w$ is pushed toward $0$.\n\nChoosing it well is the job of cross-validation, near the end of the deck.\n\n### Shrinkage with one feature\n\nWith $D = 1$, everything becomes scalar. Let $a = \\sum_i x_i^2$ (that's $X^\\top X$) and $b = \\sum_i x_i y_i$ (that's $X^\\top y$). Then\n\n$$\\hat w_{\\text{OLS}} = \\frac{b}{a}, \\qquad \\hat w_{\\text{ridge}} = \\frac{b}{a + \\lambda}$$\n\nThe numerator is unchanged and the denominator has grown, so ridge gives a number of the same sign but **smaller in size**. Ridge shrinks the OLS answer toward zero. It never flips the sign, and for any finite $\\lambda$ it never makes the weight exactly zero. That last fact will matter when we compare ridge with lasso.\n\nThe lecture left one thing as an exercise: deriving $\\hat w_{\\text{ridge}}$ from $J_{\\text{ridge}}$. That's exactly the derivation at the top of this message, so it's done.\n"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3034,
+				"cacheRead": 21319,
+				"cacheWrite": 120245,
+				"totalTokens": 144600,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797298119673,
+			"cliContextWindow": 1000000,
+			"durationMs": 27509,
+			"thinkingLevel": "medium",
+			"id": "msg_mxo0wtxk_1a18018b"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Gpkwoikq2rnqUAykRh5cK1",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797298147183,
+			"id": "msg_mxo0wtxk_0651ec06"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01EBaucPkRwL1cFJdkkN9CVM",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "ridge",
+						"question": "One feature, with $a = \\sum_i x_i^2 = 4$ and $b = \\sum_i x_i y_i = 8$. What are $\\hat w_{\\text{OLS}}$ and $\\hat w_{\\text{ridge}}$ for $\\lambda = 4$, and what happens to $\\hat w_{\\text{ridge}}$ as $\\lambda \\to \\infty$?",
+						"options": [
+							{
+								"label": "$\\hat w_{\\text{OLS}} = 2$, $\\hat w_{\\text{ridge}} = 1$; as $\\lambda\\to\\infty$, $\\hat w_{\\text{ridge}} \\to 0$ but is never exactly $0$",
+								"value": "a"
+							},
+							{
+								"label": "$\\hat w_{\\text{OLS}} = 2$, $\\hat w_{\\text{ridge}} = 3$; ridge adds $\\lambda/4$ to the weight, so it grows without limit",
+								"value": "b"
+							},
+							{
+								"label": "$\\hat w_{\\text{OLS}} = 2$, $\\hat w_{\\text{ridge}} = 1$; once $\\lambda$ exceeds $b = 8$, $\\hat w_{\\text{ridge}}$ becomes exactly $0$",
+								"value": "c"
+							},
+							{
+								"label": "$\\hat w_{\\text{OLS}} = 2$, $\\hat w_{\\text{ridge}} = 0.5$; as $\\lambda\\to\\infty$, $\\hat w_{\\text{ridge}}$ turns negative",
+								"value": "d"
+							}
+						],
+						"explanation": "$\\hat w_{\\text{OLS}} = b/a = 8/4 = 2$ and $\\hat w_{\\text{ridge}} = b/(a+\\lambda) = 8/(4+4) = 1$. As $\\lambda$ grows, $8/(4+\\lambda)$ keeps shrinking toward $0$, but a positive number divided by a finite positive number is never exactly $0$, and it never changes sign. Ridge **shrinks** the weight.\n- (b) treats the penalty as if it pushed the weight up.\n- (c) describes a threshold where the weight snaps to exactly zero. That is what lasso does (soft thresholding), not ridge.\n- (d) uses $b/(a\\lambda)$, i.e. multiplies instead of adds in the denominator, and then wrongly claims a sign flip.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797298147190,
+			"cliContextWindow": 1000000,
+			"durationMs": 13,
+			"thinkingLevel": "medium",
+			"id": "msg_mxo0wtxk_4205f6f5"
 		}
 	],
 	"version": 2,
@@ -7955,6 +8128,30 @@
 					"outputTokens": 1900,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 140073,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "9217398f-df69-4e4c-94b8-fd7044c589c0",
+			"messageId": "msg_mxo0wtxk_1a18018b",
+			"at": "2026-12-15T01:29:07.267Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3034,
+					"cacheReadTokens": 21319,
+					"cacheWriteTokens": 120245,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
