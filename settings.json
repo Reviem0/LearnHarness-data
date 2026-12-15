@@ -3,6 +3,9 @@
 	"claudeCode": {
 		"enabled": true
 	},
+	"antigravity": {
+		"enabled": true
+	},
 	"agent": {},
 	"appearance": {
 		"theme": "default"
