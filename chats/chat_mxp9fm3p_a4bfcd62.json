@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-16T20:29:51.731Z",
+	"updatedAt": "2026-12-16T20:34:49.584Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -4964,6 +4964,179 @@
 			"durationMs": 7,
 			"thinkingLevel": "medium",
 			"id": "msg_mxql3oq8_32f53e2a"
+		},
+		{
+			"id": "msg_mxql9s0d_c9f9cadc",
+			"role": "toolResult",
+			"toolCallId": "toolu_01CDCtUeL1ioVjbddrTnbVgR",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":2,\"C\":1,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"It stays a straight line with the same slope, shifted toward the class-$1$ side (to $x_1 + x_2 \\\\approx 5.39$).\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "For the model $a = x_1 + x_2 - 4$, raising the threshold from $\\tau = 0.5$ to $\\tau = 0.8$ (predict class $1$ only when $\\sigma(a) > 0.8$) does what to the decision boundary in the $(x_1, x_2)$ plane?",
+				"options": [
+					{
+						"index": 1,
+						"label": "It rotates to a new slope, because a higher threshold changes the weights $\\mathbf{w}$."
+					},
+					{
+						"index": 2,
+						"label": "It stays a straight line with the same slope, shifted toward the class-$0$ side (to $x_1 + x_2 \\approx 2.61$)."
+					},
+					{
+						"index": 3,
+						"label": "It stays a straight line with the same slope, shifted toward the class-$1$ side (to $x_1 + x_2 \\approx 5.39$)."
+					},
+					{
+						"index": 4,
+						"label": "It stays exactly at $x_1 + x_2 = 4$, because the threshold only changes probabilities, not the boundary."
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 2,
+					"C": 1,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "It stays a straight line with the same slope, shifted toward the class-$1$ side (to $x_1 + x_2 \\approx 5.39$).",
+						"value": "shift_class1",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-16T20:34:35.899Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "$\\sigma(a) > 0.8$ holds exactly when $a > \\log\\frac{0.8}{0.2} = \\log 4 \\approx 1.39$. So the new boundary is $x_1 + x_2 - 4 = 1.39$, which is $x_1 + x_2 \\approx 5.39$. The weights $w_1 = w_2 = 1$ have not changed, so the slope is the same and the line only moves. It moves further into the class-$1$ region, the direction $\\mathbf{w}$ points. A point now needs a higher score before it counts as class $1$.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797453275917
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01StS2J7JWEFKoU9GLVioP1q",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Your prediction was right. Here is the general version.\n\n### Any threshold $\\tau$\n\nSince $\\sigma$ is strictly increasing, the condition $\\mu > \\tau$ is the same as requiring the score $a$ to pass some fixed value. Undo $\\sigma$ the same way we did with the odds earlier:\n\n$$\\sigma(a) > \\tau \\iff \\frac{1}{1+e^{-a}} > \\tau \\iff a > \\log\\frac{\\tau}{1-\\tau}$$\n\n> [!IMPORTANT]\n> A threshold $\\tau$ gives the boundary $\\mathbf{w}^T\\mathbf{x} + b = \\log\\dfrac{\\tau}{1-\\tau}$. Only the constant on the right changes; $\\mathbf{w}$ is untouched. So the line **slides parallel to itself** and never rotates. (Source: week3_logistic_regression.pdf, p. 21.)\n\n| $\\tau$ | $\\log\\frac{\\tau}{1-\\tau}$ | Boundary for $a = x_1 + x_2 - 4$ | Effect |\n| :---: | :---: | :---: | :--- |\n| $0.1$ | $\\log\\frac{1}{9} \\approx -2.20$ | $x_1 + x_2 \\approx 1.80$ | slides toward class-$0$ side; class $1$ is predicted more often |\n| $0.5$ | $\\log 1 = 0$ | $x_1 + x_2 = 4$ | the default |\n| $0.8$ | $\\log 4 \\approx 1.39$ | $x_1 + x_2 \\approx 5.39$ | slides toward class-$1$ side; class $1$ is predicted less often |\n\nThe sign of $\\log\\frac{\\tau}{1-\\tau}$ tells you the direction:\n- When $\\tau > 0.5$ it is **positive**, so a point needs a higher score to count as class $1$. The line moves in the direction $\\mathbf{w}$ points.\n- When $\\tau < 0.5$ it is **negative**, so the line moves against $\\mathbf{w}$.\n\nIn the annotated page-21 figure above, the three parallel lines are the $\\tau = 0.1, 0.5, 0.9$ boundaries. They all share the normal vector $\\mathbf{w}$, and the line labelled **\"higher τ shifts parallel along w\"** is the $\\tau = 0.9$ case. Moving $\\tau$ like this is what the precision–recall and ROC curves later in the deck do: they sweep $\\tau$."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1729,
+				"cacheRead": 109161,
+				"cacheWrite": 1278,
+				"totalTokens": 112170,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797453275940,
+			"cliContextWindow": 400000,
+			"durationMs": 13624,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqla2jv_df2d175e"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01StS2J7JWEFKoU9GLVioP1q",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797453289565,
+			"id": "msg_mxqla2jv_d8bca320"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01BM9CuQFm2ryNc9o55BbHna",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "decision-boundary",
+						"question": "A model has score $a = 2x_1 + x_2 - 6$. You lower the threshold to $\\tau = 0.2$ (predict class $1$ when $\\sigma(a) > 0.2$). What is the new decision boundary?",
+						"options": [
+							{
+								"label": "$2x_1 + x_2 \\approx 4.61$: same slope, moved toward the class-$0$ side, so more points are predicted class $1$.",
+								"value": "correct"
+							},
+							{
+								"label": "$2x_1 + x_2 \\approx 7.39$: same slope, moved toward the class-$1$ side, so fewer points are predicted class $1$.",
+								"value": "wrong_sign"
+							},
+							{
+								"label": "$2x_1 + x_2 = 6.2$: same slope, with the threshold added straight onto the score.",
+								"value": "add_tau"
+							},
+							{
+								"label": "A line with a different slope, because lowering $\\tau$ shrinks the weights.",
+								"value": "rotate"
+							}
+						],
+						"explanation": "The new boundary is $a = \\log\\frac{\\tau}{1-\\tau} = \\log\\frac{0.2}{0.8} = -\\log 4 \\approx -1.39$. So $2x_1 + x_2 - 6 = -1.39$, which gives $2x_1 + x_2 \\approx 4.61$. The weights are unchanged, so the line keeps its slope. Because the constant is negative, the line moves against $\\mathbf{w}$, toward the class-$0$ side, and more of the plane is now labelled class $1$. Adding $0.2$ directly to the score confuses a threshold on the probability with a threshold on the score.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797453289569,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqla2jv_3fa23b6b"
 		}
 	],
 	"version": 2,
@@ -5618,6 +5791,30 @@
 					"outputTokens": 1067,
 					"cacheReadTokens": 107640,
 					"cacheWriteTokens": 1521,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "fbbcc249-2dfe-44c8-b563-259e39474925",
+			"messageId": "msg_mxqla2jv_df2d175e",
+			"at": "2026-12-16T20:34:49.595Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1729,
+					"cacheReadTokens": 109161,
+					"cacheWriteTokens": 1278,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
