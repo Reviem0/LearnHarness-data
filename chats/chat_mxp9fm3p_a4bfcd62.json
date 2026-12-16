@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-16T21:35:10.585Z",
+	"updatedAt": "2026-12-16T21:42:53.064Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -7245,6 +7245,175 @@
 			"durationMs": 5,
 			"thinkingLevel": "medium",
 			"id": "msg_mxqnfoj9_83c83545"
+		},
+		{
+			"id": "msg_mxqnpcep_99b9fd7f",
+			"role": "toolResult",
+			"toolCallId": "toolu_015MBmvpZbMz6cL17gArLC1Y",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":3,\"C\":2,\"D\":1},\"answers\":[{\"index\":4,\"label\":\"Each step, estimate the gradient from one randomly chosen point (or a small random mini-batch) instead of all $N$\",\"letter\":\"D\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "With $N = 10^9$ training points, computing the full average gradient for every step is far too slow. What is the standard fix?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Try a grid of candidate $\\mathbf{w}$ values and keep the one with the lowest loss"
+					},
+					{
+						"index": 2,
+						"label": "Set the full gradient to zero and solve for $\\mathbf{w}$ in closed form instead"
+					},
+					{
+						"index": 3,
+						"label": "Compute the full gradient once at the start and reuse that same gradient for every step"
+					},
+					{
+						"index": 4,
+						"label": "Each step, estimate the gradient from one randomly chosen point (or a small random mini-batch) instead of all $N$"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 3,
+					"C": 2,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Each step, estimate the gradient from one randomly chosen point (or a small random mini-batch) instead of all $N$",
+						"value": "sgd",
+						"index": 4
+					}
+				],
+				"answeredAt": "2026-12-16T21:42:41.406Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "Stochastic gradient descent (SGD) uses a random point or mini-batch as a cheap, unbiased stand-in for the full average. Reusing the starting gradient would ignore the fact that the slope changes as $\\mathbf{w}$ moves. Logistic regression has no closed-form solution. A grid search over $\\mathbf{w}$ needs exponentially many points in high dimensions, which is the curse of dimensionality coming up next.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797457361425
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01P5VN4svR9enEXwtbnujDbT",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. This is **stochastic gradient descent (SGD)** (slides p. 51; lecture ~24:00).\n\n### SGD\n\nEach step, pick a random point $n$, or a random mini-batch of $m$ points (typically $m \\approx 100$ to $1000$), and update using only that:\n$$\\mathbf{w}_{t+1} = \\mathbf{w}_t - \\eta_t\\,(\\mu_n - y_n)\\,\\mathbf{x}_n$$\n\n**Why this is allowed:** the full gradient is an *average* over all points. A randomly chosen point's gradient equals that average *on average*, so the estimate is **unbiased**. It still has **variance**, because any one point can point somewhat off.\n\n| | Full gradient descent | SGD |\n| :--- | :--- | :--- |\n| Cost per step | $N \\times D$ | $1 \\times D$ (or $m \\times D$) |\n| Gradient used | exact | noisy but unbiased estimate |\n| Training-loss curve | smooth and steadily decreasing | jagged, oscillates, but trends down |\n\nThat jagged curve is the variance showing up: each step follows one sample's opinion. Many cheap, noisy steps beat a few exact, expensive ones. That is why SGD and its variants train essentially every large model.\n\n### Why not just search for the minimum? (curse of dimensionality)\n\nWithout gradients, you could lay a grid over the weights and evaluate the loss at every grid point. With $k$ values per weight:\n- 1 weight: $k$ evaluations\n- 2 weights: $k^2$\n- $D$ weights: $k^D$\n\nWith $k=10$ and $D=100$ that is $10^{100}$ evaluations, more than the number of atoms in the universe (slides p. 70). The gradient avoids this: one computation tells you the downhill direction in all $D$ dimensions at once."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1307,
+				"cacheRead": 129443,
+				"cacheWrite": 1100,
+				"totalTokens": 131852,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797457361449,
+			"cliContextWindow": 400000,
+			"durationMs": 11597,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqnpldw_917fce29"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01P5VN4svR9enEXwtbnujDbT",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797457373046,
+			"id": "msg_mxqnpldw_98e9f78e"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Ht52JUoGDAvbShJEVAPPsg",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "gradient-and-sgd",
+						"question": "You train the same logistic regression model twice on $N = 1{,}000{,}000$ points: once with full gradient descent and once with SGD using mini-batches of $100$. Which description of the two runs is correct?",
+						"options": [
+							{
+								"label": "Each SGD step costs about $10{,}000\\times$ less, and its training-loss curve is jagged rather than smooth, because each mini-batch gradient is an unbiased but noisy estimate",
+								"value": "correct"
+							},
+							{
+								"label": "Each SGD step costs about $10{,}000\\times$ less, and its training-loss curve is just as smooth, because the mini-batch gradient equals the full gradient exactly",
+								"value": "exact"
+							},
+							{
+								"label": "Each SGD step costs about $100\\times$ less, and its training-loss curve is jagged because the mini-batch gradient is biased toward the sampled points",
+								"value": "biased"
+							},
+							{
+								"label": "Both cost the same per step, but SGD's curve is jagged because it uses a larger learning rate",
+								"value": "same_cost"
+							}
+						],
+						"explanation": "Full gradient descent touches $10^6$ points per step and SGD touches $100$, so SGD is $10^6/100 = 10{,}000\\times$ cheaper per step. A random mini-batch's average gradient equals the full gradient in expectation (unbiased), but it varies from batch to batch (variance). That variance is what makes the loss curve oscillate, even though it trends down.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797457373051,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqnpldw_7d67ddf6"
 		}
 	],
 	"version": 2,
@@ -8243,6 +8412,30 @@
 					"outputTokens": 906,
 					"cacheReadTokens": 128259,
 					"cacheWriteTokens": 1184,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "dfc9796c-34a2-4ca3-9586-f3d58c7a2715",
+			"messageId": "msg_mxqnpldw_917fce29",
+			"at": "2026-12-16T21:42:53.076Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1307,
+					"cacheReadTokens": 129443,
+					"cacheWriteTokens": 1100,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
