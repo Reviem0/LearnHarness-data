@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-16T20:53:58.150Z",
+	"updatedAt": "2026-12-16T20:55:47.104Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -5356,6 +5356,179 @@
 			"durationMs": 6,
 			"thinkingLevel": "medium",
 			"id": "msg_mxqlyosj_aebbefe0"
+		},
+		{
+			"id": "msg_mxqm0pmt_333923bc",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Gw4z8nhvrE1D4FWGGNvvjY",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":2,\"C\":4,\"D\":1},\"answers\":[{\"index\":4,\"label\":\"$-\\\\ell(p) = -\\\\big[2\\\\log p + \\\\log(1-p)\\\\big]$\",\"letter\":\"D\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "A coin with $P(y=1)=p$ gives flips $(1, 0, 1)$. The log-likelihood is $\\ell(p) = 2\\log p + \\log(1-p)$, and the MLE $\\hat p$ is the value of $p$ that makes $\\ell(p)$ **as large as possible**. A minimiser can only make functions **as small as possible**. Which function should you hand to the minimiser so that it returns $\\hat p$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\dfrac{1}{\\ell(p)}$"
+					},
+					{
+						"index": 2,
+						"label": "$\\ell(p) = 2\\log p + \\log(1-p)$"
+					},
+					{
+						"index": 3,
+						"label": "$\\ell(p) - 1$"
+					},
+					{
+						"index": 4,
+						"label": "$-\\ell(p) = -\\big[2\\log p + \\log(1-p)\\big]$"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 2,
+					"C": 4,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$-\\ell(p) = -\\big[2\\log p + \\log(1-p)\\big]$",
+						"value": "neg",
+						"index": 4
+					}
+				],
+				"answeredAt": "2026-12-16T20:55:32.531Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "Flipping the sign turns the highest point of $\\ell$ into the lowest point of $-\\ell$. Every peak becomes a valley at the same $p$, so minimising $-\\ell(p)$ returns exactly the $\\hat p$ that maximises $\\ell(p)$. Minimising $\\ell(p)$ itself would look for the place where the likelihood is *worst*. Since $\\log p \\to -\\infty$ as $p \\to 0$, it would run off to $p \\to 0$ (or $p \\to 1$). Subtracting $1$ shifts the curve without flipping it, so its minimum is still the worst fit. $1/\\ell$ flips the order only where $\\ell$ keeps one sign, and here $\\ell < 0$, so its behaviour is unreliable. The safe conversion is the negative log-likelihood.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797454532549
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01XHvQ51qBNwCXFExn2vdR3M",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct, and this time you were confident for the right reason.\n\n> [!IMPORTANT]\n> **Maximising the log-likelihood is the same as minimising the negative log-likelihood (NLL).** Putting a minus sign in front turns every peak into a valley at the same parameter value. The minus sign is the only thing that changes; the answer $\\hat p$ stays the same.\n\nYou can see it on the coin. $\\ell(p) = 2\\log p + \\log(1-p)$ is a hill with its top at $p = \\tfrac23$. $-\\ell(p)$ is the same curve upside down, a valley with its bottom at $p = \\tfrac23$.\n\n### The second sign: which way does gradient descent step?\n\nFor the coin we could set the derivative to zero and solve. For logistic regression that equation has **no closed-form solution** (lecture, ~10:40), so we walk downhill numerically instead. Gradient descent repeats one update, with a small step size $\\eta > 0$:\n\n$$w_{\\text{new}} = w - \\eta\\,\\frac{dL}{dw}$$\n\nThe minus sign comes straight from reading the slope:\n\n| Slope at current $w$ | What the curve does to the right | Downhill direction | Update $-\\eta\\frac{dL}{dw}$ |\n| :---: | :--- | :--- | :---: |\n| $\\frac{dL}{dw} > 0$ | loss **rises** | go **left** (decrease $w$) | negative ✓ |\n| $\\frac{dL}{dw} < 0$ | loss **falls** | go **right** (increase $w$) | positive ✓ |\n| $\\frac{dL}{dw} = 0$ | flat | stop, you're at a minimum | $0$ ✓ |\n\n> [!IMPORTANT]\n> Gradient descent always steps **opposite** to the gradient. A **negative** derivative means the loss falls as $w$ grows, so $w$ **increases**.\n\nIn the probe you said a negative derivative makes gradient descent *decrease* $w$. That is the sign of the derivative being copied straight into the step, without the minus. The middle row of the table is the fix.\n\n**Worked example:** $L(w) = (w-3)^2$, so $\\frac{dL}{dw} = 2(w-3)$. Start at $w = 1$ with $\\eta = 0.1$:\n- slope $= 2(1-3) = -4$, which is negative, so the loss falls to the right\n- $w_{\\text{new}} = 1 - 0.1(-4) = 1.4$, a step **right**, toward the minimum at $3$ ✓\n\nWith more than one weight, the same rule is applied to every coordinate at once: $\\mathbf{w}_{\\text{new}} = \\mathbf{w} - \\eta\\,\\nabla_{\\mathbf{w}} L$ (slides p. 30)."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1676,
+				"cacheRead": 112524,
+				"cacheWrite": 1387,
+				"totalTokens": 115589,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797454532575,
+			"cliContextWindow": 400000,
+			"durationMs": 14511,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqm10v0_9f489eca"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01XHvQ51qBNwCXFExn2vdR3M",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797454547086,
+			"id": "msg_mxqm10v0_3439b810"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01AUKXGY3zNHBHWTB2D4tPrh",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "nll-and-gd-signs",
+						"question": "You minimise $L(w) = \\log(1 + e^{-2w})$ by gradient descent with $\\eta = 0.5$. At $w = 0$ the derivative is $\\frac{dL}{dw} = \\frac{-2e^{0}}{1 + e^{0}} = -1$. What is $w$ after one step?",
+						"options": [
+							{
+								"label": "$w = 0.5$, a move to the right, because the loss falls as $w$ grows",
+								"value": "plus"
+							},
+							{
+								"label": "$w = -0.5$, a move to the left, because the derivative is negative",
+								"value": "minus"
+							},
+							{
+								"label": "$w = 0$, no move, because a negative derivative means we are already past the minimum",
+								"value": "stay"
+							},
+							{
+								"label": "$w = -1$, a move to the left by the full value of the derivative",
+								"value": "full"
+							}
+						],
+						"explanation": "$w_{\\text{new}} = w - \\eta\\frac{dL}{dw} = 0 - 0.5\\cdot(-1) = +0.5$. The negative slope means the loss decreases to the right, and gradient descent steps opposite the gradient, so $w$ increases. The step is scaled by $\\eta$, so it is $0.5$ and not the full $1$. Choosing $-0.5$ copies the sign of the derivative into the step without the minus in the update rule.",
+						"correctAnswer": "plus"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797454547091,
+			"cliContextWindow": 400000,
+			"durationMs": 6,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqm10v0_a18970e9"
 		}
 	],
 	"version": 2,
@@ -6074,6 +6247,30 @@
 					"outputTokens": 1190,
 					"cacheReadTokens": 111063,
 					"cacheWriteTokens": 1461,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "9822a561-1b4f-45b2-8c2e-65393afd52db",
+			"messageId": "msg_mxqm10v0_9f489eca",
+			"at": "2026-12-16T20:55:47.115Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1676,
+					"cacheReadTokens": 112524,
+					"cacheWriteTokens": 1387,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
