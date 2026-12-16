@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-16T21:42:53.064Z",
+	"updatedAt": "2026-12-16T21:45:47.551Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -7414,6 +7414,179 @@
 			"durationMs": 5,
 			"thinkingLevel": "medium",
 			"id": "msg_mxqnpldw_7d67ddf6"
+		},
+		{
+			"id": "msg_mxqnt67w_f6490bd0",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Ht52JUoGDAvbShJEVAPPsg",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":1,\"C\":2,\"D\":4},\"answers\":[{\"index\":2,\"label\":\"Each SGD step costs about $10{,}000\\\\times$ less, and its training-loss curve is jagged rather than smooth, because each mini-batch gradient is an unbiased but noisy estimate\",\"letter\":\"B\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "You train the same logistic regression model twice on $N = 1{,}000{,}000$ points: once with full gradient descent and once with SGD using mini-batches of $100$. Which description of the two runs is correct?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Each SGD step costs about $100\\times$ less, and its training-loss curve is jagged because the mini-batch gradient is biased toward the sampled points"
+					},
+					{
+						"index": 2,
+						"label": "Each SGD step costs about $10{,}000\\times$ less, and its training-loss curve is jagged rather than smooth, because each mini-batch gradient is an unbiased but noisy estimate"
+					},
+					{
+						"index": 3,
+						"label": "Each SGD step costs about $10{,}000\\times$ less, and its training-loss curve is just as smooth, because the mini-batch gradient equals the full gradient exactly"
+					},
+					{
+						"index": 4,
+						"label": "Both cost the same per step, but SGD's curve is jagged because it uses a larger learning rate"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 1,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Each SGD step costs about $10{,}000\\times$ less, and its training-loss curve is jagged rather than smooth, because each mini-batch gradient is an unbiased but noisy estimate",
+						"value": "correct",
+						"index": 2
+					}
+				],
+				"answeredAt": "2026-12-16T21:45:40.006Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "Full gradient descent touches $10^6$ points per step and SGD touches $100$, so SGD is $10^6/100 = 10{,}000\\times$ cheaper per step. A random mini-batch's average gradient equals the full gradient in expectation (unbiased), but it varies from batch to batch (variance). That variance is what makes the loss curve oscillate, even though it trends down.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797457540028
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_0144ZhkmziZ5oxTYGwG9LLGD",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. Gradients and SGD are done. Next comes **convexity**: why gradient descent on logistic regression can't get stuck in the wrong valley.\n\n### The worry\n\nGradient descent only ever looks at the local slope. It stops wherever the gradient is $0$. If the loss surface had several valleys, it could settle at the bottom of a shallow one (a **local minimum**) and never find the deepest one (the **global minimum**). Where it ended up would depend on where it started.\n\nA **convex** function is one shaped like a single bowl. The lecture's picture (~13:10): pick any two points on the curve and draw the straight chord between them. For a convex function, the chord always lies **on or above** the curve.\n\nPredict what that buys gradient descent."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 776,
+				"cacheRead": 130543,
+				"cacheWrite": 1558,
+				"totalTokens": 132879,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797457540054,
+			"cliContextWindow": 400000,
+			"durationMs": 7479,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqntc0r_ebdcdb42"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_0144ZhkmziZ5oxTYGwG9LLGD",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797457547533,
+			"id": "msg_mxqntc0r_2ec816e4"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01VkKWZokcy4vGE3SKnL65cU",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "convexity-hessian",
+						"question": "If the logistic-regression NLL is convex, what does that guarantee about any point where gradient descent finds $\\nabla\\mathrm{NLL} = \\mathbf{0}$?",
+						"options": [
+							{
+								"label": "It is a global minimum: no other $\\mathbf{w}$ has lower loss",
+								"value": "global"
+							},
+							{
+								"label": "It is a local minimum, but a lower one may exist elsewhere",
+								"value": "local"
+							},
+							{
+								"label": "It could be a maximum, so you must check the second derivative",
+								"value": "max"
+							},
+							{
+								"label": "Gradient descent reaches it in exactly one step",
+								"value": "one_step"
+							}
+						],
+						"explanation": "With a single bowl there are no other valleys. A flat point on a convex function cannot be a peak or a shallow side-valley, so it must be the bottom. Convexity says nothing about how many steps it takes to get there.",
+						"correctAnswer": "global"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797457547538,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqntc0r_e70e4845"
 		}
 	],
 	"version": 2,
@@ -8436,6 +8609,30 @@
 					"outputTokens": 1307,
 					"cacheReadTokens": 129443,
 					"cacheWriteTokens": 1100,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "bc7f6c18-1495-4296-b69e-2b34da7c2245",
+			"messageId": "msg_mxqntc0r_ebdcdb42",
+			"at": "2026-12-16T21:45:47.562Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 776,
+					"cacheReadTokens": 130543,
+					"cacheWriteTokens": 1558,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
