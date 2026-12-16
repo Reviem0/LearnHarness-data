@@ -13,22 +13,22 @@
 	"models": {
 		"strong": {
 			"model": {
-				"provider": "antigravity",
-				"id": "gemini-4-neon"
+				"provider": "claude-code",
+				"id": "opus"
 			},
 			"thinkingLevel": "medium"
 		},
 		"cheap": {
 			"model": {
-				"provider": "antigravity",
-				"id": "gemini-4-hydrogen"
+				"provider": "claude-code",
+				"id": "sonnet"
 			},
 			"thinkingLevel": "medium"
 		},
 		"vision": {
 			"model": {
-				"provider": "antigravity",
-				"id": "gemini-4-hydrogen"
+				"provider": "claude-code",
+				"id": "opus"
 			},
 			"thinkingLevel": "medium"
 		}
