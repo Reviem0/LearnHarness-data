@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-16T21:01:04.621Z",
+	"updatedAt": "2026-12-16T21:03:32.972Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -5702,6 +5702,179 @@
 			"durationMs": 8,
 			"thinkingLevel": "medium",
 			"id": "msg_mxqm7tux_71a2acce"
+		},
+		{
+			"id": "msg_mxqmaorf_44f3b9a2",
+			"role": "toolResult",
+			"toolCallId": "toolu_017LZ5gmFJ1wdaHnykyh8yax",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":1,\"C\":3,\"D\":2},\"answers\":[{\"index\":2,\"label\":\"$\\\\mu_n^{\\\\,y_n}\\\\,(1-\\\\mu_n)^{\\\\,1-y_n}$\",\"letter\":\"B\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Which single expression equals $\\mu_n$ when $y_n = 1$ and equals $1 - \\mu_n$ when $y_n = 0$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\mu_n^{\\,y_n} + (1-\\mu_n)^{\\,y_n}$"
+					},
+					{
+						"index": 2,
+						"label": "$\\mu_n^{\\,y_n}\\,(1-\\mu_n)^{\\,1-y_n}$"
+					},
+					{
+						"index": 3,
+						"label": "$y_n\\,\\mu_n \\cdot (1-y_n)(1-\\mu_n)$"
+					},
+					{
+						"index": 4,
+						"label": "$\\mu_n^{\\,1-y_n}\\,(1-\\mu_n)^{\\,y_n}$"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 1,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\mu_n^{\\,y_n}\\,(1-\\mu_n)^{\\,1-y_n}$",
+						"value": "bern",
+						"index": 2
+					}
+				],
+				"answeredAt": "2026-12-16T21:03:17.960Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "Plug in both cases. If $y_n = 1$: $\\mu_n^1 (1-\\mu_n)^0 = \\mu_n \\cdot 1 = \\mu_n$ ✓. If $y_n = 0$: $\\mu_n^0 (1-\\mu_n)^1 = 1 \\cdot (1-\\mu_n)$ ✓. Raising a number to the power $0$ gives $1$, so whichever factor doesn't apply switches itself off. The swapped version gives the wrong label's probability. The product $y_n\\mu_n(1-y_n)(1-\\mu_n)$ is always $0$, since one of $y_n$ or $1-y_n$ is zero. The sum gives $1 + (1-\\mu_n)^0 = 2$ when $y_n = 0$.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797454997979
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01U2dch5K8ETyfxZZTnUdEu4",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. Exponents of $0$ and $1$ switch the irrelevant factor off. This is the **Bernoulli** distribution, which is the coin from the probe with a separate $\\mu_n$ for each data point.\n\n### From one point to the whole dataset\n\nNow repeat the three moves you used for the coin.\n\n**1. Multiply.** The data points are assumed i.i.d., so the probability of all $N$ observed labels is the product:\n$$p(\\mathcal{D}\\mid\\mathbf{w},b) = \\prod_{n=1}^{N} \\mu_n^{\\,y_n}(1-\\mu_n)^{\\,1-y_n}$$\n\n**2. Take the log.** A product of thousands of numbers below $1$ underflows to $0$ in floating point (the lecture's lab question shows how small it gets). The log turns the product into a sum and turns powers into multipliers:\n$$\\log p(\\mathcal{D}) = \\sum_{n=1}^{N} \\Big[\\,y_n\\log\\mu_n + (1-y_n)\\log(1-\\mu_n)\\Big]$$\n\n**3. Negate (and average).** Minimisers minimise, so flip the sign. Dividing by $N$ keeps the size of the gradient from growing with the dataset:\n\n> [!IMPORTANT]\n> $$\\mathrm{NLL}(\\mathbf{w},b) = -\\frac{1}{N}\\sum_{n=1}^{N}\\Big[\\,y_n\\log\\mu_n + (1-y_n)\\log(1-\\mu_n)\\Big], \\qquad \\mu_n = \\sigma(\\mathbf{w}^T\\mathbf{x}_n+b)$$\n> In deep learning this same quantity is called the **binary cross-entropy loss** (slides pp. 23–27).\n\n### What each term charges\n\nFor a single point only one term survives:\n\n| True label | Loss on that point | If $\\mu_n = 0.9$ | If $\\mu_n = 0.5$ | If $\\mu_n = 0.01$ |\n| :---: | :---: | :---: | :---: | :---: |\n| $y_n = 1$ | $-\\log\\mu_n$ | $0.105$ | $0.693$ | $4.61$ |\n| $y_n = 0$ | $-\\log(1-\\mu_n)$ | $2.30$ | $0.693$ | $0.010$ |\n\nA confident, correct prediction costs almost nothing. A confident, **wrong** prediction is punished heavily, and as $\\mu_n \\to 0$ with $y_n = 1$ the loss $-\\log\\mu_n \\to \\infty$. Training pushes $\\mathbf{w}, b$ to stop making confident mistakes."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1785,
+				"cacheRead": 115771,
+				"cacheWrite": 1344,
+				"totalTokens": 118902,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797454998002,
+			"cliContextWindow": 400000,
+			"durationMs": 14951,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqmb0bt_26b07329"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01U2dch5K8ETyfxZZTnUdEu4",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797455012955,
+			"id": "msg_mxqmb0bt_330a4916"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01FqJ35VLpoMvJ99q5dxYfJQ",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "bernoulli-nll",
+						"question": "A model is evaluated on $N = 2$ emails:\n- Email A is spam ($y=1$), and the model predicts $\\mu_A = 0.8$.\n- Email B is not spam ($y=0$), and the model predicts $\\mu_B = 0.8$.\n\nWhat is the averaged NLL, and which email contributes more of it?",
+						"options": [
+							{
+								"label": "$\\tfrac12\\big[-\\log 0.8 - \\log 0.2\\big] \\approx 0.92$; Email B contributes more",
+								"value": "correct"
+							},
+							{
+								"label": "$\\tfrac12\\big[-\\log 0.8 - \\log 0.8\\big] \\approx 0.22$; both contribute equally",
+								"value": "ignore_label"
+							},
+							{
+								"label": "$\\tfrac12\\big[-\\log 0.2 - \\log 0.8\\big] \\approx 0.92$; Email A contributes more",
+								"value": "swap_terms"
+							},
+							{
+								"label": "$\\tfrac12\\big[\\log 0.8 + \\log 0.2\\big] \\approx -0.92$; Email B contributes more",
+								"value": "no_neg"
+							}
+						],
+						"explanation": "For A ($y=1$) only $-\\log\\mu_A = -\\log 0.8 \\approx 0.223$ survives. For B ($y=0$) only $-\\log(1-\\mu_B) = -\\log 0.2 \\approx 1.609$ survives. The average is $(0.223 + 1.609)/2 \\approx 0.92$. B costs more because the model was 80% confident in the wrong label. Using $-\\log 0.8$ for both ignores the labels. Dropping the minus sign gives a negative number, which is the log-likelihood rather than the loss.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797455012960,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "medium",
+			"id": "msg_mxqmb0bt_00dbd6e6"
 		}
 	],
 	"version": 2,
@@ -6480,6 +6653,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "bce8a633-0e4b-486f-9a23-127b5f42e94d",
+			"messageId": "msg_mxqmb0bt_26b07329",
+			"at": "2026-12-16T21:03:32.983Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1785,
+					"cacheReadTokens": 115771,
+					"cacheWriteTokens": 1344,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -7076,6 +7273,88 @@
 							"outputTokens": 0,
 							"cacheReadTokens": 0,
 							"cacheWriteTokens": 0,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797455012999,
+			"at": "2026-12-16T21:03:51.937Z",
+			"durationMs": 18936,
+			"stats": {
+				"nodes": 7,
+				"chains": 4
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 1342,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 14856,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						},
+						{
+							"inputTokens": 2,
+							"outputTokens": 1357,
+							"cacheReadTokens": 14856,
+							"cacheWriteTokens": 1541,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 178,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 11932,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797455031943,
+			"at": "2026-12-16T21:04:01.690Z",
+			"durationMs": 9746,
+			"stats": {
+				"nodes": 3,
+				"chains": 3
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 828,
+							"cacheReadTokens": 2241,
+							"cacheWriteTokens": 7564,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 210,
+							"cacheReadTokens": 2159,
+							"cacheWriteTokens": 5823,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}

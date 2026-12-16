@@ -143,3 +143,10 @@
 {"id":"arg_12aa5e75e696","premises":["n_00a0a2139f6b"],"conclusion":"n_6ef1081e43ad","createdAt":"2026-12-15T23:10:18.820Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
 {"id":"arg_664692005001","premises":["n_6ef1081e43ad","n_3f7cfeef09d2"],"conclusion":"n_24250349484c","createdAt":"2026-12-15T23:10:18.820Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
 {"id":"arg_092e698a6177","premises":["n_6ef1081e43ad"],"conclusion":"n_3fe06e27b3f1","createdAt":"2026-12-15T23:10:18.820Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_36196b480931","premises":["n_c71219d97021"],"conclusion":"n_9e3bc5305dd5","createdAt":"2026-12-16T21:03:51.767Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_d463d97070f8","premises":["n_9e3bc5305dd5","n_c71219d97021"],"conclusion":"n_5d676884621f","createdAt":"2026-12-16T21:03:51.767Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_13cee30366cd","premises":["n_9e3bc5305dd5","n_c71219d97021"],"conclusion":"n_93afe39bfeae","createdAt":"2026-12-16T21:03:51.767Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_1654e3c6b831","premises":["n_93afe39bfeae","n_c71219d97021","n_5d676884621f"],"conclusion":"n_7b667daf47c9","createdAt":"2026-12-16T21:03:51.767Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_109e48898e51","premises":["n_9e3bc5305dd5","n_48a762eb2500"],"conclusion":"n_5d6d0872ae12","createdAt":"2026-12-16T21:04:01.531Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_1e83fb8f172e","premises":["n_5d6d0872ae12","n_97cd6a9d2ffb"],"conclusion":"n_f64c8df50762","createdAt":"2026-12-16T21:04:01.531Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
+{"id":"arg_b37fef0ac37b","premises":["n_f64c8df50762"],"conclusion":"n_0838e0b4c804","createdAt":"2026-12-16T21:04:01.531Z","provenance":[{"chatId":"chat_mxp9fm3p_a4bfcd62","messageId":""}]}
