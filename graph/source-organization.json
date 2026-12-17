@@ -19,13 +19,6 @@
 			"name": "Foundations of Machine Learning",
 			"parentId": null,
 			"importPath": "Foundations of Machine Learning"
-		},
-		{
-			"id": "folder_88bf0876-2427-452c-8a95-a2b032120d49",
-			"createdAt": "2026-12-10T15:47:43.975Z",
-			"name": "Lectures",
-			"parentId": "folder_bc1ac1dc-ad60-450c-87c3-52abd3801b00",
-			"importPath": "Foundations of Machine Learning/Lectures"
 		}
 	],
 	"placements": {
@@ -47,74 +40,8 @@
 		"chat_mx7xx3v0_14160ab8": {
 			"folderId": "folder_9b1175d0-4fc9-46be-8a7d-ffb8411c6c19"
 		},
-		"src_d73781ae5380": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
 		"src_b04e98e8bc8e": {
 			"folderId": "folder_bc1ac1dc-ad60-450c-87c3-52abd3801b00"
-		},
-		"src_6a26e67e5944": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_9a24f91276e9": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_23bf606d42ec": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_c632feb08bc5": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_41243ac1da74": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_4f178da8a948": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_a80ec7e492d5": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_d795b3d6e3e6": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_a4d3548645d0": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_a8f93db2e992": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_4a59c0b1f0c3": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_1903cf38bd6b": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_8879a8ab585b": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_73343c76c2be": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_79a601c93eb3": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_581eb70879a9": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_eef20d68c4ec": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_867562b30cec": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_fcf8e00e77f6": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_783cb9ca9438": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
-		},
-		"src_0d028c178dcb": {
-			"folderId": "folder_88bf0876-2427-452c-8a95-a2b032120d49"
 		},
 		"chat_mxhqlysn_446eb995": {
 			"folderId": "folder_bc1ac1dc-ad60-450c-87c3-52abd3801b00"
