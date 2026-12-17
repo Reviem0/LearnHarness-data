@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-17T20:04:41.481Z",
+	"updatedAt": "2026-12-17T20:15:27.548Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -8996,6 +8996,173 @@
 				"at": "2026-12-17T20:04:41.468Z"
 			},
 			"timestamp": 1797537881468
+		},
+		{
+			"id": "msg_mxs00pa4_690949c9",
+			"role": "toolResult",
+			"toolCallId": "toolu_01La5UwQCt6QrfqdYndW3c1x",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":2,\"C\":4,\"D\":3},\"answers\":[{\"index\":1,\"label\":\"$\\\\|\\\\mathbf{w}\\\\|$ is larger and the training NLL is smaller, but still above $0$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "You run unregularised gradient descent on a **linearly separable** training set and record the model at step $1{,}000$ and at step $10{,}000$. Compared with step $1{,}000$, what do you expect at step $10{,}000$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\|\\mathbf{w}\\|$ is larger and the training NLL is smaller, but still above $0$"
+					},
+					{
+						"index": 2,
+						"label": "$\\|\\mathbf{w}\\|$ and the training NLL are unchanged, because the boundary already separates the data"
+					},
+					{
+						"index": 3,
+						"label": "$\\|\\mathbf{w}\\|$ is larger and the training NLL is larger, because the large weights overfit"
+					},
+					{
+						"index": 4,
+						"label": "The training NLL has reached exactly $0$, so $\\|\\mathbf{w}\\|$ has stopped growing"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 4,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\|\\mathbf{w}\\|$ is larger and the training NLL is smaller, but still above $0$",
+						"value": "correct",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-17T20:15:12.817Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Every correctly classified point's $\\mu_n$ can still move closer to its label, so the gradient $(\\mu_n - y_n)\\mathbf{x}_n$ is never zero and each step keeps scaling $\\mathbf{w}$ up. That keeps lowering the training NLL, which approaches $0$ but never reaches it, because $\\sigma$ never outputs exactly $0$ or $1$. The boundary staying put does not freeze the loss, since the loss depends on how confident the probabilities are. With a small step size, gradient descent never increases the training loss. Overfitting shows up on **unseen** data, not as rising training loss.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797538512892
+		},
+		{
+			"id": "exchange_side_msg_mxrzm6uq_5104efb5_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxrzm6uq_5104efb5\n\nLearner:\nwhat happens when C is < 1?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxrzm6uq_5104efb5",
+				"updates": [
+					{
+						"id": "ask_cd1451b824a057e52a2c77d37411e5b5",
+						"role": "user",
+						"text": "what happens when C is < 1?",
+						"at": "2026-12-17T20:06:56.529Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797538016529
+		},
+		{
+			"id": "exchange_side_msg_mxrzm6uq_5104efb5_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_mxrzm6uq_5104efb5\n\nHelper:\nFor $0 < c < 1$ it works in reverse. The boundary still doesn't move, but every score gets pulled toward $0$, so every $\\mu$ is pulled toward $0.5$ and the loss **goes up**.\n\nContinuing the table (the spam point with $a = 1$; the non-spam point is symmetric):\n\n| $c$ | $\\mu = \\sigma(c)$ | loss $-\\log\\mu$ |\n| :---: | :---: | :---: |\n| $1$ | $0.731$ | $0.313$ |\n| $0.5$ | $0.622$ | $0.474$ |\n| $0.1$ | $0.525$ | $0.644$ |\n| $0$ | $0.5$ | $\\log 2 \\approx 0.693$ |\n\nAt $c = 0$ the model says \"50/50\" for every point and the boundary disappears. If $c < 0$, every score changes sign, so every point lands on the wrong side, and the loss rises past $\\log 2$ without any upper limit.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_mxrzm6uq_5104efb5",
+				"updates": [
+					{
+						"id": "msg_mxrzq2az_e60bf761",
+						"role": "assistant",
+						"text": "For $0 < c < 1$ it works in reverse. The boundary still doesn't move, but every score gets pulled toward $0$, so every $\\mu$ is pulled toward $0.5$ and the loss **goes up**.\n\nContinuing the table (the spam point with $a = 1$; the non-spam point is symmetric):\n\n| $c$ | $\\mu = \\sigma(c)$ | loss $-\\log\\mu$ |\n| :---: | :---: | :---: |\n| $1$ | $0.731$ | $0.313$ |\n| $0.5$ | $0.622$ | $0.474$ |\n| $0.1$ | $0.525$ | $0.644$ |\n| $0$ | $0.5$ | $\\log 2 \\approx 0.693$ |\n\nAt $c = 0$ the model says \"50/50\" for every point and the boundary disappears. If $c < 0$, every score changes sign, so every point lands on the wrong side, and the loss rises past $\\log 2$ without any upper limit.",
+						"at": "2026-12-17T20:07:03.430Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_cd1451b824a057e52a2c77d37411e5b5",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1797538023430
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "text",
+					"text": "The divergence result is in place. Your side question about $c < 1$ is the same picture run backwards: shrinking the weights pulls every $\\mu$ toward $0.5$, so the loss goes **up**. Scaling is a trade-off along one direction. Larger $\\|\\mathbf{w}\\|$ always lowers the NLL on separable data, and nothing in the NLL pushes back.\n\n### Something has to push back\n\nSomething has to make huge weights **cost** something. You've already seen a term that does exactly that, in the Week 2 regularisation section: add an L2 penalty to the loss.\n\n$$L(\\mathbf{w}, b) = \\mathrm{NLL}(\\mathbf{w}, b) + \\lambda\\,\\|\\mathbf{w}\\|^2, \\qquad \\lambda > 0$$\n\nPicture moving outward along the separating direction, scaling $\\mathbf{w}$ by $c$. The NLL part keeps shrinking toward $0$, and the penalty $\\lambda c^2\\|\\mathbf{w}\\|^2$ keeps growing. Predict what this does to the optimisation."
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_017S5Tdu2DpsDuoq3NU9t9mc",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "separability-and-l2",
+						"question": "On the same linearly separable data, you now minimise $\\mathrm{NLL}(\\mathbf{w},b) + \\lambda\\|\\mathbf{w}\\|^2$ with some $\\lambda > 0$. What happens?",
+						"options": [
+							{
+								"label": "There is a finite minimiser: the NLL's gain from scaling up flattens out while the penalty keeps growing, so $\\|\\mathbf{w}\\|$ settles at a finite size",
+								"value": "finite"
+							},
+							{
+								"label": "$\\|\\mathbf{w}\\|$ still goes to infinity, just more slowly, because the NLL keeps decreasing as $c$ grows",
+								"value": "slower"
+							},
+							{
+								"label": "The optimiser sets $\\mathbf{w} = \\mathbf{0}$ exactly, because any nonzero weight adds penalty",
+								"value": "zero"
+							},
+							{
+								"label": "The NLL becomes non-convex, so gradient descent may land in a local minimum",
+								"value": "nonconvex"
+							}
+						],
+						"explanation": "Along the scaling direction the NLL approaches $0$, so its drop from one $c$ to the next gets smaller and smaller. The penalty $\\lambda c^2\\|\\mathbf{w}\\|^2$ grows without bound. Past some point, each extra bit of scaling adds more penalty than it removes in NLL, so the total starts rising again. That gives a real bottom at a finite $\\|\\mathbf{w}\\|$.\n- \"Slower divergence\" ignores that the penalty eventually wins.\n- $\\mathbf{w} = \\mathbf{0}$ gives an NLL of $\\log 2$ per point, and a small step in the separating direction lowers the NLL by more than it adds in penalty, so $\\mathbf{0}$ is not the minimiser for moderate $\\lambda$.\n- Adding $\\lambda\\|\\mathbf{w}\\|^2$ (itself a bowl) to a convex function keeps it convex; in fact it makes it **strictly** convex.",
+						"correctAnswer": "finite"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1273,
+				"cacheRead": 24086,
+				"cacheWrite": 48227,
+				"totalTokens": 73588,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797538513144,
+			"cliContextWindow": 400000,
+			"durationMs": 14390,
+			"thinkingLevel": "medium",
+			"id": "msg_mxs010l4_8407f677"
 		}
 	],
 	"version": 2,
@@ -10398,6 +10565,38 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_mxrzq2az_e60bf761",
+			"messageId": "msg_mxrzq2az_e60bf761",
+			"at": "2026-12-17T20:07:03.430Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 580,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 25515,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "f7bc7e5b-9adb-4a8c-9632-3b431edf3a01",
+			"messageId": "msg_mxs010l4_8407f677",
+			"at": "2026-12-17T20:15:27.568Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1273,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 48227,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -11127,6 +11326,33 @@
 					"at": "2026-12-17T19:39:16.644Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_323745d85cba0ff6f1c86e14553ef579"
+				}
+			]
+		},
+		{
+			"id": "side_msg_mxrzm6uq_5104efb5",
+			"anchor": {
+				"messageId": "msg_mxrzm6uq_5104efb5",
+				"partId": "msg_mxrzm6uq_5104efb5-t0",
+				"blockIndex": 0,
+				"blockText": "Not quite. The boundary stays where it is, but **the loss doesn't depend on the boundary. It depends on the probabilities**, and scaling changes those.\n\n### Why \"same boundary\" doesn't mean \"same loss\"\n\nRecall the per-point loss: $-\\log(\\text{probability given to the true label})$. The boundary only tells you which side of $0.5$ each $\\mu_n$ lands on. The loss also cares about **how far** past $0.5$ it goes.\n\nTake two points that are already classified correctly: a spam email with score $a = 1$ and a non-spam email with score $a = -1$. Scale both scores by $c$:\n\n| $c$ | spam: $\\mu = \\sigma(c)$ | its loss $-\\log\\mu$ | non-spam: $1-\\sigma(-c)$ | its loss |\n| :---: | :---: | :---: | :---: | :---: |\n| $1$ | $0.731$ | $0.313$ | $0.731$ | $0.313$ |\n| $2$ | $0.881$ | $0.127$ | $0.881$ | $0.127$ |\n| $5$ | $0.9933$ | $0.0067$ | $0.9933$ | $0.0067$ |\n| $10$ | $0.99995$ | $0.000045$ | $0.99995$ | $0.000045$ |\n\nThe line $a = 0$ is in the same place in every row, and the loss **keeps falling** as $c$ grows. The model gives the same answers with more and more confidence, and the NLL rewards that confidence.\n\n### Why it never stops\n\n$\\sigma(c\\,a)$ gets closer and closer to $1$ but **never equals** $1$ (as you saw earlier, $\\mu_n \\in (0,1)$). So:\n\n- The loss approaches $0$ but never reaches it. Any $c$ is beaten by a slightly bigger $c$.\n- In gradient terms, $(\\mu_n - y_n)\\mathbf{x}_n$ is never exactly zero, because $\\mu_n \\ne y_n$. Every step still asks for more scaling.\n\nGradient descent therefore grows $\\|\\mathbf{w}\\| \\to \\infty$ forever, and there is **no finite minimiser** (slides pp. 63–66). The function is still convex, a single bowl, but this bowl keeps sloping downward forever in the direction of $\\mathbf{w}$. That is the caveat from p. 57: convexity rules out *wrong* valleys, but it does not promise that a bottom exists.\n\nIt is also a form of overfitting. The model claims near-100% certainty based on a finite sample.\n\n> [!IMPORTANT]\n> On linearly separable data, the unregularised NLL keeps decreasing as $\\|\\mathbf{w}\\|$ grows, so the weights diverge. The **direction** of $\\mathbf{w}$ (and therefore the boundary) settles down. Its **size** does not."
+			},
+			"open": true,
+			"createdAt": "2026-12-17T20:06:56.528Z",
+			"messages": [
+				{
+					"id": "ask_cd1451b824a057e52a2c77d37411e5b5",
+					"role": "user",
+					"text": "what happens when C is < 1?",
+					"at": "2026-12-17T20:06:56.529Z"
+				},
+				{
+					"id": "msg_mxrzq2az_e60bf761",
+					"role": "assistant",
+					"text": "For $0 < c < 1$ it works in reverse. The boundary still doesn't move, but every score gets pulled toward $0$, so every $\\mu$ is pulled toward $0.5$ and the loss **goes up**.\n\nContinuing the table (the spam point with $a = 1$; the non-spam point is symmetric):\n\n| $c$ | $\\mu = \\sigma(c)$ | loss $-\\log\\mu$ |\n| :---: | :---: | :---: |\n| $1$ | $0.731$ | $0.313$ |\n| $0.5$ | $0.622$ | $0.474$ |\n| $0.1$ | $0.525$ | $0.644$ |\n| $0$ | $0.5$ | $\\log 2 \\approx 0.693$ |\n\nAt $c = 0$ the model says \"50/50\" for every point and the boundary disappears. If $c < 0$, every score changes sign, so every point lands on the wrong side, and the loss rises past $\\log 2$ without any upper limit.",
+					"at": "2026-12-17T20:07:03.430Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_cd1451b824a057e52a2c77d37411e5b5"
 				}
 			]
 		}
