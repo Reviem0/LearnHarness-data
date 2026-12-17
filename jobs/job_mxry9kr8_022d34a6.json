@@ -1,0 +1,119 @@
+{
+	"id": "job_mxry9kr8_022d34a6",
+	"kind": "plugin",
+	"chatId": "chat_mxp9fm3p_a4bfcd62",
+	"toolCallId": "toolu_011zesMvMR6jVkx8WUEsV43f",
+	"input": {
+		"title": "Convex = curves upward along every direction",
+		"brief": "One silent animation (~35 s) showing that a function of two weights is convex exactly when every straight-line slice through it curves upward (non-negative curvature in every direction), contrasted with a saddle.\n\nPart 1 (bowl, ~18 s):\n- 3D axes labeled w1, w2, L. Draw the surface L = 0.5*w1^2 + 0.25*w1*w2 + 0.4*w2^2 over w1, w2 in [-2, 2], semi-transparent blue. Title at top: \"Convex: H ⪰ 0\".\n- Mark a point P at the origin on the surface.\n- One after another, show 4 direction arrows v in the w1-w2 plane through the origin: v=(1,0), (0,1), (1,1), (1,-1). For each, draw the vertical plane slice along that direction and highlight the slice curve on the surface in yellow (an upward-opening parabola). Next to it show a small label \"curvature vᵀHv > 0\".\n- Then slowly rotate the direction arrow continuously through 180 degrees, with the yellow slice curve updating live, always opening upward. Caption: \"every direction bends up → one bowl, any flat point is the global minimum\".\n\nPart 2 (saddle, ~12 s):\n- Transform the surface into L = 0.5*w1^2 - 0.5*w2^2 (red-tinted). Title changes to \"Not convex: some direction bends down\".\n- Show slice along v=(1,0): yellow parabola opening up, label \"vᵀHv > 0\". Then slice along v=(0,1): parabola opening DOWN shown in red, label \"vᵀHv < 0 ✗\".\n- Caption: \"one downward direction is enough to break convexity\".\n\nPart 3 (~5 s): Final text card: \"Convex ⇔ vᵀHv ≥ 0 for every direction v\". Clean dark background, readable fonts."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-17T19:26:07.700Z",
+	"updatedAt": "2026-12-17T19:45:56.307Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_f80de3b450f5f516bff9e0bd5dbaae0effd2754a1907c79ecb11029bd1edd9b9",
+		"taskId": "b3486de6-c500-45ab-8326-667d7823c74f",
+		"input": {
+			"title": "Convex = curves upward along every direction",
+			"brief": "One silent animation (~35 s) showing that a function of two weights is convex exactly when every straight-line slice through it curves upward (non-negative curvature in every direction), contrasted with a saddle.\n\nPart 1 (bowl, ~18 s):\n- 3D axes labeled w1, w2, L. Draw the surface L = 0.5*w1^2 + 0.25*w1*w2 + 0.4*w2^2 over w1, w2 in [-2, 2], semi-transparent blue. Title at top: \"Convex: H ⪰ 0\".\n- Mark a point P at the origin on the surface.\n- One after another, show 4 direction arrows v in the w1-w2 plane through the origin: v=(1,0), (0,1), (1,1), (1,-1). For each, draw the vertical plane slice along that direction and highlight the slice curve on the surface in yellow (an upward-opening parabola). Next to it show a small label \"curvature vᵀHv > 0\".\n- Then slowly rotate the direction arrow continuously through 180 degrees, with the yellow slice curve updating live, always opening upward. Caption: \"every direction bends up → one bowl, any flat point is the global minimum\".\n\nPart 2 (saddle, ~12 s):\n- Transform the surface into L = 0.5*w1^2 - 0.5*w2^2 (red-tinted). Title changes to \"Not convex: some direction bends down\".\n- Show slice along v=(1,0): yellow parabola opening up, label \"vᵀHv > 0\". Then slice along v=(0,1): parabola opening DOWN shown in red, label \"vᵀHv < 0 ✗\".\n- Caption: \"one downward direction is enough to break convexity\".\n\nPart 3 (~5 s): Final text card: \"Convex ⇔ vᵀHv ≥ 0 for every direction v\". Clean dark background, readable fonts."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 14,
+		"outputTokens": 9695,
+		"cacheReadTokens": 124132,
+		"cacheWriteTokens": 47946,
+		"cacheWrite1hTokens": 0,
+		"steps": 6,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 6423,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 5170,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 332,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 6681,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1435,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 25983,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 96,
+				"cacheReadTokens": 28469,
+				"cacheWriteTokens": 438,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 649,
+				"cacheReadTokens": 26537,
+				"cacheWriteTokens": 6524,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 760,
+				"cacheReadTokens": 64416,
+				"cacheWriteTokens": 3150,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 4,
+			"outputTokens": 760,
+			"cacheReadTokens": 64416,
+			"cacheWriteTokens": 3150,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Convex = curves upward along every direction",
+			"brief": "One silent animation (~35 s) showing that a function of two weights is convex exactly when every straight-line slice through it curves upward (non-negative curvature in every direction), contrasted with a saddle.\n\nPart 1 (bowl, ~18 s):\n- 3D axes labeled w1, w2, L. Draw the surface L = 0.5*w1^2 + 0.25*w1*w2 + 0.4*w2^2 over w1, w2 in [-2, 2], semi-transparent blue. Title at top: \"Convex: H ⪰ 0\".\n- Mark a point P at the origin on the surface.\n- One after another, show 4 direction arrows v in the w1-w2 plane through the origin: v=(1,0), (0,1), (1,1), (1,-1). For each, draw the vertical plane slice along that direction and highlight the slice curve on the surface in yellow (an upward-opening parabola). Next to it show a small label \"curvature vᵀHv > 0\".\n- Then slowly rotate the direction arrow continuously through 180 degrees, with the yellow slice curve updating live, always opening upward. Caption: \"every direction bends up → one bowl, any flat point is the global minimum\".\n\nPart 2 (saddle, ~12 s):\n- Transform the surface into L = 0.5*w1^2 - 0.5*w2^2 (red-tinted). Title changes to \"Not convex: some direction bends down\".\n- Show slice along v=(1,0): yellow parabola opening up, label \"vᵀHv > 0\". Then slice along v=(0,1): parabola opening DOWN shown in red, label \"vᵀHv < 0 ✗\".\n- Caption: \"one downward direction is enough to break convexity\".\n\nPart 3 (~5 s): Final text card: \"Convex ⇔ vᵀHv ≥ 0 for every direction v\". Clean dark background, readable fonts."
+		},
+		"outcome": {
+			"id": "b3486de6-c500-45ab-8326-667d7823c74f",
+			"status": "succeeded",
+			"result": {
+				"notes": "A blue bowl with point P appears by ~4 s. Yellow upward slices follow at ~5, 8, 10 and 13 s for v=(1,0), (0,1), (1,1), (1,−1), labelled vᵀHv = 1.0, 0.8, 2.3, 1.3 > 0. The direction then sweeps 180° (~15–21 s; the slice plane is briefly edge-on near 20 s) before the 'every direction bends up' caption. The bowl morphs into a red saddle (~24–26 s), with an upward yellow w1-slice (~28 s), a downward red w2-slice labelled vᵀHv = −1 < 0 ✗ (~31 s), its caption, and the final 'Convex ⇔ vᵀHv ≥ 0' card from ~36 s to 40.5 s. Note that the labels show numbers instead of the word 'curvature', and the w2 axis label is small."
+			}
+		},
+		"text": "The animation \"Convex = curves upward along every direction\" is rendered (40.5 s, silent), verified by storyboard inspection, and playing in the lesson. Maker notes: A blue bowl with point P appears by ~4 s. Yellow upward slices follow at ~5, 8, 10 and 13 s for v=(1,0), (0,1), (1,1), (1,−1), labelled vᵀHv = 1.0, 0.8, 2.3, 1.3 > 0. The direction then sweeps 180° (~15–21 s; the slice plane is briefly edge-on near 20 s) before the 'every direction bends up' caption. The bowl morphs into a red saddle (~24–26 s), with an upward yellow w1-slice (~28 s), a downward red w2-slice labelled vᵀHv = −1 < 0 ✗ (~31 s), its caption, and the final 'Convex ⇔ vᵀHv ≥ 0' card from ~36 s to 40.5 s. Note that the labels show numbers instead of the word 'curvature', and the w2 axis label is small..\nThe video has no sound: narrate it in prose — tell the learner what to watch for and when, then reference its moments as you teach.",
+		"data": {
+			"chatId": "chat_mxp9fm3p_a4bfcd62",
+			"title": "Convex = curves upward along every direction",
+			"media": {
+				"id": "b3486de6-c500-45ab-8326-667d7823c74f",
+				"width": 1280,
+				"height": 720,
+				"fps": 30,
+				"durationSec": 40.53333333333333,
+				"bytes": 1203754
+			},
+			"notes": "A blue bowl with point P appears by ~4 s. Yellow upward slices follow at ~5, 8, 10 and 13 s for v=(1,0), (0,1), (1,1), (1,−1), labelled vᵀHv = 1.0, 0.8, 2.3, 1.3 > 0. The direction then sweeps 180° (~15–21 s; the slice plane is briefly edge-on near 20 s) before the 'every direction bends up' caption. The bowl morphs into a red saddle (~24–26 s), with an upward yellow w1-slice (~28 s), a downward red w2-slice labelled vᵀHv = −1 < 0 ✗ (~31 s), its caption, and the final 'Convex ⇔ vᵀHv ≥ 0' card from ~36 s to 40.5 s. Note that the labels show numbers instead of the word 'curvature', and the w2 axis label is small."
+		}
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
