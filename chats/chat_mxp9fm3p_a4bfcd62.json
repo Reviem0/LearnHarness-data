@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-18T04:47:47.193Z",
+	"updatedAt": "2026-12-18T21:23:48.620Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -10387,6 +10387,180 @@
 			"durationMs": 6,
 			"thinkingLevel": "medium",
 			"id": "msg_mxsibvg6_3be30be4"
+		},
+		{
+			"id": "msg_mxthw81r_e4fd0d8d",
+			"role": "toolResult",
+			"toolCallId": "toolu_01W335x78KLmzZn99GXFrqCe",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":2,\"D\":3},\"answers\":[{\"index\":1,\"label\":\"Feed it new features $\\\\mathbf{z} = (x_1^2,\\\\ x_2^2)$; then $w_1 = w_2 = -1,\\\\ b = 1$ gives the boundary $x_1^2 + x_2^2 = 1$\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":30,\"thinking\":\"sounds the best out of the 4\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Class $1$ is inside the circle $x_1^2 + x_2^2 = 1$. How can ordinary logistic regression, which draws a straight-line boundary $\\mathbf{w}^T\\mathbf{z} + b = 0$ in its input features $\\mathbf{z}$, learn this circular boundary?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Feed it new features $\\mathbf{z} = (x_1^2,\\ x_2^2)$; then $w_1 = w_2 = -1,\\ b = 1$ gives the boundary $x_1^2 + x_2^2 = 1$"
+					},
+					{
+						"index": 2,
+						"label": "It cannot: logistic regression can only ever produce straight-line boundaries in the original $(x_1, x_2)$ plane"
+					},
+					{
+						"index": 3,
+						"label": "Replace the sigmoid with a circular activation function so that $\\mu$ peaks at the origin"
+					},
+					{
+						"index": 4,
+						"label": "Lower the threshold $\\tau$ until the straight boundary bends around the inside points"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 2,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Feed it new features $\\mathbf{z} = (x_1^2,\\ x_2^2)$; then $w_1 = w_2 = -1,\\ b = 1$ gives the boundary $x_1^2 + x_2^2 = 1$",
+						"value": "feature_map",
+						"index": 1
+					}
+				],
+				"thinking": "sounds the best out of the 4",
+				"answeredAt": "2026-12-18T21:23:23.084Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "The model is linear in **whatever features you give it**, not necessarily in the raw $x$. With $\\mathbf{z} = (x_1^2, x_2^2)$, the score is $a = -x_1^2 - x_2^2 + 1$. That is positive inside the circle and negative outside, so the boundary $a = 0$ is the circle. This is the same trick as polynomial regression in Week 2: the model is still linear in $\\mathbf{w}$, while the inputs are transformed by a **feature map** $\\phi(\\mathbf{x})$. Changing $\\tau$ only shifts the line parallel to itself, as you saw earlier. The sigmoid only turns the score into a probability; it has no effect on the boundary's shape.",
+				"correct": true,
+				"confidence": 30
+			},
+			"isError": false,
+			"timestamp": 1797629003199
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_013UPHmN2xwsuPq7W66xR4MB",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct, but you were only 30% sure and said it \"sounds the best\". So here are the numbers that show why it works.\n\n## The model is linear in whatever features you feed it\n\nLogistic regression only ever computes $a = \\mathbf{w}^T\\mathbf{z} + b$ and draws the line $a = 0$. It has no idea what $\\mathbf{z}$ means. Usually $\\mathbf{z} = \\mathbf{x}$, but you are free to transform the inputs first with a **feature map** $\\phi$:\n\n$$\\mathbf{x} = (x_1, x_2) \\;\\xrightarrow{\\;\\phi\\;}\\; \\mathbf{z} = (x_1^2,\\ x_2^2) \\;\\longrightarrow\\; a = w_1 z_1 + w_2 z_2 + b \\;\\longrightarrow\\; \\mu = \\sigma(a)$$\n\nWith $w_1 = w_2 = -1$ and $b = 1$, the score is $a = 1 - x_1^2 - x_2^2$. Run the forward pass on a few points:\n\n| Point $(x_1, x_2)$ | $\\mathbf{z} = (x_1^2, x_2^2)$ | $a = 1 - z_1 - z_2$ | Side | Actually inside the circle? |\n| :---: | :---: | :---: | :---: | :---: |\n| $(0, 0)$ | $(0, 0)$ | $1$ | class 1 | yes ✓ |\n| $(0.5, 0.5)$ | $(0.25, 0.25)$ | $0.5$ | class 1 | yes ✓ |\n| $(1, 0)$ | $(1, 0)$ | $0$ | on the boundary | on the circle ✓ |\n| $(1, 1)$ | $(1, 1)$ | $-1$ | class 0 | no ✓ |\n| $(-2, 0)$ | $(4, 0)$ | $-3$ | class 0 | no ✓ |\n\nThe model labels every point correctly.\n\n## The same boundary seen two ways\n\n- **In $\\mathbf{z}$-space**, with axes $z_1, z_2$, the boundary is $z_1 + z_2 = 1$. That is an ordinary **straight line**, so the model is doing exactly what it always does.\n- **In the original $\\mathbf{x}$-space**, with axes $x_1, x_2$, you substitute back $z_1 = x_1^2$ and $z_2 = x_2^2$, which gives $x_1^2 + x_2^2 = 1$. That is a **circle**.\n\nThe boundary is still a straight line, just drawn in the transformed space. When you map it back to the original inputs, it bends.\n\n> [!IMPORTANT]\n> Logistic regression is linear in $\\mathbf{w}$, **not** necessarily linear in $\\mathbf{x}$. A feature map $\\phi(\\mathbf{x})$ lets a linear model draw curved boundaries in the original inputs. It's the same trick as polynomial regression in Week 2 (slides pp. 71–74).\n\n## The cost of this\n\nAdding more features (higher powers, products like $x_1 x_2$, …) makes the boundary more flexible. That is the Week 2 trade-off again: richer features lower the bias and raise the variance, so the boundary can wrap around noise in the training data and overfit. The fixes are also the same: an L2 penalty to keep $\\mathbf{w}$ small, with $\\lambda$ chosen by cross-validation. More features also make separable data more likely, and that brings back the divergence problem you just saw. This is another reason the L2 penalty matters here."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2801,
+				"cacheRead": 0,
+				"cacheWrite": 89250,
+				"totalTokens": 92053,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797629003252,
+			"cliContextWindow": 400000,
+			"durationMs": 25327,
+			"thinkingLevel": "medium",
+			"id": "msg_mxthwrnr_30231302"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_013UPHmN2xwsuPq7W66xR4MB",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797629028581,
+			"id": "msg_mxthwrnr_b9580154"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01XrCTy5wS2cczuuZmcrYJU3",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "nonlinear-and-softmax",
+						"question": "A model uses the features $\\mathbf{z} = (x_1^2,\\ x_2^2)$ with weights $\\mathbf{w} = (-1, -4)$ and $b = 4$. What does its decision boundary look like in the original $(x_1, x_2)$ plane, and which side is class $1$?",
+						"options": [
+							{
+								"label": "An ellipse $x_1^2 + 4x_2^2 = 4$, reaching $x_1 = \\pm 2$ and $x_2 = \\pm 1$; class $1$ is inside",
+								"value": "correct"
+							},
+							{
+								"label": "An ellipse $x_1^2 + 4x_2^2 = 4$, reaching $x_1 = \\pm 1$ and $x_2 = \\pm 2$; class $1$ is inside",
+								"value": "swapped_axes"
+							},
+							{
+								"label": "A straight line $x_1 + 4x_2 = 4$; class $1$ is below it",
+								"value": "line_in_x"
+							},
+							{
+								"label": "An ellipse $x_1^2 + 4x_2^2 = 4$, reaching $x_1 = \\pm 2$ and $x_2 = \\pm 1$; class $1$ is outside",
+								"value": "wrong_side"
+							}
+						],
+						"explanation": "The score is $a = 4 - x_1^2 - 4x_2^2$, so the boundary $a = 0$ is $x_1^2 + 4x_2^2 = 4$.\n- On the $x_1$-axis ($x_2 = 0$): $x_1^2 = 4$, so $x_1 = \\pm 2$.\n- On the $x_2$-axis ($x_1 = 0$): $4x_2^2 = 4$, so $x_2 = \\pm 1$.\n\nAt the origin $a = 4 > 0$, so the inside is class $1$. At $(3, 0)$, $a = 4 - 9 = -5 < 0$, so the outside is class $0$.\n\nThe line $x_1 + 4x_2 = 4$ is the boundary in $\\mathbf{z}$-space ($z_1 + 4z_2 = 4$). Reading it in $\\mathbf{x}$ forgets that $z_1 = x_1^2$ and $z_2 = x_2^2$. Swapping the semi-axes puts the large weight on the wrong variable: the large weight $4$ on $x_2^2$ makes the ellipse **narrow** along $x_2$.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797629028592,
+			"cliContextWindow": 400000,
+			"durationMs": 12,
+			"thinkingLevel": "medium",
+			"id": "msg_mxthwrnr_63c672d3"
 		}
 	],
 	"version": 2,
@@ -11977,6 +12151,30 @@
 					"outputTokens": 1412,
 					"cacheReadTokens": 85744,
 					"cacheWriteTokens": 2884,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "8f8cccd0-d5c8-487b-b1ac-74cc0cb6f8ec",
+			"messageId": "msg_mxthwrnr_30231302",
+			"at": "2026-12-18T21:23:48.652Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2801,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 89250,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
