@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-17T20:15:27.548Z",
+	"updatedAt": "2026-12-18T04:18:21.476Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -9163,6 +9163,156 @@
 			"durationMs": 14390,
 			"thinkingLevel": "medium",
 			"id": "msg_mxs010l4_8407f677"
+		},
+		{
+			"id": "msg_mxsh7ybw_0df283bb",
+			"role": "toolResult",
+			"toolCallId": "toolu_017S5Tdu2DpsDuoq3NU9t9mc",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":4,\"C\":3,\"D\":1},\"answers\":[{\"index\":1,\"label\":\"$\\\\|\\\\mathbf{w}\\\\|$ still goes to infinity, just more slowly, because the NLL keeps decreasing as $c$ grows\",\"letter\":\"A\"}],\"correct\":false,\"confidence\":30,\"thinking\":\"Visualise with maninGX  what a bowl with no bottom looks like/represents. What the c scaling represents and why linearly separable data is bad or how it is affected by c.\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "On the same linearly separable data, you now minimise $\\mathrm{NLL}(\\mathbf{w},b) + \\lambda\\|\\mathbf{w}\\|^2$ with some $\\lambda > 0$. What happens?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$\\|\\mathbf{w}\\|$ still goes to infinity, just more slowly, because the NLL keeps decreasing as $c$ grows"
+					},
+					{
+						"index": 2,
+						"label": "The NLL becomes non-convex, so gradient descent may land in a local minimum"
+					},
+					{
+						"index": 3,
+						"label": "The optimiser sets $\\mathbf{w} = \\mathbf{0}$ exactly, because any nonzero weight adds penalty"
+					},
+					{
+						"index": 4,
+						"label": "There is a finite minimiser: the NLL's gain from scaling up flattens out while the penalty keeps growing, so $\\|\\mathbf{w}\\|$ settles at a finite size"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 4,
+					"C": 3,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\|\\mathbf{w}\\|$ still goes to infinity, just more slowly, because the NLL keeps decreasing as $c$ grows",
+						"value": "slower",
+						"index": 1
+					}
+				],
+				"thinking": "Visualise with maninGX  what a bowl with no bottom looks like/represents. What the c scaling represents and why linearly separable data is bad or how it is affected by c.",
+				"answeredAt": "2026-12-18T04:16:44.579Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "Along the scaling direction the NLL approaches $0$, so its drop from one $c$ to the next gets smaller and smaller. The penalty $\\lambda c^2\\|\\mathbf{w}\\|^2$ grows without bound. Past some point, each extra bit of scaling adds more penalty than it removes in NLL, so the total starts rising again. That gives a real bottom at a finite $\\|\\mathbf{w}\\|$.\n- \"Slower divergence\" ignores that the penalty eventually wins.\n- $\\mathbf{w} = \\mathbf{0}$ gives an NLL of $\\log 2$ per point, and a small step in the separating direction lowers the NLL by more than it adds in penalty, so $\\mathbf{0}$ is not the minimiser for moderate $\\lambda$.\n- Adding $\\lambda\\|\\mathbf{w}\\|^2$ (itself a bowl) to a convex function keeps it convex; in fact it makes it **strictly** convex.",
+				"correct": false,
+				"confidence": 30
+			},
+			"isError": false,
+			"timestamp": 1797567404684
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "text",
+					"text": "Not quite. With the L2 penalty, $\\|\\mathbf{w}\\|$ doesn't keep growing slowly. It stops at a finite size. I couldn't get the animation, plot or quiz tools to run just now, so I've done this in numbers and put the check question as text at the end.\n\n### What $c$ represents\n\nFix the **direction** of a separating $\\mathbf{w}$, so the boundary line stays where it is. Then $c$ is the **size** of the weights along that direction: you use $c\\mathbf{w}$ instead of $\\mathbf{w}$. A bigger $c$ makes the sigmoid steeper across the same line:\n- **Small $c$:** near the line the probabilities are fuzzy, around $0.5$.\n- **Large $c$:** the probability jumps almost straight from $0$ to $1$ at the line.\n\nSo $c$ sets how confident the model is. It doesn't change where the boundary is.\n\n### Why separable data is the problem\n\nSuppose even **one** training point were on the wrong side. Then a huge $c$ would make the model about 100% confident in the wrong label for that point. Its loss, $-\\log(\\text{a probability near } 0)$, would blow up, and that point alone would stop $c$ from growing.\n\nOn separable data there is no such point. Every point's loss goes down as the model gets more confident, so nothing ever says \"stop.\"\n\nPicture the NLL as a curve against $c$. It goes downhill forever, getting closer to $0$ without reaching it. That is the \"bowl with no bottom\": one side of the bowl never comes back up.\n\n### What L2 changes\n\nTake the earlier example: two points with scores $a = \\pm 1$, and $\\lambda = 0.05$.\n\n| $c$ | NLL $= \\log(1+e^{-c})$ | penalty $0.05c^2$ | **total** |\n| :---: | :---: | :---: | :---: |\n| $0$ | $0.693$ | $0$ | $0.693$ |\n| $1$ | $0.313$ | $0.050$ | $0.363$ |\n| $1.63$ | $0.179$ | $0.133$ | **$0.312$** ← lowest |\n| $3$ | $0.049$ | $0.450$ | $0.499$ |\n| $5$ | $0.007$ | $1.250$ | $1.257$ |\n\n- **NLL column:** it can never go below $0$. So from here on it can save at most the $0.179$ it has left, however large $c$ gets. It is flattening out.\n- **Penalty column:** it grows like $c^2$, faster and faster, with no limit.\n\nAfter $c \\approx 1.63$, scaling up further adds more penalty than it removes from the NLL, so the total starts rising again. That gives a real bottom at a finite $\\|\\mathbf{w}\\|$.\n\nYour answer, \"diverges more slowly,\" would only work if the NLL kept paying for the growing penalty. It can't, because its total remaining saving is capped at $0.179$.\n\n> **Key idea:** $\\mathrm{NLL} + \\lambda\\|\\mathbf{w}\\|^2$ always has a finite minimiser. The NLL can only drop by a limited amount, because it can't go below $0$. The penalty can grow without limit. So $\\|\\mathbf{w}\\|$ settles where the two balance. This is the same \"shrink the weights\" effect L2 had in Week 2 (slides pp. 67–69).\n\n### Check\n\nSame two points, but now **$\\lambda = 0.01$**, a weaker penalty. What happens to the minimiser $c^*$?\n\n- **A)** $c^* \\approx 2.8$: still finite, but larger than $1.63$\n- **B)** $c^* \\to \\infty$, because a small $\\lambda$ can't stop the NLL\n- **C)** $c^* \\approx 0.8$: smaller than $1.63$\n- **D)** $c^*$ stays at $1.63$, because the minimiser doesn't depend on $\\lambda$\n\nReply with a letter and your reasoning. If you're unsure, try computing the total loss at $c = 2$, $3$ and $4$."
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1412,
+				"cacheRead": 76007,
+				"cacheWrite": 1973,
+				"totalTokens": 79394,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "stop",
+			"timestamp": 1797567404739,
+			"cliContextWindow": 400000,
+			"durationMs": 54844,
+			"thinkingLevel": "medium",
+			"id": "msg_mxsha10a_f54ae26d"
+		},
+		{
+			"id": "steer_c_mxsh8h2j_m",
+			"role": "user",
+			"content": "Show me this too\nPicture moving outward along the separating direction, scaling w by c. The NLL part keeps shrinking toward 0, and the penalty λc \r\n2\r\n ∥w∥ \r\n2\r\n  keeps growing. Predict what this does to the optimisation.",
+			"timestamp": 1797567429000
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "text",
+					"text": "I can't make the animation right now because the animation tool is unavailable, so here is the picture drawn with numbers and text.\n\n## 1. What scaling by $c$ does to the model\n\nWe use the same two points as before: a spam email at $x = 1$ and a non-spam email at $x = -1$. The model is $\\mu = \\sigma(c\\,x)$, and the boundary is $x = 0$ for every $c$.\n\n| $c$ | Spam point's $\\mu$ | Non-spam point's $\\mu$ | Shape of the sigmoid across $x = 0$ |\n| :---: | :---: | :---: | :--- |\n| $0.5$ | $0.62$ | $0.38$ | gentle slope |\n| $1$ | $0.73$ | $0.27$ | |\n| $2$ | $0.88$ | $0.12$ | |\n| $5$ | $0.993$ | $0.007$ | nearly a step |\n| $10$ | $0.99995$ | $0.00005$ | almost a vertical jump |\n\n**Larger $c$ keeps the boundary where it is and makes the model more confident.**\n\n## 2. The bowl with no bottom: NLL against $c$\n\n```\nloss\n0.69 |*\n     | *\n0.31 |   *\n     |      *\n0.13 |          *\n0.05 |                *\n0.01 |                          *    *    *    →  keeps creeping down…\n0.00 |- - - - - - - - - - - - - - - - - - - - - -  (never reached)\n     +---------------------------------------------- c\n      0  1      2          3         5    7\n```\n\nThe curve slopes downhill forever toward $0$ and never reaches it. If you roll a ball along it, it never stops, so $c \\to \\infty$. Moving right means scaling the weights up, so this is what \"the NLL keeps shrinking toward 0\" looks like.\n\n## 3. Adding the L2 penalty ($\\lambda = 0.05$)\n\n| $c$ | NLL (falls, but less and less) | penalty $0.05c^2$ (rises faster and faster) | **total** |\n| :---: | :---: | :---: | :---: |\n| $0$ | $0.693$ | $0.000$ | $0.693$ |\n| $1$ | $0.313$ | $0.050$ | $0.363$ |\n| $1.63$ | $0.179$ | $0.133$ | **$0.312$** ← bottom |\n| $3$ | $0.049$ | $0.450$ | $0.499$ |\n| $5$ | $0.007$ | $1.250$ | $1.257$ |\n\n```\ntotal\n1.26 |                                      *\n     |\n0.69 |*\n0.50 |                     *\n0.36 |     *\n0.31 |         *  ← c* ≈ 1.63\n     +--------------------------------------- c\n      0    1   1.63        3                5\n```\n\n- **Left of $1.63$:** each step to the right saves more in NLL than it adds in penalty, so the total goes down.\n- **Right of $1.63$:** the NLL has almost nothing left to save, since its total remaining saving is capped at $0.179$. The penalty keeps growing like $c^2$, so the total goes up.\n\nThat gives a **real bottom at a finite size of the weights**. It's the \"picture moving outward…\" sentence drawn as curves.\n\n## Check (the open one)\n\nThe setup is the same, but use a **weaker** penalty, $\\lambda = 0.01$. What happens to the minimiser $c^*$?\n\n- **A)** $c^* \\approx 2.8$: still finite, but larger than $1.63$\n- **B)** $c^* \\to \\infty$, because a penalty this small can't stop the NLL\n- **C)** $c^* \\approx 0.8$: smaller than $1.63$\n- **D)** $c^*$ stays at $1.63$, because the minimiser doesn't depend on $\\lambda$\n\nTip: compute the total $\\log(1+e^{-c}) + 0.01c^2$ at $c = 2, 3, 4$ and see where it's lowest. Reply with a letter and your reasoning."
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1382,
+				"cacheRead": 75059,
+				"cacheWrite": 3378,
+				"totalTokens": 79821,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "stop",
+			"timestamp": 1797567459594,
+			"cliContextWindow": 400000,
+			"durationMs": 41866,
+			"thinkingLevel": "medium",
+			"id": "msg_mxsha10a_658cbf6e"
 		}
 	],
 	"version": 2,
@@ -10593,6 +10743,30 @@
 					"outputTokens": 1273,
 					"cacheReadTokens": 24086,
 					"cacheWriteTokens": 48227,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "ae97bdbf-4ec3-4750-819d-3c93a6f996cf",
+			"messageId": "msg_mxsha10a_f54ae26d",
+			"at": "2026-12-18T04:18:21.514Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1412,
+					"cacheReadTokens": 76007,
+					"cacheWriteTokens": 1973,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 1382,
+					"cacheReadTokens": 75059,
+					"cacheWriteTokens": 3378,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
