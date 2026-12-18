@@ -1,0 +1,119 @@
+{
+	"id": "job_mxshnpqd_4d6ad345",
+	"kind": "plugin",
+	"chatId": "chat_mxp9fm3p_a4bfcd62",
+	"toolCallId": "toolu_01RPjKcjL6FG5zQgFCfA7JcE",
+	"input": {
+		"title": "Scaling w by c: same boundary, more confidence",
+		"brief": "Silent animation, ~30 s, dark background, clean readable fonts.\n\nPurpose: show that scaling the weights of a logistic model by a constant c keeps the decision boundary in the same place but makes the sigmoid steeper, so the probabilities on correctly classified points move toward 0 and 1.\n\nSetup: 2D axes. Horizontal axis labeled \"x\", range [-3, 3]. Vertical axis labeled \"μ = σ(c·x)\", range [0, 1], with a dashed horizontal line at μ = 0.5 and a dashed vertical line at x = 0 labeled \"boundary x = 0\".\nTwo data points ON the x-axis area, drawn as markers at their label height: a green dot \"spam (y=1)\" at (x=1, y=1) and a red dot \"not spam (y=0)\" at (x=-1, y=0).\n\nSequence:\n1. (0–4 s) Draw axes, dashed lines, the two data points. Title at top: \"Model: μ = σ(c·x)\".\n2. (4–8 s) Draw the sigmoid curve μ = 1/(1+exp(-c·x)) with c = 0.5 in yellow. Show a live label at top-right \"c = 0.50\". Show small vertical markers from each data point's x to the curve: at x=1 the curve height (μ for the spam point), at x=-1 the curve height. Show live readouts: \"spam point: μ = 0.62, loss = −log μ = 0.47\" and \"non-spam point: 1−μ = 0.62, loss = 0.47\".\n3. (8–22 s) Smoothly animate c from 0.5 to 10 (use a ValueTracker; ease so it lingers around c = 1, 2, 5). The sigmoid steepens toward a step at x = 0. The readouts update live: μ at x=1 equals σ(c), loss = ln(1+e^{-c}). Reference values: c=1 → 0.731, loss 0.313; c=2 → 0.881, loss 0.127; c=5 → 0.9933, loss 0.0067; c=10 → 0.99995, loss 0.000045. Keep the dashed boundary line at x = 0 highlighted and briefly flash it with caption \"boundary never moves\".\n4. (22–30 s) Caption at bottom: \"Bigger c → same boundary, more confident → lower loss. On separable data nothing stops c from growing.\" Hold."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-18T04:29:00.036Z",
+	"updatedAt": "2026-12-18T04:36:06.420Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_46097f6180625dc215874b85ece9f86055876d567c98897987434a51b23a2bc5",
+		"taskId": "7983e9f1-c798-43e1-b0e4-2b20ce00e43a",
+		"input": {
+			"title": "Scaling w by c: same boundary, more confidence",
+			"brief": "Silent animation, ~30 s, dark background, clean readable fonts.\n\nPurpose: show that scaling the weights of a logistic model by a constant c keeps the decision boundary in the same place but makes the sigmoid steeper, so the probabilities on correctly classified points move toward 0 and 1.\n\nSetup: 2D axes. Horizontal axis labeled \"x\", range [-3, 3]. Vertical axis labeled \"μ = σ(c·x)\", range [0, 1], with a dashed horizontal line at μ = 0.5 and a dashed vertical line at x = 0 labeled \"boundary x = 0\".\nTwo data points ON the x-axis area, drawn as markers at their label height: a green dot \"spam (y=1)\" at (x=1, y=1) and a red dot \"not spam (y=0)\" at (x=-1, y=0).\n\nSequence:\n1. (0–4 s) Draw axes, dashed lines, the two data points. Title at top: \"Model: μ = σ(c·x)\".\n2. (4–8 s) Draw the sigmoid curve μ = 1/(1+exp(-c·x)) with c = 0.5 in yellow. Show a live label at top-right \"c = 0.50\". Show small vertical markers from each data point's x to the curve: at x=1 the curve height (μ for the spam point), at x=-1 the curve height. Show live readouts: \"spam point: μ = 0.62, loss = −log μ = 0.47\" and \"non-spam point: 1−μ = 0.62, loss = 0.47\".\n3. (8–22 s) Smoothly animate c from 0.5 to 10 (use a ValueTracker; ease so it lingers around c = 1, 2, 5). The sigmoid steepens toward a step at x = 0. The readouts update live: μ at x=1 equals σ(c), loss = ln(1+e^{-c}). Reference values: c=1 → 0.731, loss 0.313; c=2 → 0.881, loss 0.127; c=5 → 0.9933, loss 0.0067; c=10 → 0.99995, loss 0.000045. Keep the dashed boundary line at x = 0 highlighted and briefly flash it with caption \"boundary never moves\".\n4. (22–30 s) Caption at bottom: \"Bigger c → same boundary, more confident → lower loss. On separable data nothing stops c from growing.\" Hold."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 14,
+		"outputTokens": 10188,
+		"cacheReadTokens": 80932,
+		"cacheWriteTokens": 38297,
+		"cacheWrite1hTokens": 0,
+		"steps": 6,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 8298,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 5344,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 382,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 6302,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 566,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 16036,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 150,
+				"cacheReadTokens": 16592,
+				"cacheWriteTokens": 1940,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 278,
+				"cacheReadTokens": 16592,
+				"cacheWriteTokens": 5779,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 514,
+				"cacheReadTokens": 43038,
+				"cacheWriteTokens": 2896,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 4,
+			"outputTokens": 514,
+			"cacheReadTokens": 43038,
+			"cacheWriteTokens": 2896,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Scaling w by c: same boundary, more confidence",
+			"brief": "Silent animation, ~30 s, dark background, clean readable fonts.\n\nPurpose: show that scaling the weights of a logistic model by a constant c keeps the decision boundary in the same place but makes the sigmoid steeper, so the probabilities on correctly classified points move toward 0 and 1.\n\nSetup: 2D axes. Horizontal axis labeled \"x\", range [-3, 3]. Vertical axis labeled \"μ = σ(c·x)\", range [0, 1], with a dashed horizontal line at μ = 0.5 and a dashed vertical line at x = 0 labeled \"boundary x = 0\".\nTwo data points ON the x-axis area, drawn as markers at their label height: a green dot \"spam (y=1)\" at (x=1, y=1) and a red dot \"not spam (y=0)\" at (x=-1, y=0).\n\nSequence:\n1. (0–4 s) Draw axes, dashed lines, the two data points. Title at top: \"Model: μ = σ(c·x)\".\n2. (4–8 s) Draw the sigmoid curve μ = 1/(1+exp(-c·x)) with c = 0.5 in yellow. Show a live label at top-right \"c = 0.50\". Show small vertical markers from each data point's x to the curve: at x=1 the curve height (μ for the spam point), at x=-1 the curve height. Show live readouts: \"spam point: μ = 0.62, loss = −log μ = 0.47\" and \"non-spam point: 1−μ = 0.62, loss = 0.47\".\n3. (8–22 s) Smoothly animate c from 0.5 to 10 (use a ValueTracker; ease so it lingers around c = 1, 2, 5). The sigmoid steepens toward a step at x = 0. The readouts update live: μ at x=1 equals σ(c), loss = ln(1+e^{-c}). Reference values: c=1 → 0.731, loss 0.313; c=2 → 0.881, loss 0.127; c=5 → 0.9933, loss 0.0067; c=10 → 0.99995, loss 0.000045. Keep the dashed boundary line at x = 0 highlighted and briefly flash it with caption \"boundary never moves\".\n4. (22–30 s) Caption at bottom: \"Bigger c → same boundary, more confident → lower loss. On separable data nothing stops c from growing.\" Hold."
+		},
+		"outcome": {
+			"id": "7983e9f1-c798-43e1-b0e4-2b20ce00e43a",
+			"status": "succeeded",
+			"result": {
+				"notes": "The yellow sigmoid μ = σ(c·x) and readouts for both points appear at c = 0.50 by about 7.5 s. Then c sweeps 0.5 → 10 over 8–19 s, pausing at c = 1 (~10 s), 2 (~13 s), 5 (~16 s) and 10 (~19 s); the curve steepens toward a step at x = 0 while μ climbs toward 1 and loss falls to ~0.0000454. The orange boundary flashes with \"boundary never moves\" at ~20–21 s, and the final caption about separable data holds from ~22 s to the end (28.8 s)."
+			}
+		},
+		"text": "The animation \"Scaling w by c: same boundary, more confidence\" is rendered (28.8 s, silent), verified by storyboard inspection, and playing in the lesson. Maker notes: The yellow sigmoid μ = σ(c·x) and readouts for both points appear at c = 0.50 by about 7.5 s. Then c sweeps 0.5 → 10 over 8–19 s, pausing at c = 1 (~10 s), 2 (~13 s), 5 (~16 s) and 10 (~19 s); the curve steepens toward a step at x = 0 while μ climbs toward 1 and loss falls to ~0.0000454. The orange boundary flashes with \"boundary never moves\" at ~20–21 s, and the final caption about separable data holds from ~22 s to the end (28.8 s)..\nThe video has no sound: narrate it in prose — tell the learner what to watch for and when, then reference its moments as you teach.",
+		"data": {
+			"chatId": "chat_mxp9fm3p_a4bfcd62",
+			"title": "Scaling w by c: same boundary, more confidence",
+			"media": {
+				"id": "7983e9f1-c798-43e1-b0e4-2b20ce00e43a",
+				"width": 1280,
+				"height": 720,
+				"fps": 30,
+				"durationSec": 28.833333333333332,
+				"bytes": 548490
+			},
+			"notes": "The yellow sigmoid μ = σ(c·x) and readouts for both points appear at c = 0.50 by about 7.5 s. Then c sweeps 0.5 → 10 over 8–19 s, pausing at c = 1 (~10 s), 2 (~13 s), 5 (~16 s) and 10 (~19 s); the curve steepens toward a step at x = 0 while μ climbs toward 1 and loss falls to ~0.0000454. The orange boundary flashes with \"boundary never moves\" at ~20–21 s, and the final caption about separable data holds from ~22 s to the end (28.8 s)."
+		}
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}

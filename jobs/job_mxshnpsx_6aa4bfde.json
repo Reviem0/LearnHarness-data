@@ -1,0 +1,147 @@
+{
+	"id": "job_mxshnpsx_6aa4bfde",
+	"kind": "plugin",
+	"chatId": "chat_mxp9fm3p_a4bfcd62",
+	"toolCallId": "toolu_01FPMdeTLJHR6ogLqRMsPJ7H",
+	"input": {
+		"title": "Bowl with no bottom vs. L2 penalty",
+		"brief": "Silent animation, ~40 s, dark background, readable fonts.\n\nPurpose: show the training loss as a function of the weight scale c on linearly separable data: the unregularised NLL slopes down forever (no minimum), and adding an L2 penalty creates a real minimum at finite c, which moves right when λ is smaller.\n\nAxes: horizontal \"c (size of weights)\" from 0 to 6; vertical \"loss\" from 0 to 1.4. \n\nFunctions:\n- NLL(c) = ln(1 + e^{-c})  (values: c=0 → 0.693, c=1 → 0.313, c=2 → 0.127, c=3 → 0.049, c=5 → 0.0067)\n- penalty(c) = λ c²\n- total(c) = NLL(c) + λ c²\n\nSequence:\n1. (0–10 s) Title: \"Unregularised NLL on separable data\". Draw NLL(c) in yellow from c=0 to 6. Draw a dashed horizontal line at loss = 0 labeled \"0 (never reached)\". Roll a small white ball along the yellow curve from c=0 to the right edge; it keeps moving and exits the frame on the right with an arrow \"→ c → ∞\". Caption: \"always downhill, never flat: a bowl with no bottom\".\n2. (10–18 s) Title changes to \"Add L2 penalty, λ = 0.05\". Draw penalty 0.05c² in blue (label \"λc²\"). Caption: \"NLL can save at most what's left above 0; penalty grows without limit\".\n3. (18–28 s) Draw total(c) = ln(1+e^{-c}) + 0.05c² in green (label \"total\"). Mark its minimum with a dot at c ≈ 1.63, total ≈ 0.312, label \"c* ≈ 1.63\". Roll the white ball along the green curve from c=0; it settles at the minimum. Caption: \"finite minimiser\".\n4. (28–38 s) Animate λ from 0.05 down to 0.01 (ValueTracker): the blue penalty flattens, the green total updates, and the minimum dot slides right to c ≈ 2.8 (total ≈ 0.137 at λ=0.01: ln(1+e^{-2.8}) ≈ 0.059, plus 0.01·7.84 = 0.078). Live label \"λ = …\" and \"c* = …\". Caption: \"smaller λ → larger c*, but still finite\".\n5. (38–40 s) Final card: \"NLL + λ‖w‖² always has a finite minimum (λ > 0)\"."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-18T04:29:00.129Z",
+	"updatedAt": "2026-12-18T04:36:06.417Z",
+	"plugin": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"workerId": "manimgx-animation",
+		"requestId": "background_967c10977772f77b9e0d1b8ee38e576e5ada293aed962efb6b2ebf4e1cde060e",
+		"taskId": "fe586eeb-95c0-4675-914c-96743b12eb9d",
+		"input": {
+			"title": "Bowl with no bottom vs. L2 penalty",
+			"brief": "Silent animation, ~40 s, dark background, readable fonts.\n\nPurpose: show the training loss as a function of the weight scale c on linearly separable data: the unregularised NLL slopes down forever (no minimum), and adding an L2 penalty creates a real minimum at finite c, which moves right when λ is smaller.\n\nAxes: horizontal \"c (size of weights)\" from 0 to 6; vertical \"loss\" from 0 to 1.4. \n\nFunctions:\n- NLL(c) = ln(1 + e^{-c})  (values: c=0 → 0.693, c=1 → 0.313, c=2 → 0.127, c=3 → 0.049, c=5 → 0.0067)\n- penalty(c) = λ c²\n- total(c) = NLL(c) + λ c²\n\nSequence:\n1. (0–10 s) Title: \"Unregularised NLL on separable data\". Draw NLL(c) in yellow from c=0 to 6. Draw a dashed horizontal line at loss = 0 labeled \"0 (never reached)\". Roll a small white ball along the yellow curve from c=0 to the right edge; it keeps moving and exits the frame on the right with an arrow \"→ c → ∞\". Caption: \"always downhill, never flat: a bowl with no bottom\".\n2. (10–18 s) Title changes to \"Add L2 penalty, λ = 0.05\". Draw penalty 0.05c² in blue (label \"λc²\"). Caption: \"NLL can save at most what's left above 0; penalty grows without limit\".\n3. (18–28 s) Draw total(c) = ln(1+e^{-c}) + 0.05c² in green (label \"total\"). Mark its minimum with a dot at c ≈ 1.63, total ≈ 0.312, label \"c* ≈ 1.63\". Roll the white ball along the green curve from c=0; it settles at the minimum. Caption: \"finite minimiser\".\n4. (28–38 s) Animate λ from 0.05 down to 0.01 (ValueTracker): the blue penalty flattens, the green total updates, and the minimum dot slides right to c ≈ 2.8 (total ≈ 0.137 at λ=0.01: ln(1+e^{-2.8}) ≈ 0.059, plus 0.01·7.84 = 0.078). Live label \"λ = …\" and \"c* = …\". Caption: \"smaller λ → larger c*, but still finite\".\n5. (38–40 s) Final card: \"NLL + λ‖w‖² always has a finite minimum (λ > 0)\"."
+		},
+		"label": "Animation"
+	},
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 20,
+		"outputTokens": 11792,
+		"cacheReadTokens": 160004,
+		"cacheWriteTokens": 54356,
+		"cacheWrite1hTokens": 0,
+		"steps": 10,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 6224,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 5401,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 454,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 6758,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 590,
+				"cacheReadTokens": 2355,
+				"cacheWriteTokens": 9865,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 289,
+				"cacheReadTokens": 10420,
+				"cacheWriteTokens": 1930,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1600,
+				"cacheReadTokens": 10420,
+				"cacheWriteTokens": 16747,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 1269,
+				"cacheReadTokens": 25367,
+				"cacheWriteTokens": 2185,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 514,
+				"cacheReadTokens": 25367,
+				"cacheWriteTokens": 2432,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 68,
+				"cacheReadTokens": 28025,
+				"cacheWriteTokens": 373,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 270,
+				"cacheReadTokens": 25367,
+				"cacheWriteTokens": 6761,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 514,
+				"cacheReadTokens": 30328,
+				"cacheWriteTokens": 1904,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 514,
+			"cacheReadTokens": 30328,
+			"cacheWriteTokens": 1904,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"pluginId": "manimgx",
+		"toolName": "manimgx_animation",
+		"input": {
+			"title": "Bowl with no bottom vs. L2 penalty",
+			"brief": "Silent animation, ~40 s, dark background, readable fonts.\n\nPurpose: show the training loss as a function of the weight scale c on linearly separable data: the unregularised NLL slopes down forever (no minimum), and adding an L2 penalty creates a real minimum at finite c, which moves right when λ is smaller.\n\nAxes: horizontal \"c (size of weights)\" from 0 to 6; vertical \"loss\" from 0 to 1.4. \n\nFunctions:\n- NLL(c) = ln(1 + e^{-c})  (values: c=0 → 0.693, c=1 → 0.313, c=2 → 0.127, c=3 → 0.049, c=5 → 0.0067)\n- penalty(c) = λ c²\n- total(c) = NLL(c) + λ c²\n\nSequence:\n1. (0–10 s) Title: \"Unregularised NLL on separable data\". Draw NLL(c) in yellow from c=0 to 6. Draw a dashed horizontal line at loss = 0 labeled \"0 (never reached)\". Roll a small white ball along the yellow curve from c=0 to the right edge; it keeps moving and exits the frame on the right with an arrow \"→ c → ∞\". Caption: \"always downhill, never flat: a bowl with no bottom\".\n2. (10–18 s) Title changes to \"Add L2 penalty, λ = 0.05\". Draw penalty 0.05c² in blue (label \"λc²\"). Caption: \"NLL can save at most what's left above 0; penalty grows without limit\".\n3. (18–28 s) Draw total(c) = ln(1+e^{-c}) + 0.05c² in green (label \"total\"). Mark its minimum with a dot at c ≈ 1.63, total ≈ 0.312, label \"c* ≈ 1.63\". Roll the white ball along the green curve from c=0; it settles at the minimum. Caption: \"finite minimiser\".\n4. (28–38 s) Animate λ from 0.05 down to 0.01 (ValueTracker): the blue penalty flattens, the green total updates, and the minimum dot slides right to c ≈ 2.8 (total ≈ 0.137 at λ=0.01: ln(1+e^{-2.8}) ≈ 0.059, plus 0.01·7.84 = 0.078). Live label \"λ = …\" and \"c* = …\". Caption: \"smaller λ → larger c*, but still finite\".\n5. (38–40 s) Final card: \"NLL + λ‖w‖² always has a finite minimum (λ > 0)\"."
+		},
+		"outcome": {
+			"id": "fe586eeb-95c0-4675-914c-96743b12eb9d",
+			"status": "succeeded",
+			"result": {
+				"notes": "Yellow NLL curve slopes toward a dashed '0 (never reached)' line; a white ball rolls along it and leaves the frame on the right (~4–9 s), then a 'c → ∞' arrow appears. The blue λc² curve (λ = 0.05) comes in at ~11 s and the green total at ~18 s; the ball overshoots, rolls back and settles at the red minimum dot 'c* ≈ 1.63' (~24 s). From ~28–34 s λ shrinks to 0.01, with live readouts, and the dot slides right to c* ≈ 2.82. The final card appears at ~38 s."
+			}
+		},
+		"text": "The animation \"Bowl with no bottom vs. L2 penalty\" is rendered (41.3 s, silent), verified by storyboard inspection, and playing in the lesson. Maker notes: Yellow NLL curve slopes toward a dashed '0 (never reached)' line; a white ball rolls along it and leaves the frame on the right (~4–9 s), then a 'c → ∞' arrow appears. The blue λc² curve (λ = 0.05) comes in at ~11 s and the green total at ~18 s; the ball overshoots, rolls back and settles at the red minimum dot 'c* ≈ 1.63' (~24 s). From ~28–34 s λ shrinks to 0.01, with live readouts, and the dot slides right to c* ≈ 2.82. The final card appears at ~38 s..\nThe video has no sound: narrate it in prose — tell the learner what to watch for and when, then reference its moments as you teach.",
+		"data": {
+			"chatId": "chat_mxp9fm3p_a4bfcd62",
+			"title": "Bowl with no bottom vs. L2 penalty",
+			"media": {
+				"id": "fe586eeb-95c0-4675-914c-96743b12eb9d",
+				"width": 1280,
+				"height": 720,
+				"fps": 30,
+				"durationSec": 41.333333333333336,
+				"bytes": 585104
+			},
+			"notes": "Yellow NLL curve slopes toward a dashed '0 (never reached)' line; a white ball rolls along it and leaves the frame on the right (~4–9 s), then a 'c → ∞' arrow appears. The blue λc² curve (λ = 0.05) comes in at ~11 s and the green total at ~18 s; the ball overshoots, rolls back and settles at the red minimum dot 'c* ≈ 1.63' (~24 s). From ~28–34 s λ shrinks to 0.01, with live readouts, and the dot slides right to c* ≈ 2.82. The final card appears at ~38 s."
+		}
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
