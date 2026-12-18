@@ -1,0 +1,70 @@
+{
+	"id": "job_mxshwfnj_c11c860c",
+	"kind": "demo",
+	"chatId": "chat_mxp9fm3p_a4bfcd62",
+	"toolCallId": "toolu_01CqKoHwwR8odGzdR1KqjrvB",
+	"input": {
+		"title": "Weight scale c and penalty λ",
+		"brief": "Single-file HTML interactive demo, dark theme, large readable fonts. Teaches: in logistic regression on linearly separable data, scaling the weights by c keeps the boundary fixed but makes the model more confident (lower loss), so unregularised loss has no minimum; an L2 penalty λc² creates a finite minimum c*, which moves right as λ shrinks.\n\nModel: one feature x. Two training points: a spam point (y=1) at x=+1 (green dot) and a non-spam point (y=0) at x=−1 (red dot). Model probability μ(x) = σ(c·x) = 1/(1+e^{−c·x}). Boundary always at x=0.\n\nPer-point loss: spam point loss = −ln σ(c) = ln(1+e^{−c}); non-spam point loss = −ln(1−σ(−c)) = ln(1+e^{−c}) (same). Average NLL(c) = ln(1+e^{−c}). Penalty(c) = λ·c². Total(c) = NLL(c) + λc².\nReference values: NLL(0)=0.693, NLL(1)=0.313, NLL(2)=0.127, NLL(3)=0.049, NLL(5)=0.0067. With λ=0.05 the total's minimum is c*≈1.63 (total≈0.312); with λ=0.01, c*≈2.82. Compute c* numerically (fine grid over c in [0,10], or solve 1/(1+e^{c}) = 2λc by bisection).\n\nLayout: two panels side by side (stack vertically on narrow screens).\nLEFT panel \"The model\": axes x in [−3,3], μ in [0,1]. Dashed horizontal line at μ=0.5, orange vertical line at x=0 labelled \"boundary (never moves)\". Yellow curve σ(c·x). Green dot at (1,1) and red dot at (−1,0) marking the true labels. Vertical dotted segments from x=1 and x=−1 up/down to the curve, with labels showing \"μ = 0.73\" at x=1 and \"1−μ = 0.73\" at x=−1 (probability given to the true label), updating live.\nRIGHT panel \"Loss vs c\": horizontal axis c in [0,8], vertical loss in [0,1.5]. Yellow curve NLL(c). Blue curve λc² and green curve Total(c), shown only when the \"Add L2 penalty\" checkbox is on. Dashed line at loss=0 labelled \"0 (never reached)\". A white vertical marker/dot at the current slider c on whichever curve is active (Total if penalty on, else NLL). When penalty on, a red dot at the minimum (c*, Total(c*)) labelled \"c* = …\".\n\nControls:\n- Slider \"c (weight size)\" from 0 to 8, step 0.01, default 1.\n- Checkbox \"Add L2 penalty\", default off.\n- Slider \"λ (penalty strength)\" from 0 to 0.3, step 0.001, default 0.05, disabled/greyed when the checkbox is off.\n- Button \"Jump to c*\" (when penalty on): sets c slider to c*.\n- Button \"Animate c 0→8\": sweeps c over ~6 s.\nReadout box below: c, μ at spam point, per-point loss, NLL, and when penalty on: penalty, total, c*. Also a one-line status message: if penalty off: \"Bigger c → lower loss. No minimum: c wants to go to ∞.\" If penalty on and c < c*−0.05: \"Left of c*: increasing c saves more NLL than it adds in penalty → go right.\" If c > c*+0.05: \"Right of c*: increasing c adds more penalty than it saves → go left.\" Else \"At the minimum c*.\" If penalty on and λ = 0: show \"λ = 0: no brake, c* = ∞\".\nNumbers to 3 significant figures. No external libraries required (plain canvas or SVG fine)."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-18T04:35:46.879Z",
+	"updatedAt": "2026-12-18T04:43:21.276Z",
+	"usage": {
+		"model": "claude-code:sonnet",
+		"inputTokens": 6,
+		"outputTokens": 10344,
+		"cacheReadTokens": 14787,
+		"cacheWriteTokens": 15112,
+		"cacheWrite1hTokens": 0,
+		"steps": 4,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 4969,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 4892,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 5046,
+				"cacheReadTokens": 4892,
+				"cacheWriteTokens": 5003,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 329,
+				"cacheReadTokens": 9895,
+				"cacheWriteTokens": 5217,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 2,
+			"outputTokens": 329,
+			"cacheReadTokens": 9895,
+			"cacheWriteTokens": 5217,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"title": "Weight scale c and penalty λ",
+		"html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\n:root{color-scheme:dark}\nbody{margin:0;background:#12151c;color:#e8ecf3;font:18px/1.4 system-ui,sans-serif;padding:14px}\nh1{font-size:24px;margin:0 0 10px}\n.panels{display:flex;gap:14px;flex-wrap:wrap}\n.panel{flex:1 1 440px;background:#1b2030;border-radius:10px;padding:10px;min-width:0}\n.panel h2{font-size:20px;margin:0 0 6px}\ncanvas{width:100%;height:360px;display:block}\n.controls{margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;background:#1b2030;padding:12px;border-radius:10px}\n.controls label{display:block;font-weight:600}\ninput[type=range]{width:100%;height:28px}\ninput[type=checkbox]{width:22px;height:22px;vertical-align:middle}\nbutton{font:inherit;font-weight:600;padding:8px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5a6aa0;background:#2b3558;color:#fff;cursor:pointer}\nbutton:disabled{opacity:.4;cursor:not-allowed}\n.ro{background:#1b2030;border-radius:10px;padding:12px;font-variant-numeric:tabular-nums}\n.ro .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}\n.ro b{color:#ffd84a}\n#status{margin-top:10px;font-weight:700;color:#7fd4ff}\n</style></head><body>\n<h1>Weight scale c and penalty λ</h1>\n<div class=\"panels\">\n<div class=\"panel\"><h2>The model</h2><canvas id=\"L\"></canvas></div>\n<div class=\"panel\"><h2>Loss vs c</h2><canvas id=\"R\"></canvas></div>\n</div>\n<div class=\"controls\">\n<div><label>c (weight size): <b id=\"cv\"></b></label><input id=\"c\" type=\"range\" min=\"0\" max=\"8\" step=\"0.01\" value=\"1\"></div>\n<div><label><input id=\"pen\" type=\"checkbox\"> Add L2 penalty</label>\n<label style=\"margin-top:8px\">λ (penalty strength): <b id=\"lv\"></b></label><input id=\"lam\" type=\"range\" min=\"0\" max=\"0.3\" step=\"0.001\" value=\"0.05\" disabled></div>\n<div><button id=\"jump\" disabled>Jump to c*</button><button id=\"anim\">Animate c 0→8</button></div>\n</div>\n<div class=\"ro\"><div class=\"g\" id=\"ro\"></div><div id=\"status\"></div></div>\n<script>\nconst $=id=>document.getElementById(id);\nconst cS=$('c'),pen=$('pen'),lamS=$('lam'),jump=$('jump'),anim=$('anim');\nconst sig=z=>1/(1+Math.exp(-z)), nll=c=>Math.log(1+Math.exp(-c));\nconst f3=v=>Number(v).toPrecision(3);\nfunction cstar(l){if(l<=0)return Infinity;let a=0,b=60;for(let i=0;i<80;i++){const m=(a+b)/2;(1/(1+Math.exp(m))-2*l*m>0)?a=m:b=m}return (a+b)/2}\nfunction setup(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}\nfunction axes(g,W,H,m,xr,yr,xt,yt,xl,yl){\n const X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);\n g.clearRect(0,0,W,H);g.font='14px system-ui';g.strokeStyle='#3a4260';g.fillStyle='#b8c0d8';g.lineWidth=1;\n g.textAlign='center';xt.forEach(v=>{g.beginPath();g.moveTo(X(v),m.t);g.lineTo(X(v),H-m.b);g.stroke();g.fillText(v,X(v),H-m.b+17)});\n g.textAlign='right';yt.forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(W-m.r,Y(v));g.stroke();g.fillText(v,m.l-6,Y(v)+5)});\n g.textAlign='center';g.fillStyle='#e8ecf3';g.fillText(xl,(m.l+W-m.r)/2,H-4);\n g.save();g.translate(14,(m.t+H-m.b)/2);g.rotate(-Math.PI/2);g.fillText(yl,0,0);g.restore();\n return[X,Y]}\nfunction dot(g,x,y,col,r=8){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}\nfunction curve(g,fn,a,b,X,Y,col,clip,lw=3){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();let st=false;for(let i=0;i<=300;i++){const v=a+(b-a)*i/300,y=fn(v);if(y>clip){break}const px=X(v),py=Y(y);st?g.lineTo(px,py):g.moveTo(px,py);st=true}g.stroke()}\nfunction draw(){\n const c=+cS.value,on=pen.checked,lam=+lamS.value,cs=on?cstar(lam):NaN;\n let [g,W,H]=setup($('L'));\n let [X,Y]=axes(g,W,H,{l:48,r:14,t:14,b:42},[-3,3],[0,1],[-3,-2,-1,0,1,2,3],[0,0.25,0.5,0.75,1],'x','μ');\n g.setLineDash([6,5]);g.strokeStyle='#aab';g.lineWidth=1.5;g.beginPath();g.moveTo(X(-3),Y(.5));g.lineTo(X(3),Y(.5));g.stroke();\n g.setLineDash([]);g.strokeStyle='#ff9a2e';g.lineWidth=3;g.beginPath();g.moveTo(X(0),Y(0));g.lineTo(X(0),Y(1));g.stroke();\n g.fillStyle='#ff9a2e';g.textAlign='left';g.font='14px system-ui';g.fillText('boundary (never moves)',X(0)+6,Y(1)+18);\n curve(g,x=>sig(c*x),-3,3,X,Y,'#ffe040',9);\n const mu=sig(c),lo=sig(-c);\n g.setLineDash([2,4]);g.strokeStyle='#fff';g.lineWidth=2;\n g.beginPath();g.moveTo(X(1),Y(1));g.lineTo(X(1),Y(mu));g.moveTo(X(-1),Y(0));g.lineTo(X(-1),Y(sig(-c)));g.stroke();g.setLineDash([]);\n dot(g,X(1),Y(1),'#3ddc6a');dot(g,X(-1),Y(0),'#ff4d4d');\n g.font='bold 15px system-ui';g.fillStyle='#fff';\n g.textAlign='right';g.fillText('μ = '+f3(mu),X(1)-10,Y(mu)+(mu>.85?24:-8));\n g.textAlign='left';g.fillText('1−μ = '+f3(mu),X(-1)+10,Y(lo)-10);\n g.font='13px system-ui';g.fillStyle='#3ddc6a';g.textAlign='right';g.fillText('spam (y=1)',X(1)-12,Y(1)+5);\n g.fillStyle='#ff6a6a';g.textAlign='right';g.fillText('non-spam (y=0)',X(-1)-12,Y(0)-8);\n [g,W,H]=setup($('R'));\n [X,Y]=axes(g,W,H,{l:48,r:14,t:14,b:42},[0,8],[0,1.5],[0,1,2,3,4,5,6,7,8],[0,0.5,1,1.5],'c','loss');\n g.setLineDash([6,5]);g.strokeStyle='#aab';g.lineWidth=1.5;g.beginPath();g.moveTo(X(0),Y(0));g.lineTo(X(8),Y(0));g.stroke();g.setLineDash([]);\n g.fillStyle='#b8c0d8';g.textAlign='right';g.font='13px system-ui';g.fillText('0 (never reached)',X(8),Y(0)-6);\n curve(g,nll,0,8,X,Y,'#ffe040',1.5);\n let cur=nll(c);\n if(on){curve(g,x=>lam*x*x,0,8,X,Y,'#4aa3ff',1.5);curve(g,x=>nll(x)+lam*x*x,0,8,X,Y,'#3ddc6a',1.5);cur=nll(c)+lam*c*c}\n g.font='14px system-ui';g.textAlign='left';\n [['NLL(c)','#ffe040'],...(on?[['λc²','#4aa3ff'],['Total','#3ddc6a']]:[])].forEach((e,i)=>{g.fillStyle=e[1];g.fillText('━ '+e[0],X(6.3),Y(1.4)+i*18)});\n if(on&&isFinite(cs)&&cs<=8){const t=nll(cs)+lam*cs*cs;dot(g,X(cs),Y(t),'#ff3b3b',7);g.font='bold 14px system-ui';g.fillStyle='#ff8a8a';g.textAlign='left';g.fillText('c* = '+f3(cs),X(cs)+10,Y(t)-12)}\n g.setLineDash([4,4]);g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(X(c),Y(0));g.lineTo(X(c),Y(Math.min(cur,1.5)));g.stroke();g.setLineDash([]);\n dot(g,X(c),Y(Math.min(cur,1.5)),'#fff',7);\n $('cv').textContent=f3(c);$('lv').textContent=lam.toFixed(3);\n lamS.disabled=!on;jump.disabled=!on||!isFinite(cs);\n let h=`<div>c = <b>${f3(c)}</b></div><div>μ at spam pt = <b>${f3(mu)}</b></div><div>per-point loss = <b>${f3(nll(c))}</b></div><div>NLL = <b>${f3(nll(c))}</b></div>`;\n if(on)h+=`<div>penalty λc² = <b>${f3(lam*c*c)}</b></div><div>total = <b>${f3(nll(c)+lam*c*c)}</b></div><div>c* = <b>${isFinite(cs)?f3(cs):'∞'}</b></div>`;\n $('ro').innerHTML=h;\n let s;\n if(!on)s='Bigger c → lower loss. No minimum: c wants to go to ∞.';\n else if(lam<=0)s='λ = 0: no brake, c* = ∞';\n else if(c<cs-.05)s='Left of c*: increasing c saves more NLL than it adds in penalty → go right.';\n else if(c>cs+.05)s='Right of c*: increasing c adds more penalty than it saves → go left.';\n else s='At the minimum c*.';\n $('status').textContent=s;\n}\nlet raf=null;\nfunction stop(){if(raf){cancelAnimationFrame(raf);raf=null}anim.textContent='Animate c 0→8'}\nanim.onclick=()=>{if(raf){stop();return}anim.textContent='Stop';const t0=performance.now();\n (function step(t){const p=Math.min(1,(t-t0)/6000);cS.value=8*p;draw();if(p<1)raf=requestAnimationFrame(step);else{raf=null;anim.textContent='Animate c 0→8'}})(t0)};\ncS.oninput=()=>{stop();draw()};\npen.onchange=draw;lamS.oninput=draw;\njump.onclick=()=>{stop();const s=cstar(+lamS.value);if(isFinite(s)){cS.value=Math.min(8,s);draw()}};\naddEventListener('resize',draw);draw();\n</script></body></html>",
+		"tested": true,
+		"notes": "The demo passed `run_demo` with no errors. A probe confirmed c* = 1.63 for λ = 0.05 and 2.82 for λ = 0.01, matching your reference values. I haven't looked at the rendered canvases, so label placement and layout are untested.\n\nIt shows the fixed boundary at x = 0 and a sigmoid that steepens as c grows, next to a loss-vs-c plot. Without a penalty, NLL(c) falls forever and never reaches 0. With \"Add L2 penalty\" on, the λc² and Total curves appear and the red c* dot sits at the minimum.\n\n**What to try:**\n- Drag c, or use \"Animate c 0→8\", and watch μ and the loss readouts.\n- Tick the penalty box and use \"Jump to c*\".\n- Shrink λ to see c* move right. At λ = 0 the demo reports \"c* = ∞\".\n\nThe page is always dark and doesn't follow the light/dark setting, because the brief asked for a dark theme."
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
