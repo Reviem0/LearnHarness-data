@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-18T04:43:21.251Z",
+	"updatedAt": "2026-12-18T04:47:47.193Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -10214,6 +10214,179 @@
 			"durationMs": 9,
 			"thinkingLevel": "medium",
 			"id": "msg_mxsi668v_136bb82e"
+		},
+		{
+			"id": "msg_mxsiblnk_42b3e3f8",
+			"role": "toolResult",
+			"toolCallId": "toolu_01M4iPug9fKjx8FQm4vCg3de",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":4,\"C\":1,\"D\":3},\"answers\":[{\"index\":3,\"label\":\"Model B: $c^* \\\\approx 2.3$, so $\\\\mu \\\\approx 0.91$ on the spam point\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Same two points as in the demo. Model A is trained with $\\lambda = 0.2$ and Model B with $\\lambda = 0.02$. Which one ends up with the **steeper** sigmoid and the more confident prediction on the spam point? (You can check with the demo's **λ** slider and **Jump to c\\*** button.)",
+				"options": [
+					{
+						"index": 1,
+						"label": "Model A: $c^* \\approx 2.3$, so $\\mu \\approx 0.91$ on the spam point"
+					},
+					{
+						"index": 2,
+						"label": "Neither: both have $c^* \\approx 1.63$, so $\\mu \\approx 0.84$ on the spam point"
+					},
+					{
+						"index": 3,
+						"label": "Model B: $c^* \\approx 2.3$, so $\\mu \\approx 0.91$ on the spam point"
+					},
+					{
+						"index": 4,
+						"label": "Model B, but its $c^* \\to \\infty$, so $\\mu \\to 1$ on the spam point"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 4,
+					"C": 1,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Model B: $c^* \\approx 2.3$, so $\\mu \\approx 0.91$ on the spam point",
+						"value": "correct",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-18T04:47:34.457Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "$\\lambda$ is the price of weight size. At $\\lambda = 0.02$ growing is cheap, so the minimum is further right: $c^* \\approx 2.3$, where the NLL's slope $\\frac{1}{1+e^{c}} \\approx 0.091$ matches the penalty's slope $2\\lambda c \\approx 0.092$. That gives $\\mu = \\sigma(2.3) \\approx 0.91$. At $\\lambda = 0.2$ growing is expensive, so $c^* \\approx 0.78$ and $\\mu = \\sigma(0.78) \\approx 0.69$, a flatter sigmoid. Model B is still finite, because any $\\lambda > 0$ eventually wins: the penalty grows without limit and the NLL can only save what is left above $0$. $c^* = 1.63$ belongs to $\\lambda = 0.05$ only. The minimiser moves whenever $\\lambda$ changes.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797569254496
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01LoQxhKG5WtXhCS3tFJKh73",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. $\\lambda = 0.02$ is a weak brake, so the weights grow further, to $c^* \\approx 2.3$, and the sigmoid gets steeper. Here is the whole picture for this section:\n\n| | No penalty ($\\lambda = 0$) | With L2 ($\\lambda > 0$) |\n| :--- | :--- | :--- |\n| Separable data | $\\|\\mathbf{w}\\| \\to \\infty$, no minimiser | finite $c^*$ |\n| Effect of $\\lambda$ | — | bigger $\\lambda$ → smaller weights → less confident |\n| Convex? | yes | yes, strictly (a single bottom) |\n\nThis is the same L2 from Week 2, now doing a second job: it gives the bowl a bottom. In practice $\\lambda$ is chosen by cross-validation, just as before.\n\n## Next: when a straight line isn't enough\n\nSo far every boundary has been a straight line, $\\mathbf{w}^T\\mathbf{x} + b = 0$. Here is a dataset where that can't work. Spam is every point **inside** the circle $x_1^2 + x_2^2 = 1$, and non-spam is every point outside it. No straight line separates the inside of a circle from the outside.\n\nLogistic regression can only draw a line in whatever features it's given. So predict how you'd still get a circle out of it."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1412,
+				"cacheRead": 85744,
+				"cacheWrite": 2884,
+				"totalTokens": 90042,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797569254540,
+			"cliContextWindow": 400000,
+			"durationMs": 12621,
+			"thinkingLevel": "medium",
+			"id": "msg_mxsibvg5_3de96a0e"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01LoQxhKG5WtXhCS3tFJKh73",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797569267162,
+			"id": "msg_mxsibvg6_4d5fe047"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01W335x78KLmzZn99GXFrqCe",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "nonlinear-and-softmax",
+						"question": "Class $1$ is inside the circle $x_1^2 + x_2^2 = 1$. How can ordinary logistic regression, which draws a straight-line boundary $\\mathbf{w}^T\\mathbf{z} + b = 0$ in its input features $\\mathbf{z}$, learn this circular boundary?",
+						"options": [
+							{
+								"label": "Feed it new features $\\mathbf{z} = (x_1^2,\\ x_2^2)$; then $w_1 = w_2 = -1,\\ b = 1$ gives the boundary $x_1^2 + x_2^2 = 1$",
+								"value": "feature_map"
+							},
+							{
+								"label": "Replace the sigmoid with a circular activation function so that $\\mu$ peaks at the origin",
+								"value": "new_sigmoid"
+							},
+							{
+								"label": "Lower the threshold $\\tau$ until the straight boundary bends around the inside points",
+								"value": "threshold"
+							},
+							{
+								"label": "It cannot: logistic regression can only ever produce straight-line boundaries in the original $(x_1, x_2)$ plane",
+								"value": "impossible"
+							}
+						],
+						"explanation": "The model is linear in **whatever features you give it**, not necessarily in the raw $x$. With $\\mathbf{z} = (x_1^2, x_2^2)$, the score is $a = -x_1^2 - x_2^2 + 1$. That is positive inside the circle and negative outside, so the boundary $a = 0$ is the circle. This is the same trick as polynomial regression in Week 2: the model is still linear in $\\mathbf{w}$, while the inputs are transformed by a **feature map** $\\phi(\\mathbf{x})$. Changing $\\tau$ only shifts the line parallel to itself, as you saw earlier. The sigmoid only turns the score into a probability; it has no effect on the boundary's shape.",
+						"correctAnswer": "feature_map"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797569267173,
+			"cliContextWindow": 400000,
+			"durationMs": 6,
+			"thinkingLevel": "medium",
+			"id": "msg_mxsibvg6_3be30be4"
 		}
 	],
 	"version": 2,
@@ -11780,6 +11953,30 @@
 					"outputTokens": 2682,
 					"cacheReadTokens": 24086,
 					"cacheWriteTokens": 61658,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "e7fd8093-7bd6-49ba-8a4a-661b757a3d8a",
+			"messageId": "msg_mxsibvg5_3de96a0e",
+			"at": "2026-12-18T04:47:47.221Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1412,
+					"cacheReadTokens": 85744,
+					"cacheWriteTokens": 2884,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
