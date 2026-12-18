@@ -1,0 +1,12 @@
+{
+	"version": 1,
+	"model": {
+		"provider": "claude-code",
+		"id": "opus"
+	},
+	"quality": "720p30",
+	"maxIterations": 10,
+	"inspectTimeoutSec": 120,
+	"renderTimeoutSec": 300,
+	"maxDurationSec": 90
+}
