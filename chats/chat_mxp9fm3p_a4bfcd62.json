@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-19T21:13:04.333Z",
+	"updatedAt": "2026-12-19T21:24:38.883Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -11420,6 +11420,105 @@
 			"durationMs": 9,
 			"thinkingLevel": "medium",
 			"id": "msg_mxuwyt6w_d1af9022"
+		},
+		{
+			"id": "msg_mxuxd6aj_23bb0cae",
+			"role": "toolResult",
+			"toolCallId": "toolu_01RuZGpfYkf2SQQt956dj4Kp",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":1,\"C\":4,\"D\":3},\"answers\":[{\"index\":2,\"label\":\"$\\\\approx 0.84$\",\"letter\":\"B\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "$p(\\text{spam}) = 0.3$, $p(\\text{free} \\mid \\text{spam}) = 0.6$, and $p(\\text{free} \\mid \\text{not spam}) = 0.05$. A new email contains \"free\". What is $p(\\text{spam} \\mid \\text{free})$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$0.6$"
+					},
+					{
+						"index": 2,
+						"label": "$\\approx 0.84$"
+					},
+					{
+						"index": 3,
+						"label": "$\\approx 0.92$"
+					},
+					{
+						"index": 4,
+						"label": "$0.18$"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 1,
+					"C": 4,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\approx 0.84$",
+						"value": "bayes",
+						"index": 2
+					}
+				],
+				"answeredAt": "2026-12-19T21:24:14.451Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "Take 1000 emails. $300$ are spam, and $60\\%$ of those, $180$, contain \"free\". $700$ are not spam, and $5\\%$ of those, $35$, contain \"free\". So $215$ emails contain \"free\", and $180$ of them are spam:\n$$p(\\text{spam}\\mid\\text{free}) = \\frac{180}{215} \\approx 0.84$$\nThis is **Bayes' rule**: $p(y\\mid x) = \\dfrac{p(x\\mid y)\\,p(y)}{\\sum_{y'} p(x\\mid y')\\,p(y')}$.\n- $0.6$ is $p(\\text{free}\\mid\\text{spam})$, which is the reverse question (\"of the spam emails, how many say free?\").\n- $0.18$ is the count $180$ before dividing by all the \"free\" emails. It is $p(\\text{spam and free})$.\n- $0.92 = 0.6/(0.6+0.05)$ leaves out the prior, so it treats spam and non-spam as equally common.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1797715454491
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "text",
+					"text": "## Bayes' rule is the count you just did\n\nYou got it right: $180/215 \\approx 0.84$. Counting 1000 emails like that is exactly what Bayes' rule does. Note: the lesson's send/quiz tools aren't responding right now, so the explanation is here as plain text and the check question is at the end.\n\n| Step in the count | Count | Symbol |\n| :--- | :---: | :---: |\n| spam emails that say \"free\" | $1000 \\cdot 0.3 \\cdot 0.6 = 180$ | $p(\\text{free}\\mid\\text{spam})\\,p(\\text{spam})$ |\n| non-spam emails that say \"free\" | $1000 \\cdot 0.7 \\cdot 0.05 = 35$ | $p(\\text{free}\\mid\\text{not spam})\\,p(\\text{not spam})$ |\n| all emails that say \"free\" | $215$ | the sum of those two |\n| fraction of those that are spam | $180/215$ | $p(\\text{spam}\\mid\\text{free})$ |\n\nThe $1000$ cancels out of the fraction, so you can leave it out.\n\n> **Bayes' rule:**\n> $$p(y\\mid\\mathbf{x}) = \\frac{p(\\mathbf{x}\\mid y)\\,p(y)}{\\sum_{y'} p(\\mathbf{x}\\mid y')\\,p(y')}$$\n> - $p(y)$ is the **prior**: how common each class is overall.\n> - $p(\\mathbf{x}\\mid y)$ describes what emails of that class look like.\n> - The bottom of the fraction is the same for every class. It only rescales the answers so they add up to 1.\n\nA **generative classifier** works like this:\n1. Estimate $p(y)$ and $p(\\mathbf{x}\\mid y)$ by counting in the training data.\n2. Apply Bayes' rule to each new email.\n\nLogistic regression does it differently. It skips the counting and fits $p(y\\mid\\mathbf{x})$ directly with gradient descent.\n\n### Two traps your answer avoided\n\n**Swapping the condition.** These are two different questions about two different groups:\n- $p(\\text{free}\\mid\\text{spam}) = 0.6$ answers \"of the spam emails, how many say free?\"\n- $p(\\text{spam}\\mid\\text{free})$ answers \"of the emails that say free, how many are spam?\"\n\n**Dropping the prior.** Suppose only $1\\%$ of emails were spam, with the same $0.6$ and $0.05$ rates:\n- spam emails saying \"free\": $1000\\cdot0.01\\cdot0.6 = 6$\n- non-spam emails saying \"free\": $990\\cdot0.05 \\approx 49.5$\n\nThat gives $p(\\text{spam}\\mid\\text{free}) = 6/55.5 \\approx 0.11$. The word rates are the same as before, but the answer is completely different because the prior changed.\n\n### Check\n\nIn a different inbox, half of all emails are spam: $p(\\text{spam}) = 0.5$. The word \"meeting\" appears in $10\\%$ of spam emails and $40\\%$ of non-spam emails. A new email contains \"meeting\". What is $p(\\text{spam}\\mid\\text{meeting})$?\n\n- **A)** $0.2$\n- **B)** $0.1$\n- **C)** $0.05$\n- **D)** $0.8$\n\nReply with a letter and your reasoning. The 1000-emails count is the quickest way to work it out."
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1185,
+				"cacheRead": 100349,
+				"cacheWrite": 1834,
+				"totalTokens": 103370,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "stop",
+			"timestamp": 1797715454553,
+			"cliContextWindow": 400000,
+			"durationMs": 24320,
+			"thinkingLevel": "medium",
+			"id": "msg_mxuxdp3y_b85d282d"
 		}
 	],
 	"version": 2,
@@ -13242,6 +13341,22 @@
 					"outputTokens": 0,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "6b4ede9f-393b-414a-8395-39bf9ec3dff2",
+			"messageId": "msg_mxuxdp3y_b85d282d",
+			"at": "2026-12-19T21:24:38.908Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1185,
+					"cacheReadTokens": 100349,
+					"cacheWriteTokens": 1834,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
