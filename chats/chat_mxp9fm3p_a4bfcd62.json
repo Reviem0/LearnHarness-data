@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-19T22:56:23.296Z",
+	"updatedAt": "2026-12-19T23:21:36.217Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -12542,6 +12542,179 @@
 			"durationMs": 8,
 			"thinkingLevel": "medium",
 			"id": "msg_mxv0nocb_4215b034"
+		},
+		{
+			"id": "msg_mxv1jjee_e415ffa4",
+			"role": "toolResult",
+			"toolCallId": "toolu_01DY6i3VGwqxiwbo8Be33LJ1",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":4,\"C\":1,\"D\":2},\"answers\":[{\"index\":3,\"label\":\"Recall goes down, precision goes up\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "A spam filter currently flags emails with $\\mu > 0.5$. You raise the threshold to $\\tau = 0.9$, so it flags only emails it is very sure about. What typically happens to recall and precision?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Both go up"
+					},
+					{
+						"index": 2,
+						"label": "Neither changes, because the model's probabilities $\\mu_n$ are unchanged"
+					},
+					{
+						"index": 3,
+						"label": "Recall goes down, precision goes up"
+					},
+					{
+						"index": 4,
+						"label": "Recall goes up, precision goes down"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 4,
+					"C": 1,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Recall goes down, precision goes up",
+						"value": "correct",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-19T23:21:09.774Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "A higher $\\tau$ means fewer emails get flagged. Some spam that was caught at $0.5$ (for example $\\mu = 0.7$) is no longer flagged, so it moves from TP to FN and **recall falls**. The emails still flagged are the ones the model is most sure about, so a larger share of them really are spam. FP shrinks faster than TP, so **precision usually rises**. The probabilities don't change, but the confusion matrix is computed from the yes/no predictions, and those depend on $\\tau$. Raising $\\tau$ trades recall for precision; lowering it does the reverse.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1797722469878
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01PJgpZ7pyFw3vHeJKfuJcsw",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Your prediction was right. Raising $\\tau$ flags fewer emails, so some spam is no longer caught and **recall falls**. The emails that are still flagged are the ones the model is surest about, so **precision usually rises**. Which threshold is best depends on which mistake costs more. A spam filter should rarely bin real mail, so it wants high precision. A disease screen should rarely miss a sick patient, so it wants high recall.\n\n## Sweeping $\\tau$ on a real example\n\nHere are 10 emails, 4 of them spam, with the model's $\\mu$ for each:\n\n| | scores $\\mu_n$ |\n| :--- | :--- |\n| spam (4) | $0.95,\\ 0.8,\\ 0.6,\\ 0.3$ |\n| not spam (6) | $0.7,\\ 0.4,\\ 0.2,\\ 0.1,\\ 0.05,\\ 0.02$ |\n\nNow try several values of $\\tau$ and fill in the confusion matrix each time. I've added one new column, the **false positive rate**: $\\text{FPR} = \\dfrac{\\text{FP}}{\\text{FP}+\\text{TN}}$. It answers \"of the **actual negatives**, what fraction did we wrongly flag?\"\n\n| $\\tau$ | flagged | TP | FP | Recall (= TPR) $\\frac{\\text{TP}}{4}$ | Precision $\\frac{\\text{TP}}{\\text{flagged}}$ | FPR $\\frac{\\text{FP}}{6}$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| $0.9$ | 1 | 1 | 0 | $0.25$ | $1.00$ | $0.00$ |\n| $0.5$ | 4 | 3 | 1 | $0.75$ | $0.75$ | $0.17$ |\n| $0.25$ | 6 | 4 | 2 | $1.00$ | $0.67$ | $0.33$ |\n| $0$ | 10 | 4 | 6 | $1.00$ | $0.40$ | $1.00$ |\n\nReading down the table, $\\tau$ falls. Recall rises, precision tends to fall, and FPR rises. Each row is a different operating point for **the same model**.\n\n## The two curves\n\nWhen you plot every row as a point, you get a curve that describes the model across **all** thresholds at once, not just at one $\\tau$:\n\n| Curve | x-axis | y-axis | Ideal corner |\n| :--- | :--- | :--- | :--- |\n| **Precision–Recall (PR)** | recall | precision | top-right: catch everything, no false alarms |\n| **ROC** | FPR | TPR (recall) | top-left: TPR $= 1$ at FPR $= 0$ |\n\nThe ROC curve always runs from $(0,0)$, where $\\tau$ is high and nothing is flagged, to $(1,1)$, where $\\tau = 0$ and everything is flagged. A model that guesses at random lies on the diagonal, because it flags positives and negatives at the same rate.\n\n## AUC: one number for the whole curve\n\nThe **area under the ROC curve (AUC)** summarises the curve in a single number. It has a concrete meaning:\n\n> [!IMPORTANT]\n> **AUC = the probability that a randomly chosen positive gets a higher score than a randomly chosen negative.**\n> - AUC $= 1$: every positive is scored above every negative, so some $\\tau$ separates the classes perfectly.\n> - AUC $= 0.5$: no better than random (the diagonal).\n>\n> AUC doesn't depend on $\\tau$. It only asks whether the model **ranks** positives above negatives. (Slides pp. 89–103.)\n\nOn the table above, there are $4 \\times 6 = 24$ (spam, non-spam) pairs. Count how many each spam score wins:\n- $0.95$ beats all 6\n- $0.8$ beats all 6\n- $0.6$ beats 5 (it loses to $0.7$)\n- $0.3$ beats 4 (it loses to $0.7$ and $0.4$)\n\n$$\\text{AUC} = \\frac{6+6+5+4}{24} = \\frac{21}{24} \\approx 0.875$$\n\nEach lost pair is a negative that outranks a positive. No threshold can get both of those right, so each one costs some area under the curve.\n\nOn rare-class problems like the 1% disease, the PR curve is often more informative than ROC. FPR divides by the huge number of negatives, so even many false alarms produce only a small FPR. Precision shows those false alarms directly."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3025,
+				"cacheRead": 24086,
+				"cacheWrite": 86191,
+				"totalTokens": 113304,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797722469954,
+			"cliContextWindow": 1000000,
+			"durationMs": 26187,
+			"thinkingLevel": "medium",
+			"id": "msg_mxv1k3pv_00b7b693"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01PJgpZ7pyFw3vHeJKfuJcsw",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797722496142,
+			"id": "msg_mxv1k3pv_dbf3a126"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_015BjTcYRXAZKdGrTY8kDDcW",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "classification-metrics",
+						"question": "A model scores 5 patients:\n- sick: $0.9,\\ 0.6$\n- healthy: $0.7,\\ 0.3,\\ 0.1$\n\nWhat is the model's ROC AUC?",
+						"options": [
+							{
+								"label": "$\\approx 0.83$",
+								"value": "auc"
+							},
+							{
+								"label": "$0.8$",
+								"value": "accuracy"
+							},
+							{
+								"label": "$\\approx 0.67$",
+								"value": "precision"
+							},
+							{
+								"label": "$1.0$",
+								"value": "recall"
+							}
+						],
+						"explanation": "There are $2 \\times 3 = 6$ (sick, healthy) pairs. The score $0.9$ beats all 3 healthy scores. The score $0.6$ beats $0.3$ and $0.1$ but loses to $0.7$, so it wins 2. AUC $= 5/6 \\approx 0.83$.\n\nThe other options are metrics at one particular threshold, $\\tau = 0.5$. At that threshold the model flags $0.9, 0.6, 0.7$, which gives TP $=2$, FP $=1$, FN $=0$, TN $=2$:\n- $0.8$ is the **accuracy** $4/5$.\n- $0.67$ is the **precision** $2/3$.\n- $1.0$ is the **recall** $2/2$.\n\nAUC doesn't use any single $\\tau$. It counts how often a positive is ranked above a negative.",
+						"correctAnswer": "auc"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797722496158,
+			"cliContextWindow": 1000000,
+			"durationMs": 37,
+			"thinkingLevel": "medium",
+			"id": "msg_mxv1k3pv_f21532e0"
 		}
 	],
 	"version": 2,
@@ -14532,6 +14705,30 @@
 					"outputTokens": 921,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 109475,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "53c0d5a3-01b8-446a-9d6d-c8366117bbcf",
+			"messageId": "msg_mxv1k3pv_00b7b693",
+			"at": "2026-12-19T23:21:36.255Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3025,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 86191,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
