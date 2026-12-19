@@ -2,7 +2,7 @@
 	"id": "chat_mxp9fm3p_a4bfcd62",
 	"title": "Logistic Regression",
 	"createdAt": "2026-12-15T22:15:26.629Z",
-	"updatedAt": "2026-12-19T21:32:09.863Z",
+	"updatedAt": "2026-12-19T21:33:10.111Z",
 	"messages": [
 		{
 			"id": "msg_mxp9fnht_a2f73780",
@@ -11639,6 +11639,179 @@
 			"durationMs": 8,
 			"thinkingLevel": "medium",
 			"id": "msg_mxuxnd36_3ffc23ff"
+		},
+		{
+			"id": "msg_mxuxo9fr_371a3390",
+			"role": "toolResult",
+			"toolCallId": "toolu_015u1CUuHpyYt86eCofbVma1",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":3,\"C\":2,\"D\":1},\"answers\":[{\"index\":1,\"label\":\"Add the word rates instead of multiplying them, so $p(\\\\mathbf{x}\\\\mid y) = \\\\sum_{d=1}^{D} p(x_d\\\\mid y)$\",\"letter\":\"A\"}],\"correct\":false,\"confidence\":30}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "With $D = 10{,}000$ word features, $p(\\mathbf{x}\\mid y)$ can't be counted directly. What simplifying assumption makes it estimable from a normal-sized training set?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Add the word rates instead of multiplying them, so $p(\\mathbf{x}\\mid y) = \\sum_{d=1}^{D} p(x_d\\mid y)$"
+					},
+					{
+						"index": 2,
+						"label": "Keep only the single most common word and ignore the rest, so $p(\\mathbf{x}\\mid y) = p(x_1\\mid y)$"
+					},
+					{
+						"index": 3,
+						"label": "Assume the words are independent of the class, so $p(\\mathbf{x}\\mid y) = p(\\mathbf{x})$"
+					},
+					{
+						"index": 4,
+						"label": "Assume the words are independent **given the class**, so $p(\\mathbf{x}\\mid y) = \\prod_{d=1}^{D} p(x_d\\mid y)$, and count each word's rate separately"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 3,
+					"C": 2,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Add the word rates instead of multiplying them, so $p(\\mathbf{x}\\mid y) = \\sum_{d=1}^{D} p(x_d\\mid y)$",
+						"value": "sum",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-19T21:32:51.743Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "If the words are assumed independent **within each class**, the probability of the whole pattern is the product of one-word probabilities, the same way independent coin flips multiply. Each $p(x_d\\mid y)$ is a single rate, like the $0.6$ for \"free\", and it can be counted from the training data. That is $2D$ numbers per class instead of $2^D$. This is the **naive** assumption in Naive Bayes. It is usually false (\"free\" and \"prize\" tend to appear together), but it often works well anyway.\n- Independence from the class would make $p(\\mathbf{x}\\mid y)$ identical for spam and non-spam, so the features could no longer tell the classes apart.\n- Keeping one word throws away almost all the information.\n- A sum of probabilities isn't a probability: with many words it exceeds $1$.",
+				"correct": false,
+				"confidence": 30
+			},
+			"isError": false,
+			"timestamp": 1797715971783
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01YDjcFPpGbnhvhfbtV7dLXS",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Not quite, and your 30% confidence says you weren't sure either. The words get **multiplied**, not added. This section explains why, then works through a two-word example.\n\n### \"And\" means multiply\n\n$p(\\mathbf{x}\\mid y)$ is the probability that word 1 has its value **and** word 2 has its value **and** so on, all at the same time. For **independent** events, the probability of \"A and B\" is the product. This is the coin from the probe: two heads in a row has probability $0.5 \\times 0.5 = 0.25$, not $0.5 + 0.5 = 1$.\n\nAdding fails even on two words. If $p(\\text{free}\\mid\\text{spam}) = 0.6$ and $p(\\text{prize}\\mid\\text{spam}) = 0.5$, the sum says a spam email contains both with probability $1.1$. That's above $1$, so it can't be a probability. A product of numbers between $0$ and $1$ always stays between $0$ and $1$.\n\n### The naive assumption\n\n> [!IMPORTANT]\n> **Naive Bayes** assumes the features are independent **given the class**:\n> $$p(\\mathbf{x}\\mid y) = \\prod_{d=1}^{D} p(x_d\\mid y)$$\n> Each $p(x_d\\mid y)$ is a single rate counted from the training data. That's $D$ numbers per class instead of $2^D$ (slides pp. 78–88).\n\n\"Given the class\" is important. Once you know an email is spam, knowing it contains \"free\" is assumed to tell you nothing extra about whether it contains \"prize\". This is usually not exactly true in real emails, which is why the method is called *naive*. It still works well in practice.\n\n### Absent words count too\n\nFor a word that is **not** in the email, use $p(x_d = 0\\mid y) = 1 - \\text{rate}$. If \"free\" appears in $60\\%$ of spam emails, it is missing from $40\\%$ of them.\n\n### Worked example: two words\n\n| | $p(y)$ | $p(\\text{free}\\mid y)$ | $p(\\text{prize}\\mid y)$ |\n| :--- | :---: | :---: | :---: |\n| spam | $0.3$ | $0.6$ | $0.5$ |\n| not spam | $0.7$ | $0.05$ | $0.02$ |\n\nA new email contains both words. For each class, multiply the prior by every word's probability:\n- spam: $0.3 \\times 0.6 \\times 0.5 = 0.09$\n- not spam: $0.7 \\times 0.05 \\times 0.02 = 0.0007$\n\nThen divide by the total, as in your 1000-email count:\n$$p(\\text{spam}\\mid\\mathbf{x}) = \\frac{0.09}{0.09 + 0.0007} \\approx 0.992$$\n\nThe procedure is: **prior × each word's probability for each class, then normalise.** One word gave $0.84$. Adding a second spammy word raises it to $0.99$."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2256,
+				"cacheRead": 101505,
+				"cacheWrite": 1768,
+				"totalTokens": 105531,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797715971831,
+			"cliContextWindow": 400000,
+			"durationMs": 18248,
+			"thinkingLevel": "medium",
+			"id": "msg_mxuxonkr_f37b8cce"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01YDjcFPpGbnhvhfbtV7dLXS",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1797715990079,
+			"id": "msg_mxuxonkr_f91b7aec"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Fn9UHgSKfCodB7pig55g8c",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "naive-bayes",
+						"question": "$p(\\text{spam}) = 0.5$. Word rates:\n\n| | \"free\" | \"meeting\" |\n| :--- | :---: | :---: |\n| spam | $0.6$ | $0.1$ |\n| not spam | $0.05$ | $0.4$ |\n\nA new email contains \"free\" but **not** \"meeting\". Using Naive Bayes, what is $p(\\text{spam}\\mid\\mathbf{x})$?",
+						"options": [
+							{
+								"label": "$\\approx 0.95$",
+								"value": "correct"
+							},
+							{
+								"label": "$\\approx 0.92$",
+								"value": "ignore_absent"
+							},
+							{
+								"label": "$0.75$",
+								"value": "meeting_present"
+							},
+							{
+								"label": "$\\approx 0.70$",
+								"value": "sum"
+							}
+						],
+						"explanation": "\"meeting\" is absent, so use $1 - \\text{rate}$: $0.9$ for spam and $0.6$ for not spam.\n- spam: $0.5 \\times 0.6 \\times 0.9 = 0.27$\n- not spam: $0.5 \\times 0.05 \\times 0.6 = 0.015$\n- $p(\\text{spam}\\mid\\mathbf{x}) = 0.27/0.285 \\approx 0.95$\n\nWrong routes:\n- $0.92$ leaves \"meeting\" out entirely: $0.3/(0.3 + 0.025)$.\n- $0.75$ treats \"meeting\" as present: $0.03/(0.03 + 0.01)$.\n- $0.70$ adds the word probabilities instead of multiplying: $0.75/(0.75 + 0.325)$.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1797715990091,
+			"cliContextWindow": 400000,
+			"durationMs": 7,
+			"thinkingLevel": "medium",
+			"id": "msg_mxuxonkr_d4330e04"
 		}
 	],
 	"version": 2,
@@ -13505,6 +13678,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "7cbfb5eb-df43-4c8c-8283-43e021f5a062",
+			"messageId": "msg_mxuxonkr_f37b8cce",
+			"at": "2026-12-19T21:33:10.137Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2256,
+					"cacheReadTokens": 101505,
+					"cacheWriteTokens": 1768,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -14734,6 +14931,80 @@
 							"outputTokens": 164,
 							"cacheReadTokens": 2159,
 							"cacheWriteTokens": 3352,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797715990176,
+			"at": "2026-12-19T21:33:22.485Z",
+			"durationMs": 12304,
+			"stats": {
+				"nodes": 9,
+				"chains": 8
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 1530,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 19322,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 58,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 13775,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1797716002506,
+			"at": "2026-12-19T21:33:30.674Z",
+			"durationMs": 8163,
+			"stats": {
+				"nodes": 4,
+				"chains": 3
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 731,
+							"cacheReadTokens": 2241,
+							"cacheWriteTokens": 13158,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 58,
+							"cacheReadTokens": 8413,
+							"cacheWriteTokens": 87,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}
