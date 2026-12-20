@@ -14741,6 +14741,38 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_mxv40j4m_dda3521b",
+			"messageId": "msg_mxv40j4m_dda3521b",
+			"at": "2026-12-20T00:30:26.992Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 358,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 55522,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "msg_mxv44qnn_313f8924",
+			"messageId": "msg_mxv44qnn_313f8924",
+			"at": "2026-12-20T00:33:43.775Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 452,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 52923,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -15662,6 +15694,47 @@
 					"at": "2026-12-19T21:37:19.716Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_f76fd8ba72ef81bdc4194201297e8351"
+				}
+			]
+		},
+		{
+			"id": "side_msg_mxv1k3pv_00b7b693",
+			"anchor": {
+				"messageId": "msg_mxv1k3pv_00b7b693",
+				"partId": "msg_mxv1k3pv_00b7b693-t0",
+				"blockIndex": 0,
+				"blockText": "Your prediction was right. Raising $\\tau$ flags fewer emails, so some spam is no longer caught and **recall falls**. The emails that are still flagged are the ones the model is surest about, so **precision usually rises**. Which threshold is best depends on which mistake costs more. A spam filter should rarely bin real mail, so it wants high precision. A disease screen should rarely miss a sick patient, so it wants high recall.\n\n## Sweeping $\\tau$ on a real example\n\nHere are 10 emails, 4 of them spam, with the model's $\\mu$ for each:\n\n| | scores $\\mu_n$ |\n| :--- | :--- |\n| spam (4) | $0.95,\\ 0.8,\\ 0.6,\\ 0.3$ |\n| not spam (6) | $0.7,\\ 0.4,\\ 0.2,\\ 0.1,\\ 0.05,\\ 0.02$ |\n\nNow try several values of $\\tau$ and fill in the confusion matrix each time. I've added one new column, the **false positive rate**: $\\text{FPR} = \\dfrac{\\text{FP}}{\\text{FP}+\\text{TN}}$. It answers \"of the **actual negatives**, what fraction did we wrongly flag?\"\n\n| $\\tau$ | flagged | TP | FP | Recall (= TPR) $\\frac{\\text{TP}}{4}$ | Precision $\\frac{\\text{TP}}{\\text{flagged}}$ | FPR $\\frac{\\text{FP}}{6}$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| $0.9$ | 1 | 1 | 0 | $0.25$ | $1.00$ | $0.00$ |\n| $0.5$ | 4 | 3 | 1 | $0.75$ | $0.75$ | $0.17$ |\n| $0.25$ | 6 | 4 | 2 | $1.00$ | $0.67$ | $0.33$ |\n| $0$ | 10 | 4 | 6 | $1.00$ | $0.40$ | $1.00$ |\n\nReading down the table, $\\tau$ falls. Recall rises, precision tends to fall, and FPR rises. Each row is a different operating point for **the same model**.\n\n## The two curves\n\nWhen you plot every row as a point, you get a curve that describes the model across **all** thresholds at once, not just at one $\\tau$:\n\n| Curve | x-axis | y-axis | Ideal corner |\n| :--- | :--- | :--- | :--- |\n| **Precision–Recall (PR)** | recall | precision | top-right: catch everything, no false alarms |\n| **ROC** | FPR | TPR (recall) | top-left: TPR $= 1$ at FPR $= 0$ |\n\nThe ROC curve always runs from $(0,0)$, where $\\tau$ is high and nothing is flagged, to $(1,1)$, where $\\tau = 0$ and everything is flagged. A model that guesses at random lies on the diagonal, because it flags positives and negatives at the same rate.\n\n## AUC: one number for the whole curve\n\nThe **area under the ROC curve (AUC)** summarises the curve in a single number. It has a concrete meaning:\n\n> [!IMPORTANT]\n> **AUC = the probability that a randomly chosen positive gets a higher score than a randomly chosen negative.**\n> - AUC $= 1$: every positive is scored above every negative, so some $\\tau$ separates the classes perfectly.\n> - AUC $= 0.5$: no better than random (the diagonal).\n>\n> AUC doesn't depend on $\\tau$. It only asks whether the model **ranks** positives above negatives. (Slides pp. 89–103.)\n\nOn the table above, there are $4 \\times 6 = 24$ (spam, non-spam) pairs. Count how many each spam score wins:\n- $0.95$ beats all 6\n- $0.8$ beats all 6\n- $0.6$ beats 5 (it loses to $0.7$)\n- $0.3$ beats 4 (it loses to $0.7$ and $0.4$)\n\n$$\\text{AUC} = \\frac{6+6+5+4}{24} = \\frac{21}{24} \\approx 0.875$$\n\nEach lost pair is a negative that outranks a positive. No threshold can get both of those right, so each one costs some area under the curve.\n\nOn rare-class problems like the 1% disease, the PR curve is often more informative than ROC. FPR divides by the huge number of negatives, so even many false alarms produce only a small FPR. Precision shows those false alarms directly."
+			},
+			"open": true,
+			"createdAt": "2026-12-20T00:30:21.860Z",
+			"messages": [
+				{
+					"id": "ask_96b5549013d34ca11276d6db66c3bfaa",
+					"role": "user",
+					"text": "What is ROC?",
+					"at": "2026-12-20T00:30:21.860Z"
+				},
+				{
+					"id": "msg_mxv40j4m_dda3521b",
+					"role": "assistant",
+					"text": "**ROC** stands for **Receiver Operating Characteristic**. It's a plot of recall (TPR) against the false positive rate (FPR), with one point for each threshold $\\tau$. The name comes from WWII radar, where operators had to tune how sensitive a receiver was.\n\nIn the table you just saw, the rows give the points $(\\text{FPR}, \\text{TPR}) = (0, 0.25),\\ (0.17, 0.75),\\ (0.33, 1),\\ (1, 1)$, and the curve starts at $(0,0)$. Connecting those points traces the model's ROC curve. Every point shows how much of the spam you catch and what fraction of the real mail you wrongly flag to get there.",
+					"at": "2026-12-20T00:30:26.992Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_96b5549013d34ca11276d6db66c3bfaa"
+				},
+				{
+					"id": "ask_e7fea9933519da045fad793148dfaf66",
+					"role": "user",
+					"text": "Why was ROC used before definition?",
+					"at": "2026-12-20T00:33:38.265Z"
+				},
+				{
+					"id": "msg_mxv44qnn_313f8924",
+					"role": "assistant",
+					"text": "It was a gap in the lesson. Back in the threshold section, ROC showed up as a forward reference: \"Moving $\\tau$ like this is what the precision–recall and ROC curves later in the deck do.\" Nothing at that point said what it was.\n\nIn this passage, the \"two curves\" table does define it, by its axes: FPR on the x-axis and TPR (recall) on the y-axis. But the lesson never spelled out the acronym (Receiver Operating Characteristic) and never said that's all the name means. So it read like a term you were expected to know already. You weren't.",
+					"at": "2026-12-20T00:33:43.775Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_e7fea9933519da045fad793148dfaf66"
 				}
 			]
 		}
