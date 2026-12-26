@@ -2,7 +2,7 @@
 	"id": "chat_my4r6ffp_e5d66e1a",
 	"title": "Foundational Nonparametric Models",
 	"createdAt": "2026-12-26T18:28:43.813Z",
-	"updatedAt": "2026-12-26T19:16:29.562Z",
+	"updatedAt": "2026-12-26T19:33:10.472Z",
 	"messages": [
 		{
 			"id": "msg_my4r6fjc_5d34ed57",
@@ -2624,6 +2624,189 @@
 			"durationMs": 5,
 			"thinkingLevel": "high",
 			"id": "msg_my4svunt_e0180c14"
+		},
+		{
+			"id": "msg_my4tgrlg_1f8f3a17",
+			"role": "toolResult",
+			"toolCallId": "toolu_01WdCCXzA1wZkSBiUmSDQb6f",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":3,\"C\":2},\"answers\":[{\"index\":1,\"label\":\"Find the stored points closest to $\\\\mathbf{x}_q$ and give it the label most of them have\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "You have no $\\mathbf{w}$ and no formula, only a stored set of training points, each with its class label. A new point $\\mathbf{x}_q$ arrives. Assume points of the same class tend to sit near each other. What is the most natural rule for labelling $\\mathbf{x}_q$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Find the stored points closest to $\\mathbf{x}_q$ and give it the label most of them have"
+					},
+					{
+						"index": 2,
+						"label": "Give $\\mathbf{x}_q$ whichever class is most common in the whole stored set"
+					},
+					{
+						"index": 3,
+						"label": "Average each class's stored points into one centre, then give $\\mathbf{x}_q$ the class of the nearest centre"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Find the stored points closest to $\\mathbf{x}_q$ and give it the label most of them have",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-26T19:32:45.348Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "If same-class points cluster, the best evidence about $\\mathbf{x}_q$ is the points right next to it. So look locally and let them vote. That is k-nearest neighbours (p. 5). Option (b) is a real method, \"nearest centroid\", but it squashes each class down to one point and so it is effectively parametric again. Option (c) ignores where $\\mathbf{x}_q$ is, so every point gets the same answer. We'll see later that this is what kNN turns into when $k$ is as large as the whole dataset.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798313565364
+		},
+		{
+			"id": "steer_job_my4svumb_44ddf177",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "The demo \"kNN: the k dial and resampling\" is built, headlessly tested, and rendered in the lesson. Builder notes: I built the kNN demo and `run_demo` PASSED with no console, uncaught or network errors. A probe also exercised the main controls. Resampling added ghost boundaries (2 after two resamples) and updated the tally. Setting k to 1 cleared the ghosts and tally and gave 100% training accuracy. Clicking a training point flipped its label, and clicking empty space moved the query star. I didn't visually inspect the canvas.\n\nThe demo shows a 2D kNN classifier on 17 red and 14 blue Gaussian points. The k slider (odd values 1–31) redraws the regions, boundary, query circle and accuracies. \"Resample training data\" with \"Keep ghost boundaries\" lets you watch the boundary move. For a clear contrast, set k=1 and resample several times, then do the same at k=31: the ghost lines scatter widely at k=1 and cluster at k=31. At k=1 the tally flips more often between resamples. Training accuracy is 100% at k=1, but test accuracy is lower.\n\nI added one thing the brief didn't ask for: the readout panel also shows the current training-set red and blue counts, which change when you flip a label..\nTeach with it — reference its controls by name and point the learner at what to try.",
+			"display": true,
+			"details": {
+				"jobId": "job_my4svumb_44ddf177",
+				"kind": "demo",
+				"toolCallId": "toolu_017FfGvSh1v6i14hbgwf5uE5",
+				"result": {
+					"title": "kNN: the k dial and resampling",
+					"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>kNN: what k does</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#555;--panel:#f5f6f8;--bd:#c9ccd2;--acc:#2a5db0;--red:#d62728;--blue:#1f77b4}\n@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#ececec;--mut:#aab0b8;--panel:#1f2329;--bd:#3a4048;--acc:#7fb0ff}}\n*{box-sizing:border-box}\nbody{margin:0;padding:12px 14px;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nh1{font-size:22px;margin:0 0 8px}\n.wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}\n.cv{flex:1 1 440px;min-width:300px;max-width:760px}\ncanvas{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--bd);background:var(--bg);cursor:crosshair;touch-action:manipulation}\n.panel{flex:0 1 300px;min-width:260px;background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}\nlabel{font-weight:600}\n.row{display:flex;align-items:center;gap:8px}\ninput[type=range]{flex:1;accent-color:var(--acc)}\n.kv{font-size:22px;font-weight:700;min-width:2ch;text-align:right}\nbutton{font:inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}\nbutton.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}\n@media (prefers-color-scheme:dark){button.pri{color:#0b1220}}\nbutton:hover{filter:brightness(1.08)}\n.box{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px 10px}\n.box h3{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}\n.help{font-size:13px;color:var(--mut)}\n.r{color:var(--red);font-weight:700}.b{color:var(--blue);font-weight:700}\n@media (prefers-color-scheme:dark){.r{color:#ff6b6c}.b{color:#5aaee8}}\n.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin-top:4px;background:var(--bd)}\n.bar div{height:100%;transition:width .15s}\ntable{border-collapse:collapse;width:100%}td{padding:1px 0}td:last-child{text-align:right;font-weight:600}\n</style></head><body>\n<h1>kNN: what k does</h1>\n<div class=\"wrap\">\n <div class=\"cv\">\n  <canvas id=\"cv\" width=\"640\" height=\"480\" aria-label=\"kNN scatter plot with decision regions\"></canvas>\n  <div class=\"help\" style=\"margin-top:6px\">Click a training point to flip its label; click empty space to move the query star.</div>\n </div>\n <div class=\"panel\">\n  <div>\n   <div class=\"row\"><label for=\"k\">k (neighbours)</label><span style=\"flex:1\"></span><span class=\"kv\" id=\"kv\">5</span></div>\n   <input type=\"range\" id=\"k\" min=\"1\" max=\"31\" step=\"2\" value=\"5\" style=\"width:100%\">\n  </div>\n  <button class=\"pri\" id=\"resample\">Resample training data</button>\n  <label class=\"row\" style=\"font-weight:400\"><input type=\"checkbox\" id=\"ghost\" checked> Keep ghost boundaries</label>\n  <button id=\"clear\">Clear ghosts</button>\n  <div class=\"box\"><h3>Query (star)</h3><div id=\"qread\"></div></div>\n  <div class=\"box\"><h3>Query prediction across resamples at this k</h3>\n   <div id=\"tally\"></div><div class=\"bar\"><div id=\"tr\" style=\"background:var(--red)\"></div><div id=\"tb\" style=\"background:var(--blue)\"></div></div>\n   <div class=\"help\" id=\"gcount\" style=\"margin-top:4px\"></div></div>\n  <div class=\"box\"><h3>Accuracy</h3><table>\n   <tr><td>Training set (<span id=\"cnt\"></span>)</td><td></td></tr>\n   <tr><td>Training accuracy</td><td id=\"tra\"></td></tr>\n   <tr><td>Test accuracy (1000 held-out)</td><td id=\"tea\"></td></tr></table></div>\n  <div class=\"help\">Dashed grey line = best possible (Bayes) boundary. Faint grey lines = boundaries from earlier training sets.</div>\n </div>\n</div>\n<script>\n(function(){\nconst W=640,H=480,XMIN=-4,XMAX=4,YMIN=-3,YMAX=3,GW=160,GH=120,CS=4;\nconst BAYES=Math.log(17/14)/2;\nfunction mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}\nfunction mkGauss(rng){return function(){let u=0;while(u<1e-12)u=rng();const v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}}\nconst trainRng=mulberry32(20240607),trainG=mkGauss(trainRng);\nfunction draw(g,nR,nB){const a=[];for(let i=0;i<nR;i++)a.push({x:-1+g(),y:g(),c:0});for(let i=0;i<nB;i++)a.push({x:1+g(),y:g(),c:1});return a}\nconst testRng=mulberry32(987654321),test=draw(mkGauss(testRng),548,452);\nlet pts=draw(trainG,17,14), k=5, q={x:0.8,y:0.3};\nlet ghosts=[], pastR=0, pastB=0, grid=new Uint8Array(GW*GH), segs=[];\nconst cv=document.getElementById('cv'),ctx=cv.getContext('2d');\nconst off=document.createElement('canvas');off.width=GW;off.height=GH;const octx=off.getContext('2d');\nconst $=id=>document.getElementById(id);\nconst sx=x=>(x-XMIN)/(XMAX-XMIN)*W, sy=y=>(YMAX-y)/(YMAX-YMIN)*H;\nconst ux=px=>XMIN+px/W*(XMAX-XMIN), uy=py=>YMAX-py/H*(YMAX-YMIN);\nlet scale=1,dpr=1;\nfunction cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}\nconst dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;\n\nfunction order(x,y){return pts.map((p,i)=>({i,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d||a.i-b.i)}\nfunction votesRed(x,y,kk,d,idx){ // fast: returns count of red in k nearest\n  for(let i=0;i<pts.length;i++){const dx=pts[i].x-x,dy=pts[i].y-y;d[i]=dx*dx+dy*dy;idx[i]=i}\n  idx.sort((a,b)=>d[a]-d[b]||a-b);let r=0;for(let j=0;j<kk;j++)if(pts[idx[j]].c===0)r++;return r}\nfunction predict(x,y,d,idx){return votesRed(x,y,k,d,idx)*2>k?0:1}\nfunction compute(){\n  const d=new Float64Array(pts.length),idx=new Array(pts.length);\n  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)grid[j*GW+i]=predict(ux((i+.5)*CS),uy((j+.5)*CS),d,idx);\n  // marching squares (binary) -> segments in canvas px\n  segs=[];const h=CS/2;\n  for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){\n    const a=grid[j*GW+i],b=grid[j*GW+i+1],c=grid[(j+1)*GW+i+1],dd=grid[(j+1)*GW+i];\n    let cs=a*8+b*4+c*2+dd;if(cs===0||cs===15)continue;\n    const x0=(i+.5)*CS,y0=(j+.5)*CS;\n    const T=[x0+h,y0],R=[x0+CS,y0+h],B=[x0+h,y0+CS],L=[x0,y0+h];\n    const add=(p,q2)=>segs.push(p[0],p[1],q2[0],q2[1]);\n    switch(cs){case 1:case 14:add(L,B);break;case 2:case 13:add(B,R);break;case 3:case 12:add(L,R);break;\n      case 4:case 11:add(T,R);break;case 5:add(T,L);add(B,R);break;case 10:add(T,R);add(L,B);break;\n      case 6:case 9:add(T,B);break;case 7:case 8:add(T,L);break}\n  }\n  // accuracy\n  let tr=0;for(let i=0;i<pts.length;i++){if(predict(pts[i].x,pts[i].y,d,idx)===pts[i].c)tr++}\n  let te=0;for(const p of test){if(predict(p.x,p.y,d,idx)===p.c)te++}\n  stats={tr:tr/pts.length,te:te/test.length};\n  // bg image\n  const im=octx.createImageData(GW,GH),al=Math.round(255*(dark()?.26:.18));\n  for(let n=0;n<GW*GH;n++){const c=grid[n];im.data[n*4]=c?31:214;im.data[n*4+1]=c?119:39;im.data[n*4+2]=c?180:40;im.data[n*4+3]=al}\n  octx.putImageData(im,0,0);\n}\nlet stats={tr:0,te:0};\nfunction queryInfo(){const o=order(q.x,q.y),nb=o.slice(0,k);let r=0;nb.forEach(n=>{if(pts[n.i].c===0)r++});\n  return{nb,r,b:k-r,pred:r*2>k?0:1,rad:o[k-1].d}}\n\nfunction render(){\n  const dk=dark(),fg=dk?'#eee':'#111',mut=dk?'#aab0b8':'#555';\n  ctx.setTransform(scale*dpr,0,0,scale*dpr,0,0);\n  ctx.fillStyle=cssv('--bg')||'#fff';ctx.fillRect(0,0,W,H);\n  ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,W,H);\n  // axes ticks\n  ctx.font='11px system-ui,sans-serif';ctx.fillStyle=mut;ctx.strokeStyle=dk?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)';ctx.lineWidth=1;\n  ctx.textAlign='center';ctx.textBaseline='bottom';\n  for(let x=-3;x<=3;x++){ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke();ctx.fillText(x,sx(x),H-2)}\n  ctx.textAlign='left';ctx.textBaseline='middle';\n  for(let y=-2;y<=2;y++){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(W,sy(y));ctx.stroke();ctx.fillText(y,3,sy(y)-7)}\n  ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('x₁',W-4,sy(0)+3);ctx.textAlign='left';ctx.fillText('x₂',sx(0)+4,3);\n  // ghosts\n  ctx.strokeStyle=dk?'rgba(200,200,200,.5)':'rgba(110,110,110,.5)';ctx.lineWidth=1;\n  for(const g of ghosts){ctx.beginPath();for(let i=0;i<g.length;i+=4){ctx.moveTo(g[i],g[i+1]);ctx.lineTo(g[i+2],g[i+3])}ctx.stroke()}\n  // bayes\n  ctx.setLineDash([6,5]);ctx.strokeStyle=dk?'#b8bec6':'#777';ctx.lineWidth=1.5;\n  ctx.beginPath();ctx.moveTo(sx(BAYES),0);ctx.lineTo(sx(BAYES),H);ctx.stroke();ctx.setLineDash([]);\n  ctx.fillStyle=dk?'#c8cdd4':'#555';ctx.font='12px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';\n  ctx.fillText('best possible boundary',sx(BAYES)+5,H-34);\n  // current boundary\n  ctx.strokeStyle=dk?'#fff':'#111';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();\n  for(let i=0;i<segs.length;i+=4){ctx.moveTo(segs[i],segs[i+1]);ctx.lineTo(segs[i+2],segs[i+3])}ctx.stroke();ctx.lineCap='butt';\n  // query circle\n  const qi=queryInfo();\n  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();\n  ctx.setLineDash([5,4]);ctx.strokeStyle=fg;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(sx(q.x),sy(q.y),qi.rad*80,0,7);ctx.stroke();ctx.setLineDash([]);ctx.restore();\n  const isNb=new Set(qi.nb.map(n=>n.i));\n  // points\n  pts.forEach((p,i)=>{\n    ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),3.3,0,7);ctx.fillStyle=p.c?'#1f77b4':'#d62728';ctx.fill();\n    ctx.lineWidth=.8;ctx.strokeStyle=dk?'#eee':'#222';ctx.stroke();\n    if(isNb.has(i)){ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),6.5,0,7);ctx.lineWidth=2.2;ctx.strokeStyle=fg;ctx.stroke()}\n  });\n  // star\n  const cx=sx(q.x),cy=sy(q.y);ctx.beginPath();\n  for(let i=0;i<10;i++){const r=i%2?4.5:11,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}\n  ctx.closePath();ctx.fillStyle='#ffe11a';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle='#000';ctx.lineJoin='round';ctx.stroke();\n  // readouts\n  const nm=['RED','BLUE'];\n  $('qread').innerHTML='Neighbours: <span class=\"r\">'+qi.r+' red</span>, <span class=\"b\">'+qi.b+' blue</span> → prediction: <span class=\"'+(qi.pred?'b':'r')+'\">'+nm[qi.pred]+'</span><div class=\"help\">k = '+k+', query at ('+q.x.toFixed(2)+', '+q.y.toFixed(2)+')</div>';\n  const R=pastR+(qi.pred===0?1:0),B=pastB+(qi.pred===1?1:0),T=R+B;\n  $('tally').innerHTML='<span class=\"r\">RED: '+R+'</span> &nbsp; <span class=\"b\">BLUE: '+B+'</span> &nbsp; <span class=\"help\">('+T+' training set'+(T>1?'s':'')+')</span>';\n  $('tr').style.width=(100*R/T)+'%';$('tb').style.width=(100*B/T)+'%';\n  const nr=pts.filter(p=>p.c===0).length;\n  $('cnt').innerHTML='<span class=\"r\">'+nr+' red</span>, <span class=\"b\">'+(pts.length-nr)+' blue</span>';\n  $('tra').textContent=(stats.tr*100).toFixed(1)+'%';$('tea').textContent=(stats.te*100).toFixed(1)+'%';\n  $('gcount').textContent='Ghost boundaries shown: '+ghosts.length+' (max 6)';\n  $('kv').textContent=k;\n  window.__state={k,q:{...q},pts:pts.length,red:nr,ghosts:ghosts.length,pastR,pastB,pred:qi.pred,r:qi.r,tr:stats.tr,te:stats.te};\n}\nfunction refresh(){compute();render()}\nfunction resetTally(){pastR=0;pastB=0}\nfunction resample(){\n  const qi=queryInfo();if(qi.pred===0)pastR++;else pastB++;\n  if($('ghost').checked){ghosts.push(segs.slice());while(ghosts.length>6)ghosts.shift()}else ghosts=[];\n  pts=draw(trainG,17,14);refresh();\n}\nfunction sizeCanvas(){\n  const w=cv.clientWidth||W;dpr=window.devicePixelRatio||1;scale=w/W;\n  cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr*H/W);render();\n}\n$('k').addEventListener('input',e=>{k=+e.target.value;ghosts=[];resetTally();refresh()});\n$('resample').addEventListener('click',resample);\n$('clear').addEventListener('click',()=>{ghosts=[];resetTally();render()});\n$('ghost').addEventListener('change',e=>{if(!e.target.checked){ghosts=[];render()}});\ncv.addEventListener('click',e=>{\n  const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,py=(e.clientY-r.top)/r.height*H;\n  let best=-1,bd=8;\n  pts.forEach((p,i)=>{const d=Math.hypot(sx(p.x)-px,sy(p.y)-py);if(d<=bd){bd=d;best=i}});\n  if(best>=0){pts[best].c^=1;refresh()}\n  else{q={x:ux(px),y:uy(py)};resetTally();render()}\n});\nif(window.ResizeObserver)new ResizeObserver(sizeCanvas).observe(cv);\naddEventListener('resize',sizeCanvas);\nmatchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{compute();render()});\nwindow.__api={resample,setK:v=>{$('k').value=v;$('k').dispatchEvent(new Event('input'))},clickAt:(x,y)=>{const r=cv.getBoundingClientRect();cv.dispatchEvent(new MouseEvent('click',{clientX:r.left+sx(x)/W*r.width,clientY:r.top+sy(y)/H*r.height,bubbles:true}))},pts:()=>pts};\ncompute();sizeCanvas();\n})();\n</script></body></html>",
+					"tested": true,
+					"notes": "I built the kNN demo and `run_demo` PASSED with no console, uncaught or network errors. A probe also exercised the main controls. Resampling added ghost boundaries (2 after two resamples) and updated the tally. Setting k to 1 cleared the ghosts and tally and gave 100% training accuracy. Clicking a training point flipped its label, and clicking empty space moved the query star. I didn't visually inspect the canvas.\n\nThe demo shows a 2D kNN classifier on 17 red and 14 blue Gaussian points. The k slider (odd values 1–31) redraws the regions, boundary, query circle and accuracies. \"Resample training data\" with \"Keep ghost boundaries\" lets you watch the boundary move. For a clear contrast, set k=1 and resample several times, then do the same at k=31: the ghost lines scatter widely at k=1 and cluster at k=31. At k=1 the tally flips more often between resamples. Training accuracy is 100% at k=1, but test accuracy is lower.\n\nI added one thing the brief didn't ask for: the readout panel also shows the current training-set red and blue counts, which change when you flip a label."
+				}
+			},
+			"timestamp": 1798312662080
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01NMevQQSyx3cgvUUD3jfFDL",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## k-nearest neighbours (p. 5)\n\nYour prediction was right. If points of the same class sit near each other, the best evidence about a new point is the stored points right beside it, so you ask those points. Option (c) ignores where the new point is and gives every point the same answer. Remember that one; it comes back when we turn $k$ all the way up.\n\n> [!IMPORTANT]\n> **kNN rule.** To label a query point $\\mathbf{x}_q$:\n> 1. Compute the distance from $\\mathbf{x}_q$ to every stored training point.\n> 2. Take the $k$ closest.\n> 3. They vote, and $\\mathbf{x}_q$ gets the majority class.\n\nSome consequences of the rule:\n\n- **\"Training\" is just storing the data.** There is nothing to fit and no $\\mathbf{w}$ to learn. The lecture calls kNN *instance-based* because the stored instances are the model.\n- **All the work happens at prediction time.** Each new query computes distances to all $N$ stored points. With logistic regression it's the other way round: training is expensive and a prediction is one dot product.\n- **\"Closest\" needs a distance measure.** The slide doesn't specify one, and Euclidean $\\sqrt{\\sum_j (\\Delta x_j)^2}$ is the usual default. Your height-vs-income answer applies directly here: kNN's notion of \"nearby\" is only as good as the scaling of the features.\n- **$k$ is chosen by you**, not learned from the data. In two-class problems people usually pick an odd $k$ so the vote can't tie.\n\n### Try it in the demo\n\nThe **kNN: what k does** demo is above. For now, use it only to see the rule:\n- Set the **k** slider to $3$.\n- Click some empty space to move the yellow star (the query).\n- The dashed circle reaches out to the 3rd-nearest point, those 3 neighbours are highlighted, and the readout shows the vote, e.g. \"Neighbours: 2 red, 1 blue → prediction: RED\".\n- The shaded background is this same vote carried out at every location in the plane. That shading is the classifier's regions, and the edge between the colours is its decision boundary.\n\nLeave the other controls for now. Using them comes next."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2478,
+				"cacheRead": 24086,
+				"cacheWrite": 29203,
+				"totalTokens": 55769,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798313565382,
+			"cliContextWindow": 1000000,
+			"durationMs": 25078,
+			"thinkingLevel": "high",
+			"id": "msg_my4thayw_0619af3c"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01NMevQQSyx3cgvUUD3jfFDL",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798313590461,
+			"id": "msg_my4thayw_46726616"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01HHEQCsnLshmZUe29LuGHPm",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "knn-rule",
+						"question": "Stored training points (Euclidean distance):\n\n| point | $(x_1, x_2)$ | class |\n| :--- | :---: | :---: |\n| $P_1$ | $(1,\\ 0)$ | red |\n| $P_2$ | $(0,\\ 2)$ | blue |\n| $P_3$ | $(-2,\\ 0)$ | blue |\n| $P_4$ | $(4,\\ 0)$ | red |\n| $P_5$ | $(3,\\ 3)$ | red |\n| $P_6$ | $(0,\\ -5)$ | red |\n\nWhat does kNN with $k = 3$ predict for the query $\\mathbf{x}_q = (0,\\ 0)$?",
+						"options": [
+							{
+								"label": "Blue",
+								"value": "blue"
+							},
+							{
+								"label": "Red, because the single closest point $P_1$ is red",
+								"value": "red_nearest"
+							},
+							{
+								"label": "Red, because $4$ of the $6$ stored points are red",
+								"value": "red_global"
+							}
+						],
+						"explanation": "The distances from $(0,0)$ are $P_1: 1$, $P_2: 2$, $P_3: 2$, $P_4: 4$, $P_5: \\sqrt{18} \\approx 4.24$, $P_6: 5$. The three closest are $P_1$ (red), $P_2$ (blue) and $P_3$ (blue), so the vote is 2 blue to 1 red and the prediction is **blue**. Using only $P_1$ is $k=1$, which gives red. Counting all six points is $k=6=N$, which gives the overall majority, red. Both of those use a different $k$ from the rule asked for. One query gets three different answers depending on $k$, and that is the next topic.",
+						"correctAnswer": "blue"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798313590463,
+			"cliContextWindow": 1000000,
+			"durationMs": 7,
+			"thinkingLevel": "high",
+			"id": "msg_my4thayw_acd659a3"
 		}
 	],
 	"version": 2,
@@ -2870,6 +3053,30 @@
 					"outputTokens": 0,
 					"cacheReadTokens": 0,
 					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "25048aae-7e77-438d-86d7-1d8dc9cf84b5",
+			"messageId": "msg_my4thayw_0619af3c",
+			"at": "2026-12-26T19:33:10.495Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2478,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 29203,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},

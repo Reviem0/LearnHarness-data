@@ -15939,6 +15939,54 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_my4t62n9_798bae3f",
+			"messageId": "msg_my4t62n9_798bae3f",
+			"at": "2026-12-26T19:24:31.990Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 286,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 61502,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "msg_my4t6fmn_9ad028f9",
+			"messageId": "msg_my4t6fmn_9ad028f9",
+			"at": "2026-12-26T19:24:49.082Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 163,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 58813,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "msg_my4t9adi_423d4701",
+			"messageId": "msg_my4t9adi_423d4701",
+			"at": "2026-12-26T19:27:01.298Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 307,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 58948,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -16969,6 +17017,61 @@
 					"at": "2026-12-26T18:10:53.624Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_35429bbef97f3113a93e258aad42a5f9"
+				}
+			]
+		},
+		{
+			"id": "side_msg_mxpa68lp_17b939e1",
+			"anchor": {
+				"messageId": "msg_mxpa68lp_17b939e1",
+				"partId": "msg_mxpa68lp_17b939e1-t0",
+				"blockIndex": 0,
+				"blockText": "Your prediction had the two terms flipped: $M = 1$ actually has **high bias and low variance**, while $M = 10$ has **low bias and high variance**.\n\nThat reversal is very common because of everyday English: it is tempting to think of overfitting ($M = 10$) as \"being biased toward the training set,\" and to think of big residuals on a straight line ($M = 1$) as \"high variance.\" In learning theory, the two words measure properties of **refitting the model across many different training samples**, not residuals on a single sample.\n\n### The bias–variance decomposition\n\nSuppose the true data-generating process is $y = f(x) + \\varepsilon$, where the noise has zero mean and variance $\\operatorname{Var}(\\varepsilon) = \\sigma^2$. If we repeatedly draw fresh training sets and fit a model $\\hat{f}$ each time, the expected squared error on an unseen point $(x, y)$ splits cleanly into three pieces:\n\n> [!IMPORTANT]\n> $$\\mathbb{E}\\!\\left[(y - \\hat{f}(x))^2\\right] = \\underbrace{\\big(\\mathbb{E}[\\hat{f}(x)] - f(x)\\big)^2}_{\\text{Bias}^2} + \\underbrace{\\mathbb{E}\\!\\left[\\big(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)]\\big)^2\\right]}_{\\text{Variance}} + \\underbrace{\\sigma^2}_{\\text{Irreducible noise}}$$\n\nRead each term directly against the ghost curves in the demo:\n\n1. **Bias ($\\mathbb{E}[\\hat{f}(x)] - f(x)$) — systematic error from model assumptions.**\n   Imagine averaging all the ghost curves together at each $x$. At $M = 1$, every ghost curve is a straight line, so their average is also a straight line — it systematically misses the curved $f(x)$ no matter how many samples you draw. That is **high bias**. At $M = 10$, the polynomial is flexible enough to match the parabola on average, so **bias is low**.\n\n2. **Variance ($\\mathbb{E}[(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)])^2]$) — sensitivity to which training sample you drew.**\n   Look at how far the individual ghost curves spread apart from each other when you click **Resample training data**. At $M = 1$, the ghost lines barely budge — the model is stubborn (**low variance**). At $M = 10$, moving a single noisy point bends the whole curve wildly, so the ghost curves fan out across the plot (**high variance**).\n\n3. **Irreducible noise ($\\sigma^2$).**\n   Even if you knew the exact true function $f(x)$ (zero bias, zero variance), new observations still carry random noise $\\varepsilon$ with variance $\\sigma^2$. No model can beat $\\sigma^2$ on unseen data. (In the demo, $\\sigma = 0.35$, so $\\sigma^2 \\approx 0.123$ — set **Polynomial degree M** to $2$ and you will see **Unseen Test MSE** hover right near that floor.)\n\n### The trade-off\n\n| Model complexity | Bias | Variance | Failure mode |\n| :--- | :--- | :--- | :--- |\n| Too simple (e.g. $M = 1$) | High | Low | Underfitting |\n| Sweet spot (e.g. $M = 2$) | Low | Low | Best generalisation |\n| Too complex (e.g. $M = 10$) | Low | High | Overfitting |\n\nIncreasing complexity drives $\\text{Bias}^2$ down while pushing $\\text{Variance}$ up, so unseen error forms a U-shape with a minimum at the sweet spot.\n\nLet's check that the distinction between bias and variance is now solid on a fresh numerical example."
+			},
+			"open": true,
+			"createdAt": "2026-12-26T19:24:26.385Z",
+			"messages": [
+				{
+					"id": "ask_443764e6618ec6e308e8d98407e68eeb",
+					"role": "user",
+					"text": "what is E?",
+					"at": "2026-12-26T19:24:26.385Z"
+				},
+				{
+					"id": "msg_my4t62n9_798bae3f",
+					"role": "assistant",
+					"text": "$\\mathbb{E}$ means **expectation**: the long-run average over many random draws. In this passage the draws are fresh training sets. So $\\mathbb{E}[\\hat f(x)]$ is the average prediction at $x$ across all the refitted models, which is the \"average of the ghost curves.\" On the left-hand side, $\\mathbb{E}[(y - \\hat f(x))^2]$ also averages over the random noise in the new $y$.",
+					"at": "2026-12-26T19:24:31.990Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_443764e6618ec6e308e8d98407e68eeb"
+				},
+				{
+					"id": "ask_9bd9ecd0403d86147a2fc8e564e72394",
+					"role": "user",
+					"text": "what is f hat?",
+					"at": "2026-12-26T19:24:43.257Z"
+				},
+				{
+					"id": "msg_my4t6fmn_9ad028f9",
+					"role": "assistant",
+					"text": "$\\hat f$ (\"f hat\") is the **fitted model**, the curve you get by training on one particular training set. $f$ without the hat is the **true function** that actually generated the data. The hat marks it as an estimate of $f$. Each new training set gives a different $\\hat f$, so each ghost curve in the demo is one $\\hat f$.",
+					"at": "2026-12-26T19:24:49.082Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_9bd9ecd0403d86147a2fc8e564e72394"
+				},
+				{
+					"id": "ask_3dfa88f2aadc260d2ded1e07bb33eec1",
+					"role": "user",
+					"text": "What do you mean average prediction?",
+					"at": "2026-12-26T19:26:56.416Z"
+				},
+				{
+					"id": "msg_my4t9adi_423d4701",
+					"role": "assistant",
+					"text": "Pick one input, say $x = 2$, and keep it fixed. Each training set gives you a different fitted curve $\\hat f$, and each of those curves predicts some value at $x = 2$. If five training sets gave predictions $1.8, 2.1, 1.9, 2.3, 1.9$, the average prediction is\n\n$$\\mathbb{E}[\\hat f(2)] \\approx \\frac{1.8 + 2.1 + 1.9 + 2.3 + 1.9}{5} = 2.0$$\n\nDo the same at every $x$ and you get the \"average ghost curve.\" Bias asks how far that average curve is from the true $f(x)$. Variance asks how widely the individual predictions ($1.8$, $2.3$, …) spread around it.",
+					"at": "2026-12-26T19:27:01.298Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_3dfa88f2aadc260d2ded1e07bb33eec1"
 				}
 			]
 		}
