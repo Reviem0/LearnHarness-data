@@ -2,7 +2,7 @@
 	"id": "chat_my4r6ffp_e5d66e1a",
 	"title": "Foundational Nonparametric Models",
 	"createdAt": "2026-12-26T18:28:43.813Z",
-	"updatedAt": "2026-12-26T22:16:02.888Z",
+	"updatedAt": "2026-12-26T22:22:12.577Z",
 	"messages": [
 		{
 			"id": "msg_my4r6fjc_5d34ed57",
@@ -5050,6 +5050,408 @@
 			"durationMs": 7,
 			"thinkingLevel": "high",
 			"id": "msg_my4zarev_343e1457"
+		},
+		{
+			"id": "msg_my4zevjw_35d1078e",
+			"role": "toolResult",
+			"toolCallId": "toolu_01DKVn2usRioDR3cEn5QwqB5",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":3,\"C\":2,\"D\":1},\"answers\":[{\"index\":1,\"label\":\"Both double in size, and both boundaries can follow finer detail\",\"letter\":\"A\"}],\"correct\":false,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "You have $D = 50$ features. You double your training data from $N$ to $2N$ points and retrain both logistic regression and kNN (fixed $k$). What happens to each model's **size** and to how much **detail** its decision boundary can express?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Both double in size, and both boundaries can follow finer detail"
+					},
+					{
+						"index": 2,
+						"label": "Logistic regression: grows to about twice as many numbers. kNN: stays the same size, since $k$ is fixed"
+					},
+					{
+						"index": 3,
+						"label": "Both stay the same size, and both boundaries simply become more accurate"
+					},
+					{
+						"index": 4,
+						"label": "Logistic regression: still $51$ numbers and still one flat boundary. kNN: now stores $2N$ points, and its boundary can follow finer detail"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 3,
+					"C": 2,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Both double in size, and both boundaries can follow finer detail",
+						"value": "d",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-26T22:19:14.853Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "Logistic regression's form is fixed in advance: $\\sigma(\\mathbf{w}^T\\mathbf{x}+b)$ with $50$ weights and $1$ bias. More data makes those $51$ numbers better estimated, but the boundary is a flat hyperplane however much data you have. kNN's \"model\" is the stored data itself, so doubling $N$ doubles what it keeps. More points also mean more places where the boundary can bend, so the shapes it can draw grow richer with $N$. Fixing $k$ fixes the size of the vote, not the size of the model. Model size that grows with the data, rather than a fixed form chosen beforehand, is the dividing line on p. 11.",
+				"correct": false,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798323554876
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_0165tBQv14KtyaPUuWbwmR6G",
+					"name": "manimgx_animation",
+					"arguments": {
+						"title": "Two 10% neighbourhoods: 3D vs 10D",
+						"brief": "Silent animation, about 25–30 s. Clean dark or white background, sans-serif labels.\n\nPART 1 (3D, about 15 s):\n1. Draw a wireframe unit cube [0,1]^3 in 3D perspective, axes labelled x1, x2, x3, with ticks at 0 and 1. Title text at the top: \"Evenly spread data in 3 features\".\n2. Fill it with about 300 small grey dots spread uniformly at random (fixed seed).\n3. Grow a translucent ORANGE solid cube of side 0.464 from the corner (0,0,0), so it spans [0, 0.464] on every axis. Label: \"side 0.464 → volume 0.464³ ≈ 0.1 → 10% of points\". The dots inside it turn orange.\n4. Grow a translucent BLUE solid cube of side 0.464 from the opposite corner (1,1,1), so it spans [0.536, 1] on every axis. Label: \"another 10% neighbourhood\". The dots inside it turn blue.\n5. Slowly rotate the camera about 60 degrees so the viewer can see that the two cubes do NOT touch. Highlight the gap along the x1 axis with a small bracket labelled \"gap 0.072\".\n6. Caption: \"3D: two 10% neighbourhoods can just about sit apart (0.464 + 0.464 = 0.928 < 1)\".\n\nPART 2 (one-axis view, about 12 s). Fade out the 3D scene. Draw a horizontal segment from 0 to 1 labelled \"one feature's range\".\n7. Top row, labelled \"3D: side 0.464\". Orange interval [0, 0.464] and blue interval [0.536, 1] with a visible gap between them.\n8. Bottom row, labelled \"10D: side 0.794\". Orange interval [0, 0.794] and blue interval [0.206, 1]. Shade the overlap [0.206, 0.794] purple and label it \"overlap ≥ 0.588 on EVERY feature\". Add a text line: \"0.794 + 0.794 = 1.588 > 1 → they must overlap\".\n9. Final caption: \"10D: any two 10% neighbourhoods always share points. 'Local' no longer means anything.\"\n\nMake sure the interval endpoints are drawn to scale exactly as given."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3731,
+				"cacheRead": 75632,
+				"cacheWrite": 3495,
+				"totalTokens": 82860,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323554952,
+			"cliContextWindow": 400000,
+			"durationMs": 35242,
+			"thinkingLevel": "high",
+			"id": "msg_my4zfn51_5f1f383e"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_0165tBQv14KtyaPUuWbwmR6G",
+			"toolName": "manimgx_animation",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched manimgx_animation — continue your turn. The result will arrive separately."
+				}
+			],
+			"details": {
+				"jobId": "job_my4zfn2e_e52908f8",
+				"dispatched": true
+			},
+			"isError": false,
+			"durationMs": 374,
+			"timestamp": 1798323590579,
+			"id": "msg_my4zfn51_f77c1be6"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Qa6fMRnZTeGhnL6RX7dCjD",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "(The 3D animation didn't go through the first time. I've resubmitted it, and it will show up here when it's ready.)\n\n## Parametric vs. nonparametric (p. 11)\n\nYou chose \"both double in size\". That's wrong for logistic regression, on both counts.\n\n**Size.** Logistic regression's parameter count is fixed by the *form you chose*, not by how much data you have. With $D = 50$ features, $\\mathbf{w}$ has 50 entries and there is 1 bias, so 51 numbers. Training on $2N$ points uses every point to *estimate* those 51 numbers better, but you still end up with 51. You said this yourself in the probe: after training you keep $\\mathbf{w}, b$ and throw the data away. The data's size never enters the model's size.\n\n**Detail.** The boundary $\\mathbf{w}^T\\mathbf{x} + b = 0$ is a flat hyperplane for any value of $\\mathbf{w}$. With a million points it's a better-placed flat hyperplane, but never a curved one. If the true boundary curves, no amount of data makes logistic regression follow it. That's the same \"built-in miss\" as $k = N$, i.e. **bias**.\n\nkNN is different on both counts. Its model *is* the stored data, so $2N$ points means $2N$ stored. More points also give the boundary more places to bend.\n\n> [!IMPORTANT]\n> - **Parametric model:** you fix the form and a set number of parameters **before** seeing the data. Training only fills in their values.\n> - **Nonparametric model:** there is no fixed form. **The model's complexity grows with $N$.**\n\n\"Nonparametric\" doesn't mean \"has no settings\". kNN still has $k$. It means there's no fixed-size set of parameters that the data gets compressed into.\n\n### The pros and cons follow from that (slide p. 11)\n\n| | **Parametric** (e.g. logistic regression) | **Nonparametric** (e.g. kNN) |\n| :--- | :--- | :--- |\n| form | fixed in advance | none: shaped by the data |\n| size | fixed (51 numbers) | grows with $N$ |\n| **pro** | fast and efficient. A few parameters estimated from many points move little between samples (low variance), so it is **less prone to overfitting**, *if the assumed form is right* | **highly flexible, low bias**. It can follow any boundary given enough data |\n| **con** | **high bias / underfitting** *if the assumed form is wrong*. More data doesn't help | **slow** (all the work happens at prediction), **needs lots of data** (the curse of dimensionality), **high variance / overfitting risk** |\n\nEvery entry is something you've already seen:\n- \\\"Wrong form means bias\\\" is the straight line on curved data, and $k = N$.\n- \\\"Flexible but high variance\\\" is $k = 1$ jumping around between resamples.\n- \\\"Needs more data\\\" is your $10^6$ points for 5 features.\n\nSo the choice depends on the situation. A parametric model wins when its assumption roughly holds or data is scarce. A nonparametric model wins when the true pattern is complicated and you have plenty of data in few dimensions."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323590597,
+			"cliContextWindow": 400000,
+			"durationMs": 15,
+			"thinkingLevel": "high",
+			"id": "msg_my4zfn51_a5cb7168"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Qa6fMRnZTeGhnL6RX7dCjD",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798323590613,
+			"id": "msg_my4zfn51_c4dbf331"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_016N5BiRTdQzS3yvmCLvK8ec",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "param-nonparam",
+						"question": "Two classification problems:\n\n- **Problem 1:** $N = 200$ points, $D = 20$ features, and the true class boundary is (close to) a flat hyperplane.\n- **Problem 2:** $N = 500{,}000$ points, $D = 2$ features, and the true class boundary is a tightly winding curve.\n\nFor each problem, which model should you expect to do better on test data: logistic regression or kNN?",
+						"options": [
+							{
+								"label": "Problem 1: logistic regression. Problem 2: kNN",
+								"value": "a"
+							},
+							{
+								"label": "Problem 1: kNN. Problem 2: logistic regression",
+								"value": "b"
+							},
+							{
+								"label": "Logistic regression for both, since a model with fewer parameters overfits less",
+								"value": "c"
+							},
+							{
+								"label": "kNN for both, since a low-bias model can match any boundary",
+								"value": "d"
+							}
+						],
+						"explanation": "**Problem 1:** the hyperplane assumption is right, so logistic regression has almost no bias. It estimates only $21$ numbers from $200$ points, so its variance is low. kNN in $20$ dimensions with $200$ points runs into the curse of dimensionality: its \"neighbours\" aren't local, so its votes are close to noise. **Problem 2:** a flat line can't follow a winding curve, and more data won't change that, so logistic regression has high bias. kNN has $500{,}000$ points in only $2$ dimensions, so neighbourhoods really are local and its boundary can follow the curve. Option (c) ignores bias when the form is wrong. Option (d) ignores the variance and data needs of a nonparametric model in high dimensions.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323590617,
+			"cliContextWindow": 400000,
+			"durationMs": 10,
+			"thinkingLevel": "high",
+			"id": "msg_my4zfn51_08405bc1"
+		},
+		{
+			"id": "msg_my4zickz_4045d50c",
+			"role": "toolResult",
+			"toolCallId": "toolu_016N5BiRTdQzS3yvmCLvK8ec",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":3,\"C\":4,\"D\":2},\"answers\":[{\"index\":1,\"label\":\"Problem 1: logistic regression. Problem 2: kNN\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Two classification problems:\n\n- **Problem 1:** $N = 200$ points, $D = 20$ features, and the true class boundary is (close to) a flat hyperplane.\n- **Problem 2:** $N = 500{,}000$ points, $D = 2$ features, and the true class boundary is a tightly winding curve.\n\nFor each problem, which model should you expect to do better on test data: logistic regression or kNN?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Problem 1: logistic regression. Problem 2: kNN"
+					},
+					{
+						"index": 2,
+						"label": "Logistic regression for both, since a model with fewer parameters overfits less"
+					},
+					{
+						"index": 3,
+						"label": "kNN for both, since a low-bias model can match any boundary"
+					},
+					{
+						"index": 4,
+						"label": "Problem 1: kNN. Problem 2: logistic regression"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 4,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Problem 1: logistic regression. Problem 2: kNN",
+						"value": "a",
+						"index": 1
+					}
+				],
+				"answeredAt": "2026-12-26T22:21:56.898Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "**Problem 1:** the hyperplane assumption is right, so logistic regression has almost no bias. It estimates only $21$ numbers from $200$ points, so its variance is low. kNN in $20$ dimensions with $200$ points runs into the curse of dimensionality: its \"neighbours\" aren't local, so its votes are close to noise. **Problem 2:** a flat line can't follow a winding curve, and more data won't change that, so logistic regression has high bias. kNN has $500{,}000$ points in only $2$ dimensions, so neighbourhoods really are local and its boundary can follow the curve. Option (c) ignores bias when the form is wrong. Option (d) ignores the variance and data needs of a nonparametric model in high dimensions.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798323716915
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01TN92AgLY5UXfUZe6ydfkFT",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. In Problem 1 the assumed form is right and the dimension is high, so the parametric model wins. In Problem 2 the pattern is complicated and the data is plentiful in only 2 dimensions, so the nonparametric model wins.\n\n## Decision trees (pp. 12–13)\n\nA decision tree is still a rule that maps a point to a label, but it gets there differently from kNN. Instead of measuring distances to stored points, it asks the point **a sequence of simple questions**. Each question is about **one feature only** and has the form \"is $x_j \\le t$?\". The answer sends the point down the left or right branch to the next question, until it reaches a **leaf**, and the leaf holds the prediction. The lecture also calls these **CART** (Classification And Regression Trees). In a regression tree the leaf holds a number instead of a class.\n\nThis is the slide's example tree (p. 13):\n\n```mermaid\ngraph TD\n  R{\"x₁ ≤ 3 ?\"} -- no --> A1[\"Class A\"]\n  R -- yes --> Q{\"x₂ ≤ 2 ?\"}\n  Q -- yes --> A2[\"Class A\"]\n  Q -- no --> B[\"Class B\"]\n```\n\nFor example, the point $(5, 4)$ fails $x_1 \\le 3$ and goes straight to **Class A**. The point $(1, 4)$ passes $x_1 \\le 3$, then fails $x_2 \\le 2$, and lands in **Class B**.\n\nEach question splits the space into two parts, so the whole tree carves feature space into regions. Before I draw it, predict the shape of those regions."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1565,
+				"cacheRead": 79127,
+				"cacheWrite": 3974,
+				"totalTokens": 84668,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323716982,
+			"cliContextWindow": 400000,
+			"durationMs": 15577,
+			"thinkingLevel": "high",
+			"id": "msg_my4zioo0_58492db8"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01TN92AgLY5UXfUZe6ydfkFT",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798323732560,
+			"id": "msg_my4zioo0_0f09726d"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01JKdYwojsKduwHGfshbnaMR",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "tree-partition",
+						"question": "Using the tree above, which set of points in the $(x_1, x_2)$ plane gets predicted **Class B**?",
+						"options": [
+							{
+								"label": "The rectangle-shaped region $x_1 \\le 3$ and $x_2 > 2$: left of a vertical line and above a horizontal line",
+								"value": "a"
+							},
+							{
+								"label": "The region above the diagonal line through $(3, 0)$ and $(0, 2)$",
+								"value": "b"
+							},
+							{
+								"label": "The region $x_2 > 2$ across the whole plane, for every value of $x_1$",
+								"value": "c"
+							},
+							{
+								"label": "A circular region of radius about $2$ centred near $(3, 2)$",
+								"value": "d"
+							}
+						],
+						"explanation": "To land in Class B a point must answer **yes** to $x_1 \\le 3$ and **no** to $x_2 \\le 2$. That's two conditions joined by \"and\", each a threshold on a single feature: $x_1 \\le 3$ (left of the vertical line $x_1 = 3$) and $x_2 > 2$ (above the horizontal line $x_2 = 2$). Together they form an axis-aligned box, open at the top-left. Option (c) forgets that the $x_2$ question is only asked of points that already passed $x_1 \\le 3$. Points with $x_1 > 3$ go straight to Class A whatever their $x_2$ is. A diagonal line (b) would need a question involving both features at once, such as $x_1 + 1.5x_2 \\le 3$, and a tree question never combines features.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323732565,
+			"cliContextWindow": 400000,
+			"durationMs": 9,
+			"thinkingLevel": "high",
+			"id": "msg_my4zioo0_70d41776"
 		}
 	],
 	"version": 2,
@@ -5696,6 +6098,62 @@
 					"outputTokens": 3254,
 					"cacheReadTokens": 24086,
 					"cacheWriteTokens": 51546,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "791a9ff3-1bdb-49ca-9ecb-55d6447caa4a",
+			"messageId": "msg_my4zfn51_5f1f383e",
+			"at": "2026-12-26T22:19:50.706Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3731,
+					"cacheReadTokens": 75632,
+					"cacheWriteTokens": 3495,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "6b3ba98a-ac4d-4ca1-9067-5c037daef2b7",
+			"messageId": "msg_my4zioo0_58492db8",
+			"at": "2026-12-26T22:22:12.632Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1565,
+					"cacheReadTokens": 79127,
+					"cacheWriteTokens": 3974,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
