@@ -2,7 +2,7 @@
 	"id": "chat_my4r6ffp_e5d66e1a",
 	"title": "Foundational Nonparametric Models",
 	"createdAt": "2026-12-26T18:28:43.813Z",
-	"updatedAt": "2026-12-26T20:38:33.570Z",
+	"updatedAt": "2026-12-26T21:32:41.231Z",
 	"messages": [
 		{
 			"id": "msg_my4r6fjc_5d34ed57",
@@ -4178,6 +4178,286 @@
 			"durationMs": 5503,
 			"thinkingLevel": "high",
 			"id": "msg_my4vte1t_4f1614f6"
+		},
+		{
+			"id": "msg_my4xq33n_3ce48548",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Kd8u1gQBry4CheKhaePpB6",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"dontKnow\":true,\"optionOrder\":{\"A\":1,\"B\":2,\"C\":3,\"D\":4},\"thinking\":\"I don't understand the question\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Data is spread uniformly over the unit square $[0,1]^2$. You want a square neighbourhood around the query that contains $10\\%$ of the data. What side length $s$ must it have, as a fraction of each feature's range?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$s \\approx 0.316$, about $32\\%$ of each feature's range"
+					},
+					{
+						"index": 2,
+						"label": "$s = 0.1$, the same $10\\%$ as in 1D"
+					},
+					{
+						"index": 3,
+						"label": "$s = 0.05$, half of the 1D value, because the $10\\%$ is split between two features"
+					},
+					{
+						"index": 4,
+						"label": "$s = 0.2$, twice the 1D value, because there are two features"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 3,
+					"D": 4
+				},
+				"dontKnow": true,
+				"answers": [],
+				"thinking": "I don't understand the question",
+				"answeredAt": "2026-12-26T21:31:58.558Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "With uniform data, the fraction of the data inside a region equals the region's share of the volume (here, area). A square of side $s$ has area $s^2$, so we need $s^2 = 0.1$, which gives $s = \\sqrt{0.1} \\approx 0.316$. A side of $0.1$ (b) only gives an area of $0.01$, which holds 1% of the data. Halving (c) or doubling (d) the side treats area as if it grew linearly with $s$, but it grows as $s^2$.",
+				"correct": false
+			},
+			"isError": false,
+			"timestamp": 1798320718643
+		},
+		{
+			"id": "steer_job_my4vt38e_2426f431",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "The demo \"Bias and variance: kNN over many resamples\" is built, headlessly tested, and rendered in the lesson. Builder notes: The demo passed `run_demo` with no console, uncaught or network errors. I ran the one-sample view, the averaged view, the k slider (k=1 to k=15), New sample and Sweep all k, and checked the numbers. I did not check the visuals, such as the labels, the dark-mode colours and the chart layout.\n\n- **What it shows:** the true boundary is the dashed green \"truth\" curve. You can switch between one trained kNN model and 40 retrained ones. Variance, bias and test error are shown as percentages, and a sweep chart over k has the best k marked. The same 40 resamples are reused as k changes, so changes in the readouts come from k alone. \"Draw 40 new resamples\" redraws them.\n- **Sweep results (40 resamples each):**\n\n| k | Variance | Bias | Test error |\n|---|---|---|---|\n| 1 | 58% | 3% | 28.5% |\n| 5 | 32% | 6% | 23.8% (the minimum) |\n| 59 | 97% | 50% | 48% |\n\n- **Mismatch with the brief:** variance falls from k=1 to about k=9, as expected, but it then rises again at large k, reaching 97% at k=59. At that size each model is close to \"the majority class of its own 60-point sample\". The two classes are balanced, so that majority flips from sample to sample. The demo adds a note under the chart saying this. It is worth pointing out to students.\n- **Other differences:** the test-error floor is about 15% (the demo shows the measured value). In dark mode the page and chart follow the colour scheme, but the plot canvas stays white so that white keeps meaning \"models disagree\"..\nTeach with it — reference its controls by name and point the learner at what to try.",
+			"display": true,
+			"details": {
+				"jobId": "job_my4vt38e_2426f431",
+				"kind": "demo",
+				"toolCallId": "toolu_016KfyFyvuMUQuExRPJE7onj",
+				"result": {
+					"title": "Bias and variance: kNN over many resamples",
+					"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Bias vs variance: retrain kNN many times</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--muted:#555d68;--panel:#f5f7fa;--border:#d0d7de;--accent:#0b62d6}\n@media(prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#eceff3;--muted:#b0b8c3;--panel:#1d2229;--border:#3a424d;--accent:#6aa9ff}}\n*{box-sizing:border-box}\nbody{margin:0;padding:14px 16px 20px;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;line-height:1.35}\nh1{font-size:1.35rem;margin:0 0 4px}\n.help{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:900px}\n.wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}\n.left{flex:1 1 380px;min-width:300px;max-width:540px}\n.right{flex:1 1 300px;min-width:280px;max-width:420px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}\ncanvas{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:4px}\nfieldset{border:1px solid var(--border);border-radius:8px;margin:0 0 10px;padding:6px 10px}\nlegend{font-size:.8rem;color:var(--muted);padding:0 4px}\nlabel.radio{display:block;padding:2px 0;cursor:pointer}\n.krow{display:flex;align-items:center;gap:10px}\n.krow input{flex:1}\n.kval{font-weight:700;min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}\nbutton{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0 6px 6px 0}\nbutton:hover:not(:disabled){border-color:var(--accent)}\nbutton:disabled{opacity:.45;cursor:default}\n.status{font-size:.85rem;color:var(--accent);min-height:1.2em;font-weight:600}\n.card{border-top:1px solid var(--border);padding:8px 0 4px}\n.card .t{font-size:.88rem;font-weight:600}\n.card .v{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}\n.card .c{font-size:.82rem;color:var(--muted)}\n.sw{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}\n.leg{font-size:.82rem;margin-top:6px}\n.leg div{margin:2px 0}\n.chartbox{margin-top:16px;max-width:900px}\n.chartbox h2{font-size:1.05rem;margin:0 0 4px}\ntable{border-collapse:collapse;font-size:.8rem;margin-top:6px;font-variant-numeric:tabular-nums}\ntd,th{border:1px solid var(--border);padding:2px 7px;text-align:right}\n.note{font-size:.82rem;color:var(--muted)}\n</style></head>\n<body>\n<h1>Bias vs variance: retrain kNN many times</h1>\n<p class=\"help\">Each model is trained on a different random sample of 60 points from the same source. Variance: do the models agree with each other? Bias: is their average on the truth?</p>\n<div class=\"wrap\">\n  <div class=\"left\"><canvas id=\"cv\" width=\"520\" height=\"520\" aria-label=\"Feature space with kNN decision regions\"></canvas></div>\n  <div class=\"right\">\n    <fieldset><legend>View</legend>\n      <label class=\"radio\"><input type=\"radio\" name=\"view\" value=\"1\" checked> One sample</label>\n      <label class=\"radio\"><input type=\"radio\" name=\"view\" value=\"2\"> Average over 40 resamples</label>\n    </fieldset>\n    <div class=\"krow\"><label for=\"k\">k (neighbours)</label><input type=\"range\" id=\"k\" min=\"0\" max=\"29\" step=\"1\" value=\"0\"><span class=\"kval\" id=\"kval\">k = 1</span></div>\n    <div style=\"margin-top:8px\">\n      <button id=\"newS\">New sample</button><button id=\"newR\" disabled>Draw 40 new resamples</button><button id=\"sweep\">Sweep all k</button>\n    </div>\n    <div class=\"status\" id=\"status\"></div>\n    <div id=\"readouts\">\n      <div class=\"card\"><div class=\"t\">Variance = how much the 40 models disagree with EACH OTHER</div><div class=\"v\" id=\"rVar\">—</div><div class=\"c\">compares models with each other — needs no truth</div></div>\n      <div class=\"card\"><div class=\"t\">Bias = how wrong the AVERAGE model is</div><div class=\"v\" id=\"rBias\">—</div><div class=\"c\">compares the average model with the truth</div></div>\n      <div class=\"card\"><div class=\"t\">Test error (mean of the 40 models, 2000 held-out points)</div><div class=\"v\" id=\"rTest\">—</div><div class=\"c\" id=\"rFloor\">Floor: label noise means even the truth curve gets ~15% wrong.</div></div>\n      <div class=\"c note\" id=\"rNote\" style=\"margin-top:6px\">Switch to “Average over 40 resamples” to fill these in.</div>\n    </div>\n    <div class=\"leg\" id=\"legend\"></div>\n  </div>\n</div>\n<div class=\"chartbox\">\n  <h2>Sweep over k <span class=\"status\" id=\"swStatus\" style=\"margin-left:8px\"></span></h2>\n  <canvas id=\"ch\" width=\"860\" height=\"320\" aria-label=\"Variance, bias and test error versus k\"></canvas>\n  <div id=\"swTable\"></div>\n  <div class=\"note\" id=\"swNote\">Press “Sweep all k” to compute variance, bias and test error for k = 1…59 (40 resamples each, 50×50 grid).</div>\n</div>\n<script>\n\"use strict\";\nconst N=60,R=40,NOISE=0.15,G=80,GS=50,SZ=520,NT=2000;\nconst KS=[1,3,5,9,15,21,29,39,49,59];\nconst kIdx=new Int8Array(61).fill(-1);KS.forEach((k,i)=>kIdx[k]=i);\nfunction mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}\nconst rng=mulberry32(20240607);\nconst truthY=x=>1.5*Math.sin(1.3*x);\nconst trueClass=(x,y)=>y>truthY(x)?1:0; // 1 = RED\nfunction makeSample(r){const X=new Float64Array(2*N),Y=new Uint8Array(N);\n  for(let i=0;i<N;i++){const x=r()*6-3,y=r()*6-3;let c=trueClass(x,y);if(r()<NOISE)c^=1;X[2*i]=x;X[2*i+1]=y;Y[i]=c;}\n  return{X,Y};}\n// fixed held-out test set (own seed, noisy labels)\nconst TX=new Float64Array(2*NT),TY=new Uint8Array(NT);let floorErr=0;\n(function(){const r=mulberry32(987654321);let wrong=0;for(let i=0;i<NT;i++){const x=r()*6-3,y=r()*6-3;let c=trueClass(x,y);if(r()<NOISE)c^=1;TX[2*i]=x;TX[2*i+1]=y;TY[i]=c;if(trueClass(x,y)!==c)wrong++;}floorErr=wrong/NT*100;})();\nconst keys=new Float64Array(N),lab=new Uint8Array(N);\nfunction sortLabels(px,py,S){const X=S.X;for(let i=0;i<N;i++){const dx=X[2*i]-px,dy=X[2*i+1]-py;keys[i]=Math.floor((dx*dx+dy*dy)*1e6)*64+i;}\n  keys.sort();for(let i=0;i<N;i++)lab[i]=S.Y[keys[i]%64];}\nfunction redCount(px,py,S,k){sortLabels(px,py,S);let s=0;for(let i=0;i<k;i++)s+=lab[i];return s;}\nconst cx=(n,i)=>-3+(i+0.5)*6/n, cy=(n,j)=>3-(j+0.5)*6/n;\nfunction truthGrid(n){const a=new Uint8Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++)a[j*n+i]=trueClass(cx(n,i),cy(n,j));return a;}\nconst TG80=truthGrid(G),TG50=truthGrid(GS);\n\n/* ---------- state ---------- */\nconst $=id=>document.getElementById(id);\nlet view=1,k=1,sample1=makeSample(rng),single=null,samples=null,avg=null,avgToken=0,debT=null,sweepRes=null,sweepRunning=false;\nfunction ensureSamples(){if(!samples){samples=[];for(let m=0;m<R;m++)samples.push(makeSample(rng));}}\nfunction computeSingle(){const f=new Float32Array(G*G);for(let j=0;j<G;j++)for(let i=0;i<G;i++){f[j*G+i]=redCount(cx(G,i),cy(G,j),sample1,k)/k-0.5;}\n  single=f;\n  let err=0;for(let q=0;q<NT;q++){const p=redCount(TX[2*q],TX[2*q+1],sample1,k)*2>k?1:0;if(p!==TY[q])err++;}\n  single.test=err/NT*100;}\n\n/* ---------- marching squares (level 0, inside = v>0), returns flat segment list in canvas px ---------- */\nfunction contour(f,n){const m=n+2,s=SZ/n,segs=[];\n  const val=(a,b)=>f[Math.min(n-1,Math.max(0,a-1))*n+Math.min(n-1,Math.max(0,b-1))];\n  const pos=j=>(j===0?0:j===m-1?n:j-0.5)*s;\n  for(let a=0;a<m-1;a++)for(let b=0;b<m-1;b++){\n    const vtl=val(a,b),vtr=val(a,b+1),vbr=val(a+1,b+1),vbl=val(a+1,b);\n    const itl=vtl>0,itr=vtr>0,ibr=vbr>0,ibl=vbl>0;\n    if(itl===itr&&itr===ibr&&ibr===ibl)continue;\n    const x0=pos(b),x1=pos(b+1),y0=pos(a),y1=pos(a+1);\n    const T=itl!==itr?[x0+(x1-x0)*vtl/(vtl-vtr),y0]:null;\n    const Rr=itr!==ibr?[x1,y0+(y1-y0)*vtr/(vtr-vbr)]:null;\n    const B=ibl!==ibr?[x0+(x1-x0)*vbl/(vbl-vbr),y1]:null;\n    const L=itl!==ibl?[x0,y0+(y1-y0)*vtl/(vtl-vbl)]:null;\n    const pts=[T,Rr,B,L].filter(Boolean);\n    const add=(p,q)=>segs.push(p[0],p[1],q[0],q[1]);\n    if(pts.length===2)add(pts[0],pts[1]);\n    else if(pts.length===4){const cin=(vtl+vtr+vbr+vbl)/4>0;\n      if(itl){ if(cin){add(T,Rr);add(B,L);}else{add(T,L);add(B,Rr);} }\n      else { if(cin){add(T,L);add(B,Rr);}else{add(T,Rr);add(B,L);} } }\n  }\n  return segs;}\n\n/* ---------- theme ---------- */\nfunction css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}\n\n/* ---------- main canvas drawing ---------- */\nconst cv=$('cv'),ctx=cv.getContext('2d');\nconst dpr=Math.min(window.devicePixelRatio||1,2);cv.width=SZ*dpr;cv.height=SZ*dpr;\nconst px=x=>(x+3)/6*SZ,py=y=>(3-y)/6*SZ;\nconst off=document.createElement('canvas');\nfunction paintCells(n,colorFn){off.width=n;off.height=n;const o=off.getContext('2d'),im=o.createImageData(n,n);\n  for(let c=0;c<n*n;c++){const col=colorFn(c);im.data[4*c]=col[0];im.data[4*c+1]=col[1];im.data[4*c+2]=col[2];im.data[4*c+3]=255;}\n  o.putImageData(im,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,SZ,SZ);}\nfunction halo(text,x,y,color,align){ctx.font='bold 14px system-ui,sans-serif';ctx.textAlign=align||'left';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineJoin='round';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y);}\nfunction strokeSegs(segs,color,w,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();for(let i=0;i<segs.length;i+=4){ctx.moveTo(segs[i],segs[i+1]);ctx.lineTo(segs[i+2],segs[i+3]);}ctx.stroke();ctx.restore();}\nfunction drawTruth(){ctx.save();ctx.strokeStyle='#2ca02c';ctx.lineWidth=3.5;ctx.setLineDash([11,6]);ctx.lineCap='butt';ctx.beginPath();\n  for(let i=0;i<=240;i++){const x=-3+6*i/240;const X=px(x),Y=py(truthY(x));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.restore();\n  halo('truth',px(1.05),py(truthY(1.05))-12,'#157a15','center');}\nfunction draw(){\n  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,SZ,SZ);\n  if(view===1){\n    if(!single)computeSingle();\n    ctx.save();ctx.globalAlpha=1;\n    paintCells(G,c=>single[c]>0?[255-(255-214)*.2,255-(255-39)*.2,255-(255-40)*.2]:[255-(255-31)*.2,255-(255-119)*.2,255-(255-180)*.2]);\n    ctx.restore();\n    strokeSegs(contour(single,G),'#222',2.4);\n    drawTruth();\n    const X=sample1.X,Y=sample1.Y;ctx.lineWidth=1.2;ctx.strokeStyle='#222';\n    for(let i=0;i<N;i++){ctx.beginPath();ctx.arc(px(X[2*i]),py(X[2*i+1]),5,0,6.2832);ctx.fillStyle=Y[i]?'#d62728':'#1f77b4';ctx.fill();ctx.stroke();}\n    halo('kNN boundary (k = '+k+')',8,SZ-10,'#222','left');\n  } else {\n    if(avg){\n      const p=avg.p;\n      paintCells(G,c=>{const v=p[c];if(v<=0.5){const t=v/0.5;return[31+(255-31)*t,119+(255-119)*t,180+(255-180)*t];}const t=(v-0.5)/0.5;return[255+(214-255)*t,255+(39-255)*t,255+(40-255)*t];});\n      for(const g of avg.ghosts)strokeSegs(g,'#777',1,0.45);\n      strokeSegs(avg.segs,'#000',4.5);\n      drawTruth();\n      if(avg.segs.length){let best=1e18,bx=0,by=0;const tx=SZ*0.22,ty=SZ*0.62;\n        for(let i=0;i<avg.segs.length;i+=4){const mx=(avg.segs[i]+avg.segs[i+2])/2,my=(avg.segs[i+1]+avg.segs[i+3])/2,d=(mx-tx)**2+(my-ty)**2;if(d<best){best=d;bx=mx;by=my;}}\n        halo('average model',Math.min(Math.max(bx,70),SZ-70),Math.min(by+22,SZ-8),'#000','center');}\n      else halo('average model: no boundary (one class everywhere)',SZ/2,SZ-10,'#000','center');\n    } else {\n      ctx.fillStyle='#f3f3f3';ctx.fillRect(0,0,SZ,SZ);drawTruth();halo('computing…',SZ/2,SZ/2,'#333','center');\n    }\n  }\n  ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.strokeRect(.5,.5,SZ-1,SZ-1);\n}\n\n/* ---------- averaged view (chunked) ---------- */\nfunction setStatus(t){$('status').textContent=t;}\nfunction startAvg(){\n  ensureSamples();const my=++avgToken,kk=k;\n  setStatus('computing… 0/'+R);\n  const cnt=new Uint8Array(G*G),ghosts=[];let te=0,m=0;\n  (function step(){\n    if(my!==avgToken)return;\n    const end=Math.min(m+4,R);\n    for(;m<end;m++){const S=samples[m];const g=m<8?new Float32Array(G*G):null;\n      for(let j=0;j<G;j++)for(let i=0;i<G;i++){const c=j*G+i;const v=redCount(cx(G,i),cy(G,j),S,kk)*2>kk?1:0;if(v)cnt[c]++;if(g)g[c]=v-0.5;}\n      if(g)ghosts.push(contour(g,G));\n      for(let q=0;q<NT;q++){const pr=redCount(TX[2*q],TX[2*q+1],S,kk)*2>kk?1:0;if(pr!==TY[q])te++;}\n    }\n    setStatus('computing… '+m+'/'+R);\n    if(m<R){setTimeout(step,0);return;}\n    const p=new Float32Array(G*G),f=new Float32Array(G*G);let vs=0,bs=0;\n    for(let c=0;c<G*G;c++){const pp=cnt[c]/R;p[c]=pp;f[c]=pp-0.5;vs+=4*pp*(1-pp);if((pp>0.5?1:0)!==TG80[c])bs++;}\n    avg={k:kk,p,ghosts,segs:contour(f,G),variance:vs/(G*G)*100,bias:bs/(G*G)*100,test:te/(R*NT)*100};\n    setStatus('');updateReadouts();if(view===2)draw();\n  })();\n}\nfunction updateReadouts(){\n  if(avg){$('rVar').textContent=avg.variance.toFixed(1)+'%';$('rBias').textContent=avg.bias.toFixed(1)+'%';$('rTest').textContent=avg.test.toFixed(1)+'%';\n    $('rNote').textContent='Values for k = '+avg.k+', averaged over 40 resamples (80×80 grid).';}\n  else{$('rVar').textContent=$('rBias').textContent=$('rTest').textContent='—';$('rNote').textContent='Switch to “Average over 40 resamples” to fill these in.';}\n  $('rFloor').textContent='Floor: label noise means even the truth curve gets ~15% wrong (here '+floorErr.toFixed(1)+'% on the test set).';\n}\nfunction updateLegend(){\n  const l=$('legend');\n  l.innerHTML='<div><span class=\"sw\" style=\"border-color:#2ca02c;border-top-style:dashed\"></span>truth (true boundary)</div>'+\n  (view===1?'<div><span class=\"sw\" style=\"border-color:#222\"></span>kNN decision boundary of this one model</div><div class=\"note\">Points: red / blue = training labels (some are flipped by noise). Test error of this single model: <b>'+(single?single.test.toFixed(1):'–')+'%</b></div>':\n  '<div><span class=\"sw\" style=\"border-color:#000;border-top-width:5px\"></span>average model (p = 0.5 contour)</div><div><span class=\"sw\" style=\"border-color:#888;border-top-width:1px\"></span>ghosts: first 8 individual models</div><div class=\"note\">Background: blue (all 40 say BLUE) → <b>white (models disagree)</b> → red (all say RED).</div>');\n}\n\n/* ---------- controls ---------- */\nfunction setK(){k=2*(+$('k').value)+1;$('kval').textContent='k = '+k;}\n$('k').addEventListener('input',()=>{setK();\n  if(view===1){computeSingle();updateLegend();draw();}\n  else{clearTimeout(debT);debT=setTimeout(()=>{startAvg();},150);}\n  if(sweepRes)drawChart();});\ndocument.querySelectorAll('input[name=view]').forEach(r=>r.addEventListener('change',()=>{\n  view=+document.querySelector('input[name=view]:checked').value;\n  $('newS').disabled=view!==1;$('newR').disabled=view!==2;\n  clearTimeout(debT);\n  if(view===2){if(!avg||avg.k!==k)startAvg();}else{avgToken++;setStatus('');computeSingle();}\n  updateLegend();draw();}));\n$('newS').addEventListener('click',()=>{sample1=makeSample(rng);computeSingle();updateLegend();draw();});\n$('newR').addEventListener('click',()=>{samples=null;ensureSamples();avg=null;updateReadouts();draw();startAvg();});\n\n/* ---------- sweep ---------- */\nfunction sweepInit(){ensureSamples();return{m:0,cnt:KS.map(()=>new Uint16Array(GS*GS)),te:new Float64Array(KS.length)};}\nfunction sweepModel(st){const S=samples[st.m++],kmax=KS[KS.length-1];\n  for(let j=0;j<GS;j++)for(let i=0;i<GS;i++){sortLabels(cx(GS,i),cy(GS,j),S);let s=0;\n    for(let t=0;t<kmax;t++){s+=lab[t];const ki=kIdx[t+1];if(ki>=0&&s*2>t+1)st.cnt[ki][j*GS+i]++;}}\n  for(let q=0;q<NT;q++){sortLabels(TX[2*q],TX[2*q+1],S);let s=0;\n    for(let t=0;t<kmax;t++){s+=lab[t];const ki=kIdx[t+1];if(ki>=0){const pr=s*2>t+1?1:0;if(pr!==TY[q])st.te[ki]++;}}}}\nfunction sweepFinish(st){const out={ks:KS.slice(),v:[],b:[],t:[]};\n  for(let ki=0;ki<KS.length;ki++){let vs=0,bs=0;const c=st.cnt[ki];\n    for(let i=0;i<GS*GS;i++){const p=c[i]/R;vs+=4*p*(1-p);if((p>0.5?1:0)!==TG50[i])bs++;}\n    out.v.push(vs/(GS*GS)*100);out.b.push(bs/(GS*GS)*100);out.t.push(st.te[ki]/(R*NT)*100);}\n  return out;}\nwindow.__sweepSync=()=>{const st=sweepInit();while(st.m<R)sweepModel(st);return sweepFinish(st);};\n$('sweep').addEventListener('click',()=>{\n  if(sweepRunning)return;sweepRunning=true;$('sweep').disabled=true;\n  const st=sweepInit();$('swStatus').textContent='computing… 0/'+R;\n  (function step(){\n    const end=Math.min(st.m+1,R);while(st.m<end)sweepModel(st);\n    $('swStatus').textContent='computing… '+st.m+'/'+R;\n    if(st.m<R){setTimeout(step,0);return;}\n    sweepRes=sweepFinish(st);sweepRunning=false;$('sweep').disabled=false;$('swStatus').textContent='';\n    drawChart();buildTable();\n  })();\n});\nfunction buildTable(){const r=sweepRes;let h='<table><tr><th>k</th>'+r.ks.map(k=>'<th>'+k+'</th>').join('')+'</tr>';\n  h+='<tr><th>Variance %</th>'+r.v.map(x=>'<td>'+x.toFixed(1)+'</td>').join('')+'</tr>';\n  h+='<tr><th>Bias %</th>'+r.b.map(x=>'<td>'+x.toFixed(1)+'</td>').join('')+'</tr>';\n  h+='<tr><th>Test error %</th>'+r.t.map(x=>'<td>'+x.toFixed(1)+'</td>').join('')+'</tr></table>';\n  $('swTable').innerHTML=h;\n  const bi=r.t.indexOf(Math.min(...r.t));\n  $('swNote').textContent='Best k (lowest test error) = '+r.ks[bi]+' at '+r.t[bi].toFixed(1)+'%. Test error cannot go below the ~'+floorErr.toFixed(0)+'% label-noise floor.'+\n   (r.v[r.v.length-1]>Math.min(...r.v)+5?' Note: at very large k each model is nearly “the majority class of its own sample”, which flips from sample to sample, so variance can creep back up even though the models are all very simple.':'');}\nconst ch=$('ch'),cc=ch.getContext('2d');\nfunction sizeChart(){const w=Math.max(300,Math.min(900,ch.parentElement.clientWidth)),h=w<520?280:320,d=Math.min(window.devicePixelRatio||1,2);\n  ch.width=w*d;ch.height=h*d;ch.style.width=w+'px';ch.style.height=h+'px';cc.setTransform(d,0,0,d,0,0);ch._w=w;ch._h=h;}\nfunction drawChart(){\n  if(!ch._w)sizeChart();const W=ch._w,H=ch._h,fg=css('--fg'),mu=css('--muted'),bd=css('--border');\n  cc.clearRect(0,0,W,H);cc.fillStyle=css('--bg');cc.fillRect(0,0,W,H);\n  const L=48,Rm=14,T=26,B=40,pw=W-L-Rm,ph=H-T-B;\n  const r=sweepRes;let ymax=60;\n  if(r){const mx=Math.max(...r.v,...r.b,...r.t);ymax=Math.max(50,Math.ceil((mx+2)/10)*10);}\n  const X=kk=>L+(kk-1)/58*pw,Y=v=>T+ph*(1-v/ymax);\n  cc.font='12px system-ui,sans-serif';cc.lineWidth=1;\n  for(let v=0;v<=ymax;v+=10){cc.strokeStyle=bd;cc.beginPath();cc.moveTo(L,Y(v));cc.lineTo(L+pw,Y(v));cc.stroke();cc.fillStyle=mu;cc.textAlign='right';cc.fillText(v+'%',L-6,Y(v)+4);}\n  cc.textAlign='center';for(const kk of KS){cc.fillStyle=mu;cc.fillText(kk,X(kk),T+ph+16);cc.strokeStyle=bd;cc.beginPath();cc.moveTo(X(kk),T+ph);cc.lineTo(X(kk),T+ph+4);cc.stroke();}\n  cc.fillStyle=fg;cc.fillText('k (number of neighbours)',L+pw/2,H-6);\n  cc.save();cc.translate(12,T+ph/2);cc.rotate(-Math.PI/2);cc.fillText('%',0,0);cc.restore();\n  // current k marker\n  cc.save();cc.setLineDash([3,3]);cc.strokeStyle=mu;cc.beginPath();cc.moveTo(X(k),T);cc.lineTo(X(k),T+ph);cc.stroke();cc.restore();\n  cc.fillStyle=mu;cc.textAlign='center';cc.fillText('current k',Math.min(Math.max(X(k),L+30),L+pw-30),T-8);\n  const col={v:'#ff7f0e',b:'#9467bd',t:fg};\n  if(!r){cc.fillStyle=mu;cc.textAlign='center';cc.font='14px system-ui,sans-serif';cc.fillText('Press “Sweep all k” to fill this chart',L+pw/2,T+ph/2);}\n  else{\n    const line=(arr,c,w)=>{cc.strokeStyle=c;cc.lineWidth=w;cc.lineJoin='round';cc.beginPath();r.ks.forEach((kk,i)=>i?cc.lineTo(X(kk),Y(arr[i])):cc.moveTo(X(kk),Y(arr[i])));cc.stroke();cc.fillStyle=c;r.ks.forEach((kk,i)=>{cc.beginPath();cc.arc(X(kk),Y(arr[i]),w>2?3.5:2.5,0,6.2832);cc.fill();});};\n    line(r.v,col.v,2);line(r.b,col.b,2);line(r.t,col.t,4);\n    const bi=r.t.indexOf(Math.min(...r.t)),bx=X(r.ks[bi]),by=Y(r.t[bi]);\n    cc.strokeStyle='#d62728';cc.lineWidth=2.5;cc.beginPath();cc.arc(bx,by,8,0,6.2832);cc.stroke();\n    cc.fillStyle='#d62728';cc.beginPath();cc.arc(bx,by,3.5,0,6.2832);cc.fill();\n    cc.font='bold 13px system-ui,sans-serif';cc.textAlign='center';cc.fillText('best k = '+r.ks[bi],Math.min(Math.max(bx,L+40),L+pw-40),by+26);\n  }\n  // legend\n  cc.font='12px system-ui,sans-serif';cc.textAlign='left';let lx=L+8;\n  [['Variance','#ff7f0e',2],['Bias','#9467bd',2],['Test error',fg,4]].forEach(([n,c,w])=>{cc.strokeStyle=c;cc.lineWidth=w;cc.beginPath();cc.moveTo(lx,T+10);cc.lineTo(lx+22,T+10);cc.stroke();cc.fillStyle=fg;cc.fillText(n,lx+27,T+14);lx+=27+cc.measureText(n).width+16;});\n}\nwindow.addEventListener('resize',()=>{sizeChart();drawChart();});\nif(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawChart();});\n\n/* ---------- init ---------- */\nsetK();computeSingle();updateReadouts();updateLegend();draw();sizeChart();drawChart();\nwindow.__state=()=>({view,k,avg:avg&&{k:avg.k,v:avg.variance,b:avg.bias,t:avg.test},sweepRes});\nwindow.__setK=(kk)=>{$('k').value=(kk-1)/2;$('k').dispatchEvent(new Event('input'));};\n</script>\n</body></html>\n",
+					"tested": true,
+					"notes": "The demo passed `run_demo` with no console, uncaught or network errors. I ran the one-sample view, the averaged view, the k slider (k=1 to k=15), New sample and Sweep all k, and checked the numbers. I did not check the visuals, such as the labels, the dark-mode colours and the chart layout.\n\n- **What it shows:** the true boundary is the dashed green \"truth\" curve. You can switch between one trained kNN model and 40 retrained ones. Variance, bias and test error are shown as percentages, and a sweep chart over k has the best k marked. The same 40 resamples are reused as k changes, so changes in the readouts come from k alone. \"Draw 40 new resamples\" redraws them.\n- **Sweep results (40 resamples each):**\n\n| k | Variance | Bias | Test error |\n|---|---|---|---|\n| 1 | 58% | 3% | 28.5% |\n| 5 | 32% | 6% | 23.8% (the minimum) |\n| 59 | 97% | 50% | 48% |\n\n- **Mismatch with the brief:** variance falls from k=1 to about k=9, as expected, but it then rises again at large k, reaching 97% at k=59. At that size each model is close to \"the majority class of its own 60-point sample\". The two classes are balanced, so that majority flips from sample to sample. The demo adds a note under the chart saying this. It is worth pointing out to students.\n- **Other differences:** the test-error floor is about 15% (the demo shows the measured value). In dark mode the page and chart follow the colour scheme, but the plot canvas stays white so that white keeps meaning \"models disagree\"."
+				}
+			},
+			"timestamp": 1798317681999
+		},
+		{
+			"id": "exchange_side_msg_my4vte1t_784a172e_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4vte1t_784a172e\n\nLearner:\nwhat is a unit cube?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4vte1t_784a172e",
+				"updates": [
+					{
+						"id": "ask_314013f0b34dbef7ef6bb70cea8582f1",
+						"role": "user",
+						"text": "what is a unit cube?",
+						"at": "2026-12-26T21:29:56.205Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798320596205
+		},
+		{
+			"id": "exchange_side_msg_my4vte1t_784a172e_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4vte1t_784a172e\n\nHelper:\nA **unit cube** $[0,1]^d$ is the set of points whose $d$ coordinates each lie between $0$ and $1$. Every side has length $1$.\n\n- In 1D it's the line segment $[0,1]$.\n- In 2D it's the unit square $[0,1]^2$, which is the one in this question.\n- In 3D it's an ordinary cube with sides of length $1$.\n- Above 3D you can't picture it, but the definition is the same.\n\nHere it stands for data where every feature has been rescaled to run from $0$ to $1$. That's why a side length $s$ is also \"a fraction $s$ of each feature's range\".\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4vte1t_784a172e",
+				"updates": [
+					{
+						"id": "msg_my4xngng_df4fa952",
+						"role": "assistant",
+						"text": "A **unit cube** $[0,1]^d$ is the set of points whose $d$ coordinates each lie between $0$ and $1$. Every side has length $1$.\n\n- In 1D it's the line segment $[0,1]$.\n- In 2D it's the unit square $[0,1]^2$, which is the one in this question.\n- In 3D it's an ordinary cube with sides of length $1$.\n- Above 3D you can't picture it, but the definition is the same.\n\nHere it stands for data where every feature has been rescaled to run from $0$ to $1$. That's why a side length $s$ is also \"a fraction $s$ of each feature's range\".",
+						"at": "2026-12-26T21:30:03.511Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_314013f0b34dbef7ef6bb70cea8582f1",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798320603511
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01R2ev81KCvknztfUpEXnLLN",
+					"name": "visual",
+					"arguments": {
+						"brief": "Two side-by-side panels showing how big a neighbourhood must be to hold 10% of uniformly spread data. Clean white background, sans-serif font.\n\nLEFT panel, titled \"1 feature\":\n- A horizontal line segment from 0 to 1, with tick labels \"0\" and \"1\" at the ends and \"x₁\" under the middle.\n- 40 small grey dots placed evenly along it (jitter them slightly vertically, within ±4 px, so they're visible as points on the line).\n- A highlighted orange band from 0.45 to 0.55 (length 0.1) around a black star (the query) at 0.5. The 4 dots inside the band are coloured orange.\n- Caption: \"side 0.1 → covers 10% of the length → holds 10% of the points\".\n\nRIGHT panel, titled \"2 features\":\n- The unit square [0,1]×[0,1], axes labelled x₁ (horizontal) and x₂ (vertical), tick labels 0 and 1 on each axis.\n- 400 grey dots on a slightly jittered 20×20 grid filling the square (uniform look).\n- A black star (query) at (0.5, 0.5).\n- A small dashed grey square of side 0.1 centred on the query (from 0.45 to 0.55 on both axes), labelled \"side 0.1 → area 0.01 → only 1% of points\".\n- A larger solid orange square of side 0.316 centred on the query (from 0.342 to 0.658 on both axes); dots inside it coloured orange. Label: \"side 0.316 → area 0.316² = 0.1 → 10% of points\".\n- Add a bracket or dimension arrow along the bottom edge of the orange square labelled \"0.316 = 31.6% of x₁'s range\".\n\nMake sure the orange square really spans 0.342–0.658 in data coordinates and the dashed square 0.45–0.55. Keep labels from overlapping the dots (place labels outside the square or on white label backgrounds)."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 4064,
+				"cacheRead": 24086,
+				"cacheWrite": 43907,
+				"totalTokens": 72059,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798320718720,
+			"cliContextWindow": 1000000,
+			"durationMs": 42439,
+			"thinkingLevel": "high",
+			"id": "msg_my4xqzym_adedd42a"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01R2ev81KCvknztfUpEXnLLN",
+			"toolName": "visual",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched (job job_my4xqzwv_628af3a3). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The verified figure arrives as a new message when ready and is rendered in the lesson; reference it then."
+				}
+			],
+			"details": "Dispatched (job job_my4xqzwv_628af3a3). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The verified figure arrives as a new message when ready and is rendered in the lesson; reference it then.",
+			"isError": false,
+			"durationMs": 41,
+			"timestamp": 1798320761202,
+			"id": "msg_my4xqzym_313127d3"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_019TNqewpnVaizATNqKySfDH",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## The bias–variance demo\n\n**Bias vs variance: retrain kNN many times** is above. The dashed green line is the **truth**, a curved boundary. Each model is trained on its own random sample of 60 points, and 15% of the labels in each sample are deliberately wrong, so stray points exist.\n\nThings to try:\n1. Choose **One sample**, set **k** to $1$, and click **New sample** a few times. The boundary jumps around every time.\n2. Choose **Average over 40 resamples** with $k = 1$:\n   - **Pale/white areas** are places where the 40 models *disagree with each other*. That's variance, and the **Variance** readout is about 58%.\n   - The thick black **average model** line stays close to the green truth. That's low bias, about 3%.\n3. Drag **k** up to about $5$–$9$. The pale areas shrink and the black line still follows the curve.\n4. Click **Sweep all k**. Test error is lowest around $k = 5$. Bias climbs steadily towards 50% as $k$ grows.\n\n### A correction to something I said\n\nIn the sweep, **variance goes back up at large $k$**: 97% at $k = 59$. That contradicts my earlier table, which said large $k$ means low variance, and I need to qualify it.\n\n- **Demo 1** had *fixed* counts, 17 red and 14 blue in every sample. At $k = N$ the overall vote was the same every time, so every model was \"all red\" and variance was zero.\n- **Demo 2** draws points at random from a source that's roughly half red and half blue. At $k = 59$, each model is effectively \"colour the whole plane with *my sample's* majority\". With a near 50/50 source, that majority is close to a coin flip, so some models are all red and others all blue. They disagree almost everywhere.\n\nSo the accurate statement is this: **raising $k$ from $1$ reduces variance, because each point's influence on a vote shrinks**. That's the slide's claim, $k=1$ high versus $k=3$ lower (p. 6). At the extreme $k \\approx N$, though, the model's whole output rests on a single global vote. If that vote is a near tie, the output flips from sample to sample. Bias is high at that extreme either way: about 50%, because a one-colour plane gets half of it wrong.\n\n## Back to \"nearby\" in many features (p. 8)\n\nThat question was poorly set up, so here it is again more slowly.\n\n**Setup.** Rescale every feature to run from $0$ to $1$. The data then lives in the unit square, or the unit cube in general (as the helper explained). Suppose the points are spread **evenly** across it.\n\n**The one fact everything rests on:**\n\n> [!IMPORTANT]\n> With evenly spread data, **the fraction of points inside a region equals the fraction of the space that region takes up**, its length, area, or volume.\n\nExamples:\n- **1 feature:** an interval of length $0.1$ takes up 10% of $[0,1]$, so it holds about 10% of the points.\n- **2 features:** a square of side $0.5$ has area $0.5^2 = 0.25$, so it holds 25% of the points. A square of side $0.1$ has area $0.1^2 = 0.01$, which is only **1%**.\n\n**The question.** kNN looks at a neighbourhood around the query. If you want that neighbourhood to hold 10% of the data in 2D, its *area* must be $0.1$:\n$$s^2 = 0.1 \\quad\\Rightarrow\\quad s = \\sqrt{0.1} \\approx 0.316$$\nSo the square has to span **31.6% of each feature's range**, even though it holds only 10% of the points. The extra dimension costs a lot of width: in 1D, 10% of the data needed only 10% of the range.\n\nI'm having a figure drawn of the 1D and 2D cases side by side, including the small $0.1$ square that holds only 1%.\n\nIn $d$ dimensions the volume is $s^d$, so the same argument gives $s^d = 0.1$. Try it for 3 features."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798320761206,
+			"cliContextWindow": 1000000,
+			"durationMs": 12,
+			"thinkingLevel": "high",
+			"id": "msg_my4xqzym_7d0eea97"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_019TNqewpnVaizATNqKySfDH",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798320761218,
+			"id": "msg_my4xqzym_ae989319"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01UYbLUKjyvKPMZrUAqFtFUm",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "curse-dim",
+						"question": "Data is spread evenly over the unit cube $[0,1]^3$ (3 features). You want a cube-shaped neighbourhood around the query that holds $10\\%$ of the data. What side length $s$ does it need? ($0.1^{1/3} \\approx 0.464$)",
+						"options": [
+							{
+								"label": "$s \\approx 0.464$, about $46\\%$ of each feature's range",
+								"value": "a"
+							},
+							{
+								"label": "$s \\approx 0.316$, the same as in 2D",
+								"value": "b"
+							},
+							{
+								"label": "$s \\approx 0.033$, because the $10\\%$ is split across three features",
+								"value": "c"
+							},
+							{
+								"label": "$s = 0.3$, three times the 1D value",
+								"value": "d"
+							}
+						],
+						"explanation": "The fraction of points equals the fraction of volume. A cube of side $s$ has volume $s^3$, so $s^3 = 0.1$ and $s = 0.1^{1/3} \\approx 0.464$. The required width grows with each added feature: $0.1$ in 1D, $0.316$ in 2D, $0.464$ in 3D. Option (b) forgets that the third side also multiplies into the volume. Options (c) and (d) treat volume as growing linearly with $s$, when it grows as $s^3$.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798320761222,
+			"cliContextWindow": 1000000,
+			"durationMs": 6,
+			"thinkingLevel": "high",
+			"id": "msg_my4xqzym_acc0abd0"
 		}
 	],
 	"version": 2,
@@ -4660,6 +4940,86 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_my4xngng_df4fa952",
+			"messageId": "msg_my4xngng_df4fa952",
+			"at": "2026-12-26T21:30:03.511Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 433,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 14342,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "52e0dd3d-0887-4b97-a07f-590ca5a42825",
+			"messageId": "msg_my4xqzym_adedd42a",
+			"at": "2026-12-26T21:32:41.286Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 4064,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 43907,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "msg_my4xuka3_a48b5fc8",
+			"messageId": "msg_my4xuka3_a48b5fc8",
+			"at": "2026-12-26T21:35:35.556Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 656,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 16094,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "msg_my4xwk82_790953ed",
+			"messageId": "msg_my4xwk82_790953ed",
+			"at": "2026-12-26T21:37:10.094Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 709,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 16496,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -4886,6 +5246,74 @@
 					"at": "2026-12-26T20:34:20.239Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_51686f304562fe31bafa14267715add7"
+				}
+			]
+		},
+		{
+			"id": "side_msg_my4vte1t_784a172e",
+			"anchor": {
+				"messageId": "msg_my4vte1t_784a172e",
+				"partId": "msg_my4vte1t_784a172e-t0",
+				"blockIndex": 0,
+				"blockText": "This teaching segment and its associated question."
+			},
+			"open": true,
+			"createdAt": "2026-12-26T21:29:56.205Z",
+			"messages": [
+				{
+					"id": "ask_314013f0b34dbef7ef6bb70cea8582f1",
+					"role": "user",
+					"text": "what is a unit cube?",
+					"at": "2026-12-26T21:29:56.205Z"
+				},
+				{
+					"id": "msg_my4xngng_df4fa952",
+					"role": "assistant",
+					"text": "A **unit cube** $[0,1]^d$ is the set of points whose $d$ coordinates each lie between $0$ and $1$. Every side has length $1$.\n\n- In 1D it's the line segment $[0,1]$.\n- In 2D it's the unit square $[0,1]^2$, which is the one in this question.\n- In 3D it's an ordinary cube with sides of length $1$.\n- Above 3D you can't picture it, but the definition is the same.\n\nHere it stands for data where every feature has been rescaled to run from $0$ to $1$. That's why a side length $s$ is also \"a fraction $s$ of each feature's range\".",
+					"at": "2026-12-26T21:30:03.511Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_314013f0b34dbef7ef6bb70cea8582f1"
+				}
+			]
+		},
+		{
+			"id": "side_msg_my4xqzym_adedd42a",
+			"anchor": {
+				"messageId": "msg_my4xqzym_adedd42a",
+				"partId": "msg_my4xqzym_adedd42a-t0",
+				"blockIndex": 0,
+				"blockText": "This teaching segment and its associated question."
+			},
+			"open": true,
+			"createdAt": "2026-12-26T21:35:27.511Z",
+			"messages": [
+				{
+					"id": "ask_eeb8ddd6ca61af0d503a806926ce1afd",
+					"role": "user",
+					"text": "How do you calculate bias?",
+					"at": "2026-12-26T21:35:27.511Z"
+				},
+				{
+					"id": "msg_my4xuka3_a48b5fc8",
+					"role": "assistant",
+					"text": "Bias at a point $\\mathbf{x}$ is the gap between the model's **average** prediction over many training samples and the true value:\n\n$$\\text{Bias}(\\mathbf{x}) = \\underbrace{\\mathbb{E}_{\\text{samples}}\\big[\\hat f(\\mathbf{x})\\big]}_{\\text{average fit}} - \\underbrace{f(\\mathbf{x})}_{\\text{truth}}$$\n\nIn practice:\n\n1. Train the model on many fresh samples, for example 40, from the same source.\n2. Average their predictions at $\\mathbf{x}$.\n3. Subtract the true value.\n\nFor regression, people usually square this and average it over all $\\mathbf{x}$ to get a single number. For classification, as in the demo, the average model is the majority vote of the retrained models, and bias is the fraction of the plane where that vote disagrees with the truth. I can't see the demo's code, so I'm assuming that's how its \"Bias\" readout is defined.\n\nYou can only calculate bias like this when you know the truth, so it works on simulated data like the demos. On real data you only see its effects, such as poor training accuracy.",
+					"at": "2026-12-26T21:35:35.556Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_eeb8ddd6ca61af0d503a806926ce1afd"
+				},
+				{
+					"id": "ask_879bd0879676090b6734709522f3631e",
+					"role": "user",
+					"text": "How do you calculate variance?",
+					"at": "2026-12-26T21:37:00.751Z"
+				},
+				{
+					"id": "msg_my4xwk82_790953ed",
+					"role": "assistant",
+					"text": "Variance at a point $\\mathbf{x}$ is how far the individual retrained models' predictions spread around their **own average**:\n\n$$\\text{Var}(\\mathbf{x}) = \\mathbb{E}_{\\text{samples}}\\Big[\\big(\\hat f(\\mathbf{x}) - \\underbrace{\\mathbb{E}_{\\text{samples}}[\\hat f(\\mathbf{x})]}_{\\text{average fit}}\\big)^2\\Big]$$\n\nIn practice:\n\n1. Train the model on many fresh samples from the same source.\n2. Average their predictions at $\\mathbf{x}$.\n3. Take each model's squared gap from that average, then average those gaps.\n\nThe truth never appears, so unlike bias you can calculate this on real data by retraining on resampled subsets.\n\nFor regression, you then average over all $\\mathbf{x}$ to get one number. For classification, the usual version is how often the retrained models disagree with each other, or with their majority vote, at $\\mathbf{x}$. Model Y's 6 red and 4 blue is that kind of spread.\n\nI'm not sure how the demo's \"Variance\" readout is defined. It reaches 97% at $k=59$, which is too high for \"fraction of models that disagree with the majority\" (that can't go above 50%). It's more likely the fraction of the plane where the 40 models aren't unanimous, which would match the pale areas.",
+					"at": "2026-12-26T21:37:10.094Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_879bd0879676090b6734709522f3631e"
 				}
 			]
 		}
