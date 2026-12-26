@@ -2,7 +2,7 @@
 	"id": "chat_my4r6ffp_e5d66e1a",
 	"title": "Foundational Nonparametric Models",
 	"createdAt": "2026-12-26T18:28:43.813Z",
-	"updatedAt": "2026-12-26T20:01:28.828Z",
+	"updatedAt": "2026-12-26T20:38:33.570Z",
 	"messages": [
 		{
 			"id": "msg_my4r6fjc_5d34ed57",
@@ -3909,6 +3909,275 @@
 			"durationMs": 6,
 			"thinkingLevel": "high",
 			"id": "msg_my4uhpff_4fd8eacf"
+		},
+		{
+			"id": "msg_my4vs7i6_60aa48ad",
+			"role": "toolResult",
+			"toolCallId": "toolu_01Jr5148tJ4n1sMghU8J4KTY",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":4,\"C\":1,\"D\":2},\"answers\":[{\"index\":3,\"label\":\"Line: high bias, low variance. Polynomial: low bias, high variance\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":100,\"thinkingWhileReading\":\"create a demo to show bias and variance interactively\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Data follows a smooth curve plus noise. You fit a **straight line** and a **degree-$15$ polynomial**, each on $100$ different $20$-point samples. The $100$ lines are nearly identical to each other, and all of them cut straight across the curve. The $100$ polynomials wiggle wildly and differ greatly from one another, but averaged together they trace the curve closely. Which labelling is correct?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Line: low bias, low variance. Polynomial: high bias, high variance"
+					},
+					{
+						"index": 2,
+						"label": "Line: high bias, high variance. Polynomial: low bias, low variance"
+					},
+					{
+						"index": 3,
+						"label": "Line: high bias, low variance. Polynomial: low bias, high variance"
+					},
+					{
+						"index": 4,
+						"label": "Line: low bias, high variance. Polynomial: high bias, low variance"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 4,
+					"C": 1,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Line: high bias, low variance. Polynomial: low bias, high variance",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"readingThinking": "create a demo to show bias and variance interactively",
+				"answeredAt": "2026-12-26T20:37:38.398Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "**Variance** compares the fits with each other. The 100 lines are nearly identical, so the line has low variance. The 100 polynomials differ greatly, so the polynomial has high variance. **Bias** compares the *average* fit with the truth. The average line still cuts across the curve, a miss no number of samples fixes, so the line has high bias. The average polynomial traces the curve, so the polynomial has low bias. The line plays the role of large-$k$ kNN, and the polynomial plays the role of $k = 1$. Option (c) treats \"consistent\" as \"unbiased\". Option (b) is the swapped labelling.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798317458430
+		},
+		{
+			"id": "exchange_side_msg_my4uhpff_65c46632_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4uhpff_65c46632\n\nLearner:\nHow comes resampling never causes a horizontal boundary?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4uhpff_65c46632",
+				"updates": [
+					{
+						"id": "ask_51686f304562fe31bafa14267715add7",
+						"role": "user",
+						"text": "How comes resampling never causes a horizontal boundary?",
+						"at": "2026-12-26T20:34:10.741Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798317250741
+		},
+		{
+			"id": "exchange_side_msg_my4uhpff_65c46632_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4uhpff_65c46632\n\nHelper:\nBecause every resample comes from the same two clusters, red centred at $(-1,0)$ and blue at $(+1,0)$. The classes differ only along $x_1$, left versus right. Along $x_2$ both clusters spread up and down the same way, so knowing a point's height tells you nothing about its class.\n\nA sample would only produce a horizontal boundary if, purely by chance, most of its red points landed high and most of its blue points landed low. With 31 points that is extremely unlikely.\n\n- **At $k=1$:** the boundary wraps around individual stray points, so some short pieces of it can run horizontally. The overall divide still runs roughly vertically between the clusters.\n- **At moderate $k$:** averaging cancels those accidents. What's left is the left/right split that every sample shares, so you get a near-vertical line close to the dashed \"best possible boundary\".\n\nThe variance you see across resamples is wobble around that shared vertical shape. Resampling doesn't flip the boundary's direction. This assumes the demo's two clusters have the same spread, which I haven't checked.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4uhpff_65c46632",
+				"updates": [
+					{
+						"id": "msg_my4vnr9y_06588ca8",
+						"role": "assistant",
+						"text": "Because every resample comes from the same two clusters, red centred at $(-1,0)$ and blue at $(+1,0)$. The classes differ only along $x_1$, left versus right. Along $x_2$ both clusters spread up and down the same way, so knowing a point's height tells you nothing about its class.\n\nA sample would only produce a horizontal boundary if, purely by chance, most of its red points landed high and most of its blue points landed low. With 31 points that is extremely unlikely.\n\n- **At $k=1$:** the boundary wraps around individual stray points, so some short pieces of it can run horizontally. The overall divide still runs roughly vertically between the clusters.\n- **At moderate $k$:** averaging cancels those accidents. What's left is the left/right split that every sample shares, so you get a near-vertical line close to the dashed \"best possible boundary\".\n\nThe variance you see across resamples is wobble around that shared vertical shape. Resampling doesn't flip the boundary's direction. This assumes the demo's two clusters have the same spread, which I haven't checked.",
+						"at": "2026-12-26T20:34:20.239Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_51686f304562fe31bafa14267715add7",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798317260239
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_016KfyFyvuMUQuExRPJE7onj",
+					"name": "demo",
+					"arguments": {
+						"title": "Bias and variance: kNN over many resamples",
+						"brief": "Build a single-file interactive HTML demo (no external libraries, no network) that makes BIAS and VARIANCE of a k-nearest-neighbour classifier visible by retraining it on many fresh training samples. Title at top: \"Bias vs variance: retrain kNN many times\".\n\nTRUE PROCESS (the \"truth\")\n- Feature space x1 in [-3, 3], x2 in [-3, 3]. Draw it as a square canvas ~520x520.\n- True boundary is the CURVE x2 = 1.5*sin(1.3*x1). True class: RED if x2 > 1.5*sin(1.3*x1), else BLUE.\n- Each training sample: N = 60 points, x drawn uniformly over the square. Label = true class, but with probability 0.15 the label is flipped (label noise), so stray points exist.\n- Use a seeded PRNG (mulberry32); \"fresh sample\" advances the PRNG.\n- Draw the true boundary curve as a thick dashed GREEN line labelled \"truth\" everywhere it appears.\n\nCLASSIFIER\n- kNN classification, Euclidean distance, majority vote, k odd from 1 to 59. Slider \"k\" (odd values only) with numeric label, default k = 1.\n\nTWO VIEWS (tabs or radio buttons, both on the same canvas):\n1. \"One sample\": show the current 60 training points (red #d62728 / blue #1f77b4 filled circles, ~5px, dark outline), the kNN regions (light red / light blue background, alpha ~0.2) on a grid of ~80x80 cells, and the kNN decision boundary as a solid dark line. Button \"New sample\" draws a fresh sample.\n2. \"Average over 40 resamples\": retrain on R = 40 fresh samples at the current k. For each grid cell compute p = fraction of the 40 models predicting RED there.\n   - Background colour: continuous gradient from blue (p=0) through WHITE (p=0.5) to red (p=1). So white/pale areas = places where the models DISAGREE.\n   - Draw the first 8 models' boundaries as thin faint grey \"ghost\" lines.\n   - Draw the AVERAGE boundary (the p = 0.5 contour, i.e. where the majority over resamples changes) as a thick BLACK line, labelled \"average model\".\n   - Always draw the dashed green truth curve on top.\n   - Recompute automatically when k changes while this view is selected (debounce slider ~150ms).\n\nREADOUTS (for the averaged view, shown in a side panel, each with a one-line plain-English caption):\n- \"Variance = how much the 40 models disagree with EACH OTHER\": mean over grid cells of 4*p*(1-p), shown as a percentage 0–100%. Caption: \"compares models with each other — needs no truth\".\n- \"Bias = how wrong the AVERAGE model is\": fraction of grid cells where the majority over the 40 models (p>0.5 → RED) differs from the TRUE class (from the curve, no noise), as a percentage. Caption: \"compares the average model with the truth\".\n- \"Test error\": average over the 40 models of error on a fixed held-out test set of 2000 points drawn once (with label noise 0.15, separate seed). Note the floor: label noise means even the truth curve gets ~15% wrong.\n\nSWEEP CHART\n- Button \"Sweep all k\": for k in {1, 3, 5, 9, 15, 21, 29, 39, 49, 59} compute variance %, bias %, and test error % (same definitions, 40 resamples each, use a coarser 50x50 grid for speed if needed). Plot a line chart below or beside the canvas: x-axis k, y-axis %, three lines: Variance (orange), Bias (purple), Test error (black, thicker). Mark the k with minimum test error with a dot and label \"best k\". Show a small \"computing…\" indicator; use setTimeout chunks so the page doesn't freeze.\n- Expected qualitative behaviour (verify it): variance falls as k rises; bias rises as k rises (at k=59 nearly the whole plane is one class, so bias is large, ~40–50%); test error is U-shaped with its minimum at moderate k.\n\nHELP TEXT (short, under the title): \"Each model is trained on a different random sample of 60 points from the same source. Variance: do the models agree with each other? Bias: is their average on the truth?\"\n\nSTYLE: clean white background, sans-serif, controls in a right-hand panel, responsive. Must run with no console errors in a headless browser; test the slider, both views, New sample, and Sweep all k, and check that the sweep's bias line rises and variance line falls with k."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3728,
+				"cacheRead": 24086,
+				"cacheWrite": 39900,
+				"totalTokens": 67716,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798317458492,
+			"cliContextWindow": 1000000,
+			"durationMs": 41054,
+			"thinkingLevel": "high",
+			"id": "msg_my4vte1t_784a172e"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_016KfyFyvuMUQuExRPJE7onj",
+			"toolName": "demo",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched (job job_my4vt38e_2426f431). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The tested demo arrives as a new message when ready and is rendered in the lesson; teach with it then."
+				}
+			],
+			"details": "Dispatched (job job_my4vt38e_2426f431). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The tested demo arrives as a new message when ready and is rendered in the lesson; teach with it then.",
+			"isError": false,
+			"durationMs": 33,
+			"timestamp": 1798317499579,
+			"id": "msg_my4vte1t_a298448c"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Wa8TP3Gn9hxBw49vFMuavy",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. \"Nearly identical to each other\" is about variance, and \"cutting across the curve\" is about bias. You applied the two comparisons separately, which is what stops the labels getting swapped.\n\n**On your side question about horizontal boundaries:** the helper's explanation is right, and I can confirm the assumption it left open. When I specified the first demo, I gave both clusters a standard deviation of $1.0$ on *both* axes. They differ only in $x_1$ (centres $-1$ and $+1$), so $x_2$ carries no information about the class. The true best boundary is therefore vertical, and resampling only wobbles around it.\n\n**Your demo request:** I'm having a dedicated bias–variance demo built. The first demo can't show bias well, because its true boundary is a straight line that even fairly large $k$ can follow. The new one uses a **curved** true boundary. It retrains kNN on 40 fresh samples at once and shows:\n- the 40 models' boundaries as ghosts, which spread out more as **variance** rises;\n- the **average** model's boundary as a thick line, set against the true curve. The gap between them is the **bias**;\n- a sweep over $k$ that plots bias, variance and test error together.\n\nIt will arrive shortly. Until then we'll continue with the next idea on p. 8, which is about kNN's other weakness: what happens to \"nearest\" when there are many features.\n\n## When \"nearby\" stops being nearby (pp. 8–9)\n\nkNN depends on one assumption: the $k$ nearest points are *close* to the query, so they tell you about the query's own area. Here's a simple way to test that. Spread the data uniformly over a unit cube $[0,1]^d$. Around the query, draw a small cube-shaped neighbourhood that holds 10% of the data. How wide does that neighbourhood have to be?\n\nIn 1D the answer is easy: the \"cube\" is an interval, and it must cover 10% of the line, so its side is $0.1$. Now work out 2D."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 706,
+				"cacheRead": 63986,
+				"cacheWrite": 3824,
+				"totalTokens": 68518,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798317499584,
+			"cliContextWindow": 400000,
+			"durationMs": 8476,
+			"thinkingLevel": "high",
+			"id": "msg_my4vte1t_07f2fc6e"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Wa8TP3Gn9hxBw49vFMuavy",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798317508060,
+			"id": "msg_my4vte1t_ab8b4fa3"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Kd8u1gQBry4CheKhaePpB6",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "curse-dim",
+						"question": "Data is spread uniformly over the unit square $[0,1]^2$. You want a square neighbourhood around the query that contains $10\\%$ of the data. What side length $s$ must it have, as a fraction of each feature's range?",
+						"options": [
+							{
+								"label": "$s \\approx 0.316$, about $32\\%$ of each feature's range",
+								"value": "a"
+							},
+							{
+								"label": "$s = 0.1$, the same $10\\%$ as in 1D",
+								"value": "b"
+							},
+							{
+								"label": "$s = 0.05$, half of the 1D value, because the $10\\%$ is split between two features",
+								"value": "c"
+							},
+							{
+								"label": "$s = 0.2$, twice the 1D value, because there are two features",
+								"value": "d"
+							}
+						],
+						"explanation": "With uniform data, the fraction of the data inside a region equals the region's share of the volume (here, area). A square of side $s$ has area $s^2$, so we need $s^2 = 0.1$, which gives $s = \\sqrt{0.1} \\approx 0.316$. A side of $0.1$ (b) only gives an area of $0.01$, which holds 1% of the data. Halving (c) or doubling (d) the side treats area as if it grew linearly with $s$, but it grows as $s^2$.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 562,
+				"cacheRead": 67810,
+				"cacheWrite": 717,
+				"totalTokens": 69091,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798317508064,
+			"cliContextWindow": 400000,
+			"durationMs": 5503,
+			"thinkingLevel": "high",
+			"id": "msg_my4vte1t_4f1614f6"
 		}
 	],
 	"version": 2,
@@ -4343,6 +4612,54 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_my4vnr9y_06588ca8",
+			"messageId": "msg_my4vnr9y_06588ca8",
+			"at": "2026-12-26T20:34:20.239Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 758,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 16990,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "0d4880d5-60f9-4fc3-a308-cc36984f1545",
+			"messageId": "msg_my4vte1t_784a172e",
+			"at": "2026-12-26T20:38:33.629Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3728,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 39900,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 706,
+					"cacheReadTokens": 63986,
+					"cacheWriteTokens": 3824,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 562,
+					"cacheReadTokens": 67810,
+					"cacheWriteTokens": 717,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -4505,6 +4822,72 @@
 					]
 				}
 			}
+		},
+		{
+			"startedAt": 1798315307348,
+			"at": "2026-12-26T20:02:03.520Z",
+			"durationMs": 16172,
+			"stats": {
+				"nodes": 3,
+				"chains": 5
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 1745,
+							"cacheReadTokens": 2241,
+							"cacheWriteTokens": 4784,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 366,
+							"cacheReadTokens": 2159,
+							"cacheWriteTokens": 6200,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		}
+	],
+	"sideChats": [
+		{
+			"id": "side_msg_my4uhpff_65c46632",
+			"anchor": {
+				"messageId": "msg_my4uhpff_65c46632",
+				"partId": "msg_my4uhpff_65c46632-t0",
+				"blockIndex": 0,
+				"blockText": "## Bias: a built-in miss\n\nYour prediction was right. At $k = 31$ the query $(3,0)$ is predicted red on all 100 samples, and it's wrong on all 100. This error is different in kind from variance:\n- It has nothing to do with *which* sample the model got. Every sample gives the same wrong answer.\n- So no amount of retraining or averaging removes it. It's built into the **rule** itself (\"ignore location, take the overall majority\").\n\n> [!IMPORTANT]\n> **Bias** is how far the model's **average** prediction, over many retrainings, sits from the **truth**. It's the miss that's left even after the sample-to-sample wobble has been averaged away.\n> To measure it you **compare the model with the truth**.\n\n### Keeping the two apart\n\n| | compares | small-$k$ kNN | large-$k$ kNN |\n| :--- | :--- | :--- | :--- |\n| **Variance** (\"**v**aries\") | fits from different samples, **with each other** | high: the boundary is redrawn every sample | low: the boundary barely moves |\n| **Bias** (\"**b**uilt-in\") | the average fit, **with the truth** | low: averaged over samples, the islands cancel and the boundary follows the real one | high: it smooths so much it can't follow the real boundary (at $k=N$ it can't follow anything) |\n\nThe usual picture is a dartboard, where each dart is the model trained on one sample:\n- **high variance, low bias:** darts scattered widely, but centred on the bullseye.\n- **low variance, high bias:** darts in a tight cluster, but off to one side.\n\nModel X in the last question was a tight cluster. Whether it was *on target* depended on the truth, and that's why you couldn't judge its bias from the table.\n\n### The trade-off, and where overfitting and underfitting fit in\n\n- Small $k$: high variance, which gives **overfitting** (100% training accuracy, worse test accuracy).\n- Large $k$: high bias, which gives **underfitting** (poor on training and test alike, because the rule can't express the pattern).\n- Turning $k$ up trades variance for bias. Test error is lowest somewhere in between.\n\n**In the demo:** move **k** through $1, 3, 7, 15, 25, 31$ and watch **Test accuracy**. It should rise from $k=1$, level off at moderate $k$, then fall as $k$ approaches $31$. At $k=31$ it should land near $548/1000$, which is what \"always red\" scores on a test set that is about 55% red. (Training accuracy goes the other way, starting at 100%.)\n\nThe same trade-off is general, not specific to kNN. A straight line fitted to curved data is the tight off-target cluster, and a degree-15 polynomial is the wide scatter. That was the question you said \"I don't know\" to at the start."
+			},
+			"open": true,
+			"createdAt": "2026-12-26T20:34:10.741Z",
+			"messages": [
+				{
+					"id": "ask_51686f304562fe31bafa14267715add7",
+					"role": "user",
+					"text": "How comes resampling never causes a horizontal boundary?",
+					"at": "2026-12-26T20:34:10.741Z"
+				},
+				{
+					"id": "msg_my4vnr9y_06588ca8",
+					"role": "assistant",
+					"text": "Because every resample comes from the same two clusters, red centred at $(-1,0)$ and blue at $(+1,0)$. The classes differ only along $x_1$, left versus right. Along $x_2$ both clusters spread up and down the same way, so knowing a point's height tells you nothing about its class.\n\nA sample would only produce a horizontal boundary if, purely by chance, most of its red points landed high and most of its blue points landed low. With 31 points that is extremely unlikely.\n\n- **At $k=1$:** the boundary wraps around individual stray points, so some short pieces of it can run horizontally. The overall divide still runs roughly vertically between the clusters.\n- **At moderate $k$:** averaging cancels those accidents. What's left is the left/right split that every sample shares, so you get a near-vertical line close to the dashed \"best possible boundary\".\n\nThe variance you see across resamples is wobble around that shared vertical shape. Resampling doesn't flip the boundary's direction. This assumes the demo's two clusters have the same spread, which I haven't checked.",
+					"at": "2026-12-26T20:34:20.239Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_51686f304562fe31bafa14267715add7"
+				}
+			]
 		}
 	]
 }
