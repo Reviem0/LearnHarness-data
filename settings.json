@@ -16,21 +16,21 @@
 				"provider": "claude-code",
 				"id": "opus"
 			},
-			"thinkingLevel": "medium"
+			"thinkingLevel": "high"
 		},
 		"cheap": {
 			"model": {
 				"provider": "claude-code",
 				"id": "sonnet"
 			},
-			"thinkingLevel": "medium"
+			"thinkingLevel": "high"
 		},
 		"vision": {
 			"model": {
 				"provider": "claude-code",
 				"id": "opus"
 			},
-			"thinkingLevel": "medium"
+			"thinkingLevel": "high"
 		}
 	}
 }
