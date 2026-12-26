@@ -1,0 +1,85 @@
+{
+	"id": "job_my4r6je9_d0fafdde",
+	"kind": "pdf",
+	"chatId": "chat_my4r6ffp_e5d66e1a",
+	"toolCallId": "toolu_017UCcBv4QqP2y75EBJJKew9",
+	"input": {
+		"path": "C:\\Users\\iftee\\Downloads\\week4_lecture1.pdf",
+		"question": "Give a complete structured outline of this lecture: course/subject, title, every topic in order with page citations, all key definitions, theorems, formulas/equations (in LaTeX), algorithms, worked examples, and diagrams described. Also list what prerequisite knowledge the lecture assumes (concepts it uses without defining), and any learning objectives stated."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-26T18:28:48.945Z",
+	"updatedAt": "2026-12-26T18:47:12.409Z",
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 10,
+		"outputTokens": 3130,
+		"cacheReadTokens": 18029,
+		"cacheWriteTokens": 14606,
+		"cacheWrite1hTokens": 0,
+		"steps": 4,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 37,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 3908,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 81,
+				"cacheReadTokens": 3908,
+				"cacheWriteTokens": 378,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 106,
+				"cacheReadTokens": 4286,
+				"cacheWriteTokens": 2175,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 2906,
+				"cacheReadTokens": 9835,
+				"cacheWriteTokens": 8145,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 4,
+			"outputTokens": 2906,
+			"cacheReadTokens": 9835,
+			"cacheWriteTokens": 8145,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"path": "C:\\Users\\iftee\\Downloads\\week4_lecture1.pdf",
+		"question": "Give a complete structured outline of this lecture: course/subject, title, every topic in order with page citations, all key definitions, theorems, formulas/equations (in LaTeX), algorithms, worked examples, and diagrams described. Also list what prerequisite knowledge the lecture assumes (concepts it uses without defining), and any learning objectives stated.",
+		"brief": "**Course and title:** COMP3223/6245 Foundation of Machine Learning (ECS, University of Southampton), taught by Zhanxing Zhu. This is Week 4, Lecture 1: \"Classification: Nonparametric Methods I\", week commencing 12 Oct 2026, with readings from the \"PML Book: Chap 16.1, Chap 18\" (p. 1). Note on page numbers: the citations below use PDF page numbers (1–17), not the slide numbers printed on the slides (1–13). They differ because the section-title pages (pp. 4, 10, 12) have no number, and pp. 6–7 are two versions of the same slide 5.\n\n**Learning objectives:** The deck doesn't state any. The closest thing is the outline on p. 3: kNN, then Parametric vs. Nonparametric Models, then Decision Trees. The week outline (p. 2) also previews Lecture 2 (ensembles and bagging, random forests and out-of-bag error, feature importance). That is only a preview and is not covered in this lecture.\n\n**1. k-Nearest Neighbors (pp. 4–9)**\n- **Definition:** kNN is an \"instance-based\" algorithm. It classifies a new point by looking at its neighbours in feature space (p. 5).\n- **Algorithm:** for a query point $x_q$:\n  1. find the $k$ training points closest to $x_q$;\n  2. let them vote;\n  3. assign the majority class.\n  \"Training\" only means storing the data; the real work happens at prediction time (p. 5).\n- **Diagram, the role of k:** the query is a green diamond inside a dashed green neighbourhood circle. With k=1 (labelled \"High Variance\"), the nearest neighbour is a red square. With k=3 (\"Lower Variance\"), the neighbours are two blue circles and one red square (p. 6). On the next version of the slide the query is recoloured: RED for k=1, BLUE for k=3 by a 2-to-1 vote (p. 7).\n- **Curse of dimensionality:** in high dimensions, \"local neighbourhoods vanish.\" To capture a small share of the data, a neighbourhood has to stretch across a large share of each feature's range (p. 8).\n- **Diagram:** a line, a square and a box show the side length of a hypercube needed to capture 10% of the data: 10% in 1D, 31.6% in 2D, 79.4% in 10D (p. 8). The formula behind these numbers, $s = 0.1^{1/d}$, is not on the slide; it's my addition.\n- **Implication:** in 10 dimensions the neighbourhood spans nearly 80% of each feature's range, so the neighbours are no longer meaningfully \"local\" (p. 9).\n\n**2. Parametric vs. Nonparametric models (pp. 10–11)**\nThis is a two-column comparison (p. 11).\n- **Parametric models:** they assume a fixed functional form with a small, fixed number of parameters.\n  - Pro: fast, efficient, and less prone to overfitting if the assumptions are right.\n  - Con: high bias (underfitting) if the assumptions are wrong.\n- **Nonparametric models:** they assume no fixed form, and model complexity grows with the size of the dataset.\n  - Pro: highly flexible, low bias.\n  - Con: slower, need more data, and carry a high risk of overfitting (high variance).\n\n**3. Decision Trees (pp. 12–17)**\n- **Definition:** also called Classification And Regression Trees (CART). A tree predicts by asking a series of simple questions about the features. It recursively partitions the feature space into disjoint regions and gives each region a simple model, such as a constant class label (p. 13).\n- **Diagram, the example tree:** the root asks $x_1 \\le 3$. If no, the answer is Class A. If yes, it asks $x_2 \\le 2$: yes gives Class A, no gives Class B (p. 13).\n- **Diagram, partitions:** each split is an axis-aligned cut in the feature space (p. 14).\n  - A red vertical line marks the $x_1$ cut, and a blue horizontal line marks the $x_2$ cut on the left side only.\n  - Red squares sit top-left; blue circles sit bottom-left and on the right.\n  - The axes have no tick values. Matching Class B to the red squares and Class A to the blue circles is my inference from the tree, not something the slide labels.\n- **Algorithm (greedy, top-down CART, p. 15):**\n  1. Start with all data at the root.\n  2. Find the best split $(j, t)$ over all features $j$ and thresholds $t$, where \"best\" means the purest child nodes.\n  3. Create two child nodes and move the data into them.\n  4. Repeat recursively on each child.\n  5. Stop when a node is pure, has too few samples, or the maximum depth is reached.\n- **Formulas:** choose the split that most reduces impurity. For a region with class proportions $p_c$ (p. 16):\n  - Gini impurity: $I_G = 1 - \\sum_c p_c^2$\n  - Entropy: $I_H = -\\sum_c p_c \\log_2(p_c)$\n  \n  Both are 0 for a pure node and largest for a uniform distribution. The slide gives no weighted impurity-decrease or information-gain formula.\n- **Diagram, impurity plot:** for 2 classes, impurity is plotted against $p_1$. The Gini curve peaks at 0.5 and the entropy curve at 1.0, both at $p_1 = 0.5$, and both are 0 at the ends (p. 16).\n- **Summary of trees (p. 17):**\n  - Pros: interpretable (\"white box\"); handles mixed data types; doesn't need feature scaling.\n  - Cons: high variance, so very prone to overfitting; the greedy approach may not find the global optimum.\n  - Closing question, which leads into Lecture 2: \"How can we fix the high variance problem?\"\n\n**Theorems and worked examples:** There are no theorems and no numeric worked examples. The only illustrations are the k=1 vs. k=3 vote (pp. 6–7), the hypercube side lengths (p. 8), and the toy tree with its partition (pp. 13–14).\n\n**Prerequisites used without being defined:**\n- **Distance:** what \"closest\" means; no metric is ever given (p. 5).\n- **Basic setup:** feature space, training data, class labels.\n- **Bias and variance:** bias, variance, overfitting and underfitting (pp. 6, 11, 17). \"Revisiting\" on p. 11 suggests parametric models were covered in earlier weeks.\n- **Geometry:** hypercubes and data \"volume\" (p. 8).\n- **Probability:** class proportions, $\\log_2$ and entropy, the uniform distribution (p. 16).\n- **Algorithm terms:** greedy and recursive algorithms, global optimality (pp. 15, 17).\n- **Feature scaling** (p. 17).\n- **Regression:** it's named through CART, but only classification is shown (p. 13).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17",
+		"pagesRead": [
+			6,
+			7,
+			8,
+			13,
+			14,
+			16
+		],
+		"pagesConsulted": [
+			6,
+			7,
+			8,
+			13,
+			14,
+			16
+		]
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
