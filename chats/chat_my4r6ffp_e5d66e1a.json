@@ -2,7 +2,7 @@
 	"id": "chat_my4r6ffp_e5d66e1a",
 	"title": "Foundational Nonparametric Models",
 	"createdAt": "2026-12-26T18:28:43.813Z",
-	"updatedAt": "2026-12-26T21:49:53.122Z",
+	"updatedAt": "2026-12-26T22:16:02.888Z",
 	"messages": [
 		{
 			"id": "msg_my4r6fjc_5d34ed57",
@@ -4834,6 +4834,222 @@
 			"durationMs": 8,
 			"thinkingLevel": "high",
 			"id": "msg_my4yd469_d63708e8"
+		},
+		{
+			"id": "msg_my4za0jo_12b2b050",
+			"role": "toolResult",
+			"toolCallId": "toolu_01546T9Cxd12Y9yLNviZyENB",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":4,\"B\":2,\"C\":1,\"D\":3},\"answers\":[{\"index\":3,\"label\":\"$N = 1{,}000{,}000$\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":100,\"thinkingWhileReading\":\"In a 3D cube visualise 2 regions each holding 10% of the data\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Data is spread evenly over the unit cube $[0,1]^5$ (5 features). You want a cube-shaped neighbourhood of side $s = 0.1$ around a query, a genuinely local one, to contain about $10$ training points on average. Roughly how many training points $N$ do you need in total?",
+				"options": [
+					{
+						"index": 1,
+						"label": "$N = 100{,}000$"
+					},
+					{
+						"index": 2,
+						"label": "$N = 100$"
+					},
+					{
+						"index": 3,
+						"label": "$N = 1{,}000{,}000$"
+					},
+					{
+						"index": 4,
+						"label": "$N = 500$"
+					}
+				],
+				"optionOrder": {
+					"A": 4,
+					"B": 2,
+					"C": 1,
+					"D": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$N = 1{,}000{,}000$",
+						"value": "a",
+						"index": 3
+					}
+				],
+				"readingThinking": "In a 3D cube visualise 2 regions each holding 10% of the data",
+				"answeredAt": "2026-12-26T22:15:28.046Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "The neighbourhood's volume is $0.1^5 = 10^{-5}$, so with evenly spread data it holds a fraction $10^{-5}$ of the points. To get $10$ points inside, solve $N \\cdot 10^{-5} = 10$, which gives $N = 10^6$, one million. Option (b) is the 1D answer, $10 / 0.1$, which ignores the other four sides. Option (c) treats volume as growing linearly with the number of features ($5 \\times 0.1 \\times \\ldots$) instead of multiplying the sides together. Option (d) is $1 / 0.1^5$, the number of points needed for just *one* point in the neighbourhood, not ten. In 10D the same calculation gives $10^{11}$ points.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798323328068
+		},
+		{
+			"id": "exchange_side_msg_my4yd469_9ce158be_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4yd469_9ce158be\n\nLearner:\nDoes that mean it is impossible for a 10D to have 2 completely differing 10% of the points outside of one's range?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4yd469_9ce158be",
+				"updates": [
+					{
+						"id": "ask_e1b6c8f52eb5b391280e3bf0e90cf513",
+						"role": "user",
+						"text": "Does that mean it is impossible for a 10D to have 2 completely differing 10% of the points outside of one's range?",
+						"at": "2026-12-26T22:13:13.544Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798323193544
+		},
+		{
+			"id": "exchange_side_msg_my4yd469_9ce158be_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_my4yd469_9ce158be\n\nHelper:\nIf you mean two cube-shaped 10% neighbourhoods with no points in common: yes, in 10D that's impossible.\n\n- Two boxes are separate only if they're separate along **at least one** feature.\n- Along any single feature, each cube covers an interval of length $0.794$ inside $[0,1]$. Two such intervals add up to $1.588 > 1$, so they must overlap, by at least $0.588$.\n- That holds on every one of the 10 features. So the two cubes always share a box of side at least $0.588$, with volume at least $0.588^{10} \\approx 0.005$.\n\nSo any two 10% neighbourhoods share at least about 0.5% of the data. They can be mostly different, but never completely separate. In 2D it's the opposite. Each side is only $0.316$, so two 10% squares can easily sit apart. That's one more way of seeing that \"local\" stops meaning anything in 10D.\n\nThis assumes evenly spread data, neighbourhoods that are cubes, and cubes that stay inside $[0,1]^{10}$, as in the lecture's setup. Boxes with uneven sides, like a thin slab, could be separate, but those aren't the neighbourhoods kNN uses.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_my4yd469_9ce158be",
+				"updates": [
+					{
+						"id": "msg_my4z74r5_ebf7e9e4",
+						"role": "assistant",
+						"text": "If you mean two cube-shaped 10% neighbourhoods with no points in common: yes, in 10D that's impossible.\n\n- Two boxes are separate only if they're separate along **at least one** feature.\n- Along any single feature, each cube covers an interval of length $0.794$ inside $[0,1]$. Two such intervals add up to $1.588 > 1$, so they must overlap, by at least $0.588$.\n- That holds on every one of the 10 features. So the two cubes always share a box of side at least $0.588$, with volume at least $0.588^{10} \\approx 0.005$.\n\nSo any two 10% neighbourhoods share at least about 0.5% of the data. They can be mostly different, but never completely separate. In 2D it's the opposite. Each side is only $0.316$, so two 10% squares can easily sit apart. That's one more way of seeing that \"local\" stops meaning anything in 10D.\n\nThis assumes evenly spread data, neighbourhoods that are cubes, and cubes that stay inside $[0,1]^{10}$, as in the lecture's setup. Boxes with uneven sides, like a thin slab, could be separate, but those aren't the neighbourhoods kNN uses.",
+						"at": "2026-12-26T22:13:26.835Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_e1b6c8f52eb5b391280e3bf0e90cf513",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798323206835
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01RKe9W5fsrxENvXY9EKcZLB",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct. A local box of side $0.1$ has volume $0.1^5 = 10^{-5}$, so you need $N = 10 / 10^{-5} = 10^6$ points to put 10 inside it. Each added feature multiplies $N$ by 10.\n\n**About your side question.** The helper's answer is right. In 10D, any two cube-shaped 10% neighbourhoods have to overlap. A clean way to see it is to look at one axis at a time:\n- **3D:** each cube is $0.464$ wide along each feature. Two of them take up $0.928 < 1$ of the range, so they can *just about* sit in opposite corners with a gap of $0.072$ on each axis.\n- **10D:** each cube is $0.794$ wide. Two of them would need $1.588 > 1$ of the range, so they overlap on **every** feature, by at least $0.588$.\n\nYou asked to see the 3D case. I'm having a short animation made: the unit cube with two 10% cubes placed in opposite corners, followed by the same pair of neighbourhoods seen along one axis, first in 3D and then in 10D.\n\n## What you've learned about kNN so far\n\n| | kNN |\n| :--- | :--- |\n| what training does | stores all $N$ points |\n| what a prediction costs | distances to all $N$ points |\n| boundary | any shape. It's whatever the stored points carve out, and it gets finer as you add points |\n| bias / variance | low bias, high variance at small $k$. You trade one against the other with $k$ |\n| weak spot | many features: neighbourhoods stop being local unless $N$ is enormous |\n\nCompare this with logistic regression, which you already know. It always keeps 51 numbers and always draws one straight line. The next slide (p. 11) names the difference between these two kinds of model. Before that, make a prediction about it."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 3254,
+				"cacheRead": 24086,
+				"cacheWrite": 51546,
+				"totalTokens": 78888,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323328147,
+			"cliContextWindow": 1000000,
+			"durationMs": 34725,
+			"thinkingLevel": "high",
+			"id": "msg_my4zarev_f149c92c"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01RKe9W5fsrxENvXY9EKcZLB",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798323362872,
+			"id": "msg_my4zarev_abfc5721"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01DKVn2usRioDR3cEn5QwqB5",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "param-nonparam",
+						"question": "You have $D = 50$ features. You double your training data from $N$ to $2N$ points and retrain both logistic regression and kNN (fixed $k$). What happens to each model's **size** and to how much **detail** its decision boundary can express?",
+						"options": [
+							{
+								"label": "Logistic regression: still $51$ numbers and still one flat boundary. kNN: now stores $2N$ points, and its boundary can follow finer detail",
+								"value": "a"
+							},
+							{
+								"label": "Both stay the same size, and both boundaries simply become more accurate",
+								"value": "b"
+							},
+							{
+								"label": "Logistic regression: grows to about twice as many numbers. kNN: stays the same size, since $k$ is fixed",
+								"value": "c"
+							},
+							{
+								"label": "Both double in size, and both boundaries can follow finer detail",
+								"value": "d"
+							}
+						],
+						"explanation": "Logistic regression's form is fixed in advance: $\\sigma(\\mathbf{w}^T\\mathbf{x}+b)$ with $50$ weights and $1$ bias. More data makes those $51$ numbers better estimated, but the boundary is a flat hyperplane however much data you have. kNN's \"model\" is the stored data itself, so doubling $N$ doubles what it keeps. More points also mean more places where the boundary can bend, so the shapes it can draw grow richer with $N$. Fixing $k$ fixes the size of the vote, not the size of the model. Model size that grows with the data, rather than a fixed form chosen beforehand, is the dividing line on p. 11.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798323362877,
+			"cliContextWindow": 1000000,
+			"durationMs": 7,
+			"thinkingLevel": "high",
+			"id": "msg_my4zarev_343e1457"
 		}
 	],
 	"version": 2,
@@ -5452,6 +5668,46 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_my4z74r5_ebf7e9e4",
+			"messageId": "msg_my4z74r5_ebf7e9e4",
+			"at": "2026-12-26T22:13:26.835Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1165,
+					"cacheReadTokens": 2862,
+					"cacheWriteTokens": 18521,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "ac5f46ad-4e2b-4395-a209-a15c85d3c9d3",
+			"messageId": "msg_my4zarev_f149c92c",
+			"at": "2026-12-26T22:16:02.940Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 3254,
+					"cacheReadTokens": 24086,
+					"cacheWriteTokens": 51546,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -5774,6 +6030,33 @@
 					"at": "2026-12-26T21:46:12.715Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_64dd68140b456c1e6900eef9263d150a"
+				}
+			]
+		},
+		{
+			"id": "side_msg_my4yd469_9ce158be",
+			"anchor": {
+				"messageId": "msg_my4yd469_9ce158be",
+				"partId": "msg_my4yd469_9ce158be-t0",
+				"blockIndex": 0,
+				"blockText": "Correct, and your working ($0.1 = x^3$, so $x \\approx 0.46$) is the whole method.\n\n**A correction to the helper on the demo's Variance readout.** I wrote the demo's spec, so I can tell you exactly what it computes. At each grid cell, let $p$ be the fraction of the 40 models that predict red there. The readout is the average of $4p(1-p)$ over the plane:\n- all 40 models agree ($p = 0$ or $1$): $4p(1-p) = 0$\n- an even 20/20 split ($p = 0.5$): $4p(1-p) = 1$, i.e. 100%\n\nAt $k = 59$, about half the models paint the whole plane red and half paint it blue. So $p \\approx 0.5$ almost everywhere, and the readout comes out near 97%. The helper's description of the **Bias** readout was right: it's the fraction of the plane where the 40 models' majority vote disagrees with the truth.\n\n## From 3 features to 10 (pp. 8–9)\n\nThe figure above shows the 1D and 2D cases:\n- **1 feature:** the orange band of width $0.1$ holds 4 of the 40 dots (10%).\n- **2 features:** the dashed square of side $0.1$ holds only 4 of the 400 dots (1%). To get back to 10% (40 dots) you need the orange square, which is $0.316$ wide.\n\nYour calculation works for any number of features $d$. The volume is $s^d$, so:\n\n$$s^d = 0.1 \\quad\\Rightarrow\\quad s = 0.1^{1/d}$$\n\n| features $d$ | side $s$ needed to hold 10% of the data |\n| :---: | :---: |\n| 1 | $0.100$ |\n| 2 | $0.316$ |\n| 3 | $0.464$ |\n| 10 | $0.794$ |\n\nThe slide shows the 1, 2 and 10 rows (p. 8).\n\n### Why this hurts kNN\n\nIn 10D, a neighbourhood holding just 10% of the points must span **79% of the range of every feature**. Those \"neighbours\" can differ from the query on almost every feature. They aren't telling you about the query's own small area any more; they're telling you about most of the space.\n\nThat breaks kNN's one assumption, that nearby points share the query's class. The lecture's phrase is **\"local neighbourhoods vanish\"** (p. 9). This is the **curse of dimensionality**.\n\n### Can more data fix it?\n\nMore data packs points closer together, but the cost explodes with $d$. Suppose you want a neighbourhood that really is local, with side $0.1$, and you want it to contain $10$ points.\n- Its volume is $0.1^d$, so it holds a fraction $0.1^d$ of the data.\n- To have $10$ points inside, you need $N \\cdot 0.1^d = 10$, which means $N = 10 / 0.1^d$.\n\nEach added feature multiplies the data you need by 10. That's why kNN works well with a handful of features and badly with many.\n\nTry this calculation in the check below."
+			},
+			"open": true,
+			"createdAt": "2026-12-26T22:13:13.544Z",
+			"messages": [
+				{
+					"id": "ask_e1b6c8f52eb5b391280e3bf0e90cf513",
+					"role": "user",
+					"text": "Does that mean it is impossible for a 10D to have 2 completely differing 10% of the points outside of one's range?",
+					"at": "2026-12-26T22:13:13.544Z"
+				},
+				{
+					"id": "msg_my4z74r5_ebf7e9e4",
+					"role": "assistant",
+					"text": "If you mean two cube-shaped 10% neighbourhoods with no points in common: yes, in 10D that's impossible.\n\n- Two boxes are separate only if they're separate along **at least one** feature.\n- Along any single feature, each cube covers an interval of length $0.794$ inside $[0,1]$. Two such intervals add up to $1.588 > 1$, so they must overlap, by at least $0.588$.\n- That holds on every one of the 10 features. So the two cubes always share a box of side at least $0.588$, with volume at least $0.588^{10} \\approx 0.005$.\n\nSo any two 10% neighbourhoods share at least about 0.5% of the data. They can be mostly different, but never completely separate. In 2D it's the opposite. Each side is only $0.316$, so two 10% squares can easily sit apart. That's one more way of seeing that \"local\" stops meaning anything in 10D.\n\nThis assumes evenly spread data, neighbourhoods that are cubes, and cubes that stay inside $[0,1]^{10}$, as in the lecture's setup. Boxes with uneven sides, like a thin slab, could be separate, but those aren't the neighbourhoods kNN uses.",
+					"at": "2026-12-26T22:13:26.835Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_e1b6c8f52eb5b391280e3bf0e90cf513"
 				}
 			]
 		}
