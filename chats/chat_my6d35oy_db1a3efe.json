@@ -2,7 +2,7 @@
 	"id": "chat_my6d35oy_db1a3efe",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2026-12-27T21:29:48.946Z",
-	"updatedAt": "2026-12-27T21:30:16.867Z",
+	"updatedAt": "2026-12-27T21:32:01.949Z",
 	"messages": [
 		{
 			"id": "msg_my6d35wh_548bc7e8",
@@ -411,6 +411,427 @@
 			"durationMs": 2041,
 			"thinkingLevel": "high",
 			"id": "msg_my6d3r8j_e5cc420a"
+		},
+		{
+			"id": "steer_job_my6d39mg_61dc7e23",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "PDF reading complete — the reader's brief on \"C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf\" follows, with page citations. Weave it into the lesson and cite pages when you use it:\n\nI read all 18 pages. The PDF has no title slide and doesn't name the course or lecture. It starts on an \"Outline\" slide numbered 14 (p. 1) and ends with \"Summary of Lecture 2\" (p. 18), so the first 13 slides of the lecture are missing. PDF page N is slide N+13, and all citations below use PDF page numbers. Going by the three outline headings (p. 1), a fair working title (my guess) is **\"Ensemble Methods: Bagging, Random Forests, OOB Error & Feature Importance\"**, part of an ML course (Week 4, Lecture 2 according to the filename). The slides cite \"PML Book, Sec 18.3/18.4\" (p. 4, p. 7). That is probably Murphy's *Probabilistic Machine Learning*, but the slides don't say so.\n\n**Outline, in order**\n\n**1. Ensemble Learning and Bagging** (section divider, p. 2)\n- **Recap: high variance (p. 3).** Decision trees are very sensitive to the particular training data they see, and the slide calls this \"the definition of high variance.\" The core question is whether averaging many unstable models gives one stable, accurate model. That idea is **ensemble learning**.\n  - *Diagram:* three curve-fitting panels.\n    - \"Underfitted\": a straight line through curved data (high loss, low accuracy).\n    - \"Good\": a smooth curve that follows the trend (low loss, high accuracy).\n    - \"Overfitted\": a jagged curve through every noisy point (low loss, low accuracy, \"missed the point\").\n  - The diagram is about over/underfitting in general, not specifically about trees.\n- **Bagging = Bootstrap Aggregating (p. 4).** A general way to reduce the variance of any high-variance model. Algorithm:\n  1. Bootstrap: make $B$ new datasets by sampling with replacement.\n  2. Train one base model $f_b(x)$ (e.g., a deep tree) on each sample.\n  3. Aggregate: take a majority vote (classification) or an average (regression).\n- **Visualizing the bootstrap (p. 5).**\n  - *Diagram:* a boot labelled \"BOOTSTRAPS\" with an upward arrow, for the metaphor \"pull oneself up by one's bootstraps,\" meaning you estimate things from the sample alone. Next to it, a row of coloured dots labelled \"Original Data\" has arrows to boxes \"Bootstrap sample 1, 2, …, n,\" each a resampled mix of dots.\n  - Key point: each bootstrap sample is the same size as the original. Because sampling is with replacement, some points appear more than once and others are left out entirely.\n\n**2. Random Forests and Out-of-Bag Error** (divider, p. 6)\n- **Random Forest algorithm (p. 7).**\n  1. Make $B$ bootstrap samples.\n  2. Grow one tree on each.\n  3. Key difference from bagging: at each node, pick a random subset of $m < D$ features and search for the best split only among those.\n  4. Combine the trees by majority vote.\n  - Why it helps: it decorrelates the trees. A dominant feature can't be picked at every split, so other features get a chance, and more diversity makes a better ensemble.\n- **OOB error, the derivation (p. 8).** This is the main mathematical result, though the slide doesn't call it a theorem. For a bootstrap sample of size $N$ drawn from $N$ points:\n  - $P(\\text{a point is not picked in one draw}) = 1 - \\tfrac{1}{N}$\n  - $P(\\text{not picked in any of the } N \\text{ draws}) = \\left(1-\\tfrac{1}{N}\\right)^N$\n  - $\\lim_{N\\to\\infty}\\left(1-\\tfrac{1}{N}\\right)^N = e^{-1}\\approx 0.368$\n  - So about **37%** of the points are left out of each tree's training set. These are that tree's **OOB samples**.\n- **OOB evaluation algorithm (p. 9).**\n  - For each training point $i$, find the trees that didn't train on it, and let that sub-ensemble predict $i$.\n  - OOB error = number of wrong predictions ÷ $N$.\n  - This gives a \"free\" estimate of test error, with no validation set or cross-validation.\n  - It is nearly unbiased once the forest has enough trees. With few trees it runs high, because each point is predicted by only about 37% of them.\n\n**3. Feature Importance and Attribution** (divider, p. 10)\n- **Attribution in general (p. 11).** Attribution asks how much each feature contributed to a prediction.\n  - *Linear models:* $\\partial\\hat y/\\partial x_j = w_j$ exactly, so $|w_j|$ ranks the features.\n  - *Black boxes:* use the local linear approximation $f(x+\\delta)\\approx f(x)+\\nabla f(x)^T\\delta$. The attribution is $a_j(x)=\\frac{\\partial f(x)}{\\partial x_j}$ or $x_j\\frac{\\partial f(x)}{\\partial x_j}$, i.e., how far the prediction moves when $x_j$ is nudged. This gives one number per prediction, not one per model.\n  - *My note:* the slide says that for linear $f$ this \"returns $w_j$.\" That holds for the plain-gradient form. The $x_j\\,\\partial f/\\partial x_j$ form gives $x_j w_j$.\n  - A forest is piecewise constant, so $\\nabla_x f = 0$ almost everywhere. That is why the next two methods are needed.\n- **Why feature importance matters (p. 12).** Random forests look like a black box. Importance shows which features are most predictive and whether the model could use fewer features. The two methods are MDI and permutation importance (also called Mean Decrease in Accuracy).\n- **Method 1: Mean Decrease in Impurity (MDI) (pp. 13–14).**\n  - Per tree: add up the impurity reductions (Gini or entropy) at every node that splits on the feature, each weighted by the fraction of training samples reaching that node.\n  - Forest: average this over all trees.\n  - The slides give this only in words. Written as a formula (mine, not from the slides): $\\text{MDI}_j=\\frac{1}{B}\\sum_b\\sum_{t:\\,\\text{split on }j}\\frac{N_t}{N}\\Delta i(t)$.\n  - Pro: fast, since it comes free with training.\n  - Con: biased toward high-cardinality features.\n  - Con: computed on training data, so it can credit features that don't help on new data, even pure noise.\n- **Method 2: Permutation importance (pp. 15–16).**\n  1. Compute a baseline score, e.g., OOB accuracy.\n  2. For each feature $j$: shuffle column $j$ in the OOB data, predict again, and take importance = baseline score − shuffled score.\n  3. Rank the features.\n  - Pros: more reliable and less biased than MDI, and works with any fitted model.\n  - Con: slower, because the model has to be re-evaluated for every feature.\n- **Visualizing importance (p. 17).**\n  - *Diagram:* horizontal bar chart, \"Example Feature Importances (Iris Dataset)\": Petal Width 0.42, Petal Length 0.38, Sepal Length 0.15, Sepal Width 0.05.\n  - The slide doesn't say which method produced these numbers. This is the only worked example in the lecture, and it is only an illustration.\n- **Summary (p. 18).**\n  - Ensembles combine models.\n  - Bagging reduces variance.\n  - Random forests decorrelate trees through feature subsampling.\n  - OOB error is a fast estimate of test error.\n  - Feature importance is attribution: $|w_j|$ for linear models, input gradients for differentiable models, and MDI or permutation for forests, whose gradients vanish.\n\n**Prerequisites** (my inference: the slides use these without defining them)\n- Decision trees: how splits are chosen, and Gini and entropy impurity (p. 3, p. 13; \"Recap\" on p. 3 suggests trees were covered earlier, probably in Week 4 Lecture 1 or the missing slides 1–13).\n- Bias, variance and overfitting (p. 3).\n- Validation sets and cross-validation (p. 9).\n- Classification accuracy and majority voting (pp. 4, 9, 15).\n- Linear models and their weights (p. 11).\n- Partial derivatives, gradients and the first-order Taylor approximation (p. 11).\n- Basic probability of sampling with replacement, and the limit $(1-1/N)^N\\to e^{-1}$ (p. 8).\n\n**Central vs. peripheral**\n- **Central:** everything on the summary slide (p. 18).\n  - Bagging (p. 4)\n  - Random forest feature subsampling (p. 7)\n  - The 37% OOB derivation and OOB error (pp. 8–9)\n  - MDI vs. permutation importance and their trade-offs (pp. 13–16)\n  - The idea that forests have zero gradients, which is why gradient attribution fails for them (p. 11)\n- **Peripheral:**\n  - The bootstraps metaphor (p. 5)\n  - The generic over/underfitting picture (p. 3)\n  - The motivation slide (p. 12)\n  - The illustrative Iris chart (p. 17)\n\nThe lecture states no formal theorems, and nothing is worked through numerically beyond the $e^{-1}$ derivation (p. 8) and the chart (p. 17).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+			"display": true,
+			"details": {
+				"jobId": "job_my6d39mg_61dc7e23",
+				"kind": "pdf",
+				"toolCallId": "toolu_01GaFME6qnecL9fdzFj1161b",
+				"result": {
+					"path": "C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf",
+					"question": "Give a complete structured outline of this lecture: course/subject, title, every topic and subtopic in order with page citations, all key definitions, theorems, formulas/equations (in LaTeX), algorithms, worked examples, and diagrams described in words. Also list the prerequisite concepts the lecture assumes the student already knows (from earlier weeks or courses). Note which parts seem most central vs. peripheral.",
+					"brief": "I read all 18 pages. The PDF has no title slide and doesn't name the course or lecture. It starts on an \"Outline\" slide numbered 14 (p. 1) and ends with \"Summary of Lecture 2\" (p. 18), so the first 13 slides of the lecture are missing. PDF page N is slide N+13, and all citations below use PDF page numbers. Going by the three outline headings (p. 1), a fair working title (my guess) is **\"Ensemble Methods: Bagging, Random Forests, OOB Error & Feature Importance\"**, part of an ML course (Week 4, Lecture 2 according to the filename). The slides cite \"PML Book, Sec 18.3/18.4\" (p. 4, p. 7). That is probably Murphy's *Probabilistic Machine Learning*, but the slides don't say so.\n\n**Outline, in order**\n\n**1. Ensemble Learning and Bagging** (section divider, p. 2)\n- **Recap: high variance (p. 3).** Decision trees are very sensitive to the particular training data they see, and the slide calls this \"the definition of high variance.\" The core question is whether averaging many unstable models gives one stable, accurate model. That idea is **ensemble learning**.\n  - *Diagram:* three curve-fitting panels.\n    - \"Underfitted\": a straight line through curved data (high loss, low accuracy).\n    - \"Good\": a smooth curve that follows the trend (low loss, high accuracy).\n    - \"Overfitted\": a jagged curve through every noisy point (low loss, low accuracy, \"missed the point\").\n  - The diagram is about over/underfitting in general, not specifically about trees.\n- **Bagging = Bootstrap Aggregating (p. 4).** A general way to reduce the variance of any high-variance model. Algorithm:\n  1. Bootstrap: make $B$ new datasets by sampling with replacement.\n  2. Train one base model $f_b(x)$ (e.g., a deep tree) on each sample.\n  3. Aggregate: take a majority vote (classification) or an average (regression).\n- **Visualizing the bootstrap (p. 5).**\n  - *Diagram:* a boot labelled \"BOOTSTRAPS\" with an upward arrow, for the metaphor \"pull oneself up by one's bootstraps,\" meaning you estimate things from the sample alone. Next to it, a row of coloured dots labelled \"Original Data\" has arrows to boxes \"Bootstrap sample 1, 2, …, n,\" each a resampled mix of dots.\n  - Key point: each bootstrap sample is the same size as the original. Because sampling is with replacement, some points appear more than once and others are left out entirely.\n\n**2. Random Forests and Out-of-Bag Error** (divider, p. 6)\n- **Random Forest algorithm (p. 7).**\n  1. Make $B$ bootstrap samples.\n  2. Grow one tree on each.\n  3. Key difference from bagging: at each node, pick a random subset of $m < D$ features and search for the best split only among those.\n  4. Combine the trees by majority vote.\n  - Why it helps: it decorrelates the trees. A dominant feature can't be picked at every split, so other features get a chance, and more diversity makes a better ensemble.\n- **OOB error, the derivation (p. 8).** This is the main mathematical result, though the slide doesn't call it a theorem. For a bootstrap sample of size $N$ drawn from $N$ points:\n  - $P(\\text{a point is not picked in one draw}) = 1 - \\tfrac{1}{N}$\n  - $P(\\text{not picked in any of the } N \\text{ draws}) = \\left(1-\\tfrac{1}{N}\\right)^N$\n  - $\\lim_{N\\to\\infty}\\left(1-\\tfrac{1}{N}\\right)^N = e^{-1}\\approx 0.368$\n  - So about **37%** of the points are left out of each tree's training set. These are that tree's **OOB samples**.\n- **OOB evaluation algorithm (p. 9).**\n  - For each training point $i$, find the trees that didn't train on it, and let that sub-ensemble predict $i$.\n  - OOB error = number of wrong predictions ÷ $N$.\n  - This gives a \"free\" estimate of test error, with no validation set or cross-validation.\n  - It is nearly unbiased once the forest has enough trees. With few trees it runs high, because each point is predicted by only about 37% of them.\n\n**3. Feature Importance and Attribution** (divider, p. 10)\n- **Attribution in general (p. 11).** Attribution asks how much each feature contributed to a prediction.\n  - *Linear models:* $\\partial\\hat y/\\partial x_j = w_j$ exactly, so $|w_j|$ ranks the features.\n  - *Black boxes:* use the local linear approximation $f(x+\\delta)\\approx f(x)+\\nabla f(x)^T\\delta$. The attribution is $a_j(x)=\\frac{\\partial f(x)}{\\partial x_j}$ or $x_j\\frac{\\partial f(x)}{\\partial x_j}$, i.e., how far the prediction moves when $x_j$ is nudged. This gives one number per prediction, not one per model.\n  - *My note:* the slide says that for linear $f$ this \"returns $w_j$.\" That holds for the plain-gradient form. The $x_j\\,\\partial f/\\partial x_j$ form gives $x_j w_j$.\n  - A forest is piecewise constant, so $\\nabla_x f = 0$ almost everywhere. That is why the next two methods are needed.\n- **Why feature importance matters (p. 12).** Random forests look like a black box. Importance shows which features are most predictive and whether the model could use fewer features. The two methods are MDI and permutation importance (also called Mean Decrease in Accuracy).\n- **Method 1: Mean Decrease in Impurity (MDI) (pp. 13–14).**\n  - Per tree: add up the impurity reductions (Gini or entropy) at every node that splits on the feature, each weighted by the fraction of training samples reaching that node.\n  - Forest: average this over all trees.\n  - The slides give this only in words. Written as a formula (mine, not from the slides): $\\text{MDI}_j=\\frac{1}{B}\\sum_b\\sum_{t:\\,\\text{split on }j}\\frac{N_t}{N}\\Delta i(t)$.\n  - Pro: fast, since it comes free with training.\n  - Con: biased toward high-cardinality features.\n  - Con: computed on training data, so it can credit features that don't help on new data, even pure noise.\n- **Method 2: Permutation importance (pp. 15–16).**\n  1. Compute a baseline score, e.g., OOB accuracy.\n  2. For each feature $j$: shuffle column $j$ in the OOB data, predict again, and take importance = baseline score − shuffled score.\n  3. Rank the features.\n  - Pros: more reliable and less biased than MDI, and works with any fitted model.\n  - Con: slower, because the model has to be re-evaluated for every feature.\n- **Visualizing importance (p. 17).**\n  - *Diagram:* horizontal bar chart, \"Example Feature Importances (Iris Dataset)\": Petal Width 0.42, Petal Length 0.38, Sepal Length 0.15, Sepal Width 0.05.\n  - The slide doesn't say which method produced these numbers. This is the only worked example in the lecture, and it is only an illustration.\n- **Summary (p. 18).**\n  - Ensembles combine models.\n  - Bagging reduces variance.\n  - Random forests decorrelate trees through feature subsampling.\n  - OOB error is a fast estimate of test error.\n  - Feature importance is attribution: $|w_j|$ for linear models, input gradients for differentiable models, and MDI or permutation for forests, whose gradients vanish.\n\n**Prerequisites** (my inference: the slides use these without defining them)\n- Decision trees: how splits are chosen, and Gini and entropy impurity (p. 3, p. 13; \"Recap\" on p. 3 suggests trees were covered earlier, probably in Week 4 Lecture 1 or the missing slides 1–13).\n- Bias, variance and overfitting (p. 3).\n- Validation sets and cross-validation (p. 9).\n- Classification accuracy and majority voting (pp. 4, 9, 15).\n- Linear models and their weights (p. 11).\n- Partial derivatives, gradients and the first-order Taylor approximation (p. 11).\n- Basic probability of sampling with replacement, and the limit $(1-1/N)^N\\to e^{-1}$ (p. 8).\n\n**Central vs. peripheral**\n- **Central:** everything on the summary slide (p. 18).\n  - Bagging (p. 4)\n  - Random forest feature subsampling (p. 7)\n  - The 37% OOB derivation and OOB error (pp. 8–9)\n  - MDI vs. permutation importance and their trade-offs (pp. 13–16)\n  - The idea that forests have zero gradients, which is why gradient attribution fails for them (p. 11)\n- **Peripheral:**\n  - The bootstraps metaphor (p. 5)\n  - The generic over/underfitting picture (p. 3)\n  - The motivation slide (p. 12)\n  - The illustrative Iris chart (p. 17)\n\nThe lecture states no formal theorems, and nothing is worked through numerically beyond the $e^{-1}$ derivation (p. 8) and the chart (p. 17).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+					"pagesRead": [
+						3,
+						5,
+						8,
+						11,
+						17
+					],
+					"pagesConsulted": [
+						3,
+						5,
+						8,
+						11,
+						17
+					]
+				}
+			},
+			"timestamp": 1798407103624
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01HgvLs5NSZ798mBjjKiJZ5E",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT s.title, a.session_id, a.message_index, substr(q.text,1,300) AS question, a.correct, a.dont_know, a.confidence, substr(a.thinking,1,400) AS thinking FROM events a JOIN events q ON q.session_id=a.session_id AND q.message_index=a.pose_message_index AND q.part_index=a.pose_part_index JOIN sessions s ON s.session_id=a.session_id WHERE a.kind='answer' AND a.session_id IN (SELECT session_id FROM sessions WHERE title LIKE '%Nonparametric%' OR title LIKE '%Logistic%') AND (q.text LIKE '%variance%' OR q.text LIKE '%impurity%' OR q.text LIKE '%Gini%' OR q.text LIKE '%tree%' OR q.text LIKE '%gradient%' OR q.text LIKE '%cross-valid%') ORDER BY a.at_ms DESC LIMIT 25"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 485,
+				"cacheRead": 13691,
+				"cacheWrite": 8418,
+				"totalTokens": 22596,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798407104439,
+			"cliContextWindow": 1000000,
+			"durationMs": 5790,
+			"thinkingLevel": "high",
+			"id": "msg_my6d60bh_cc7a7fc6"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01HgvLs5NSZ798mBjjKiJZ5E",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"title\",\"session_id\",\"message_index\",\"question\",\"correct\",\"dont_know\",\"confidence\",\"thinking\"],\"rows\":[[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",211,\"At the root of a tree, CART compares two candidate splits:\\n\\n- **Split A:** $\\\\Delta I = 0.20$ now. Neither child can be split well afterwards.\\n- **Split B:** $\\\\Delta I = 0.05$ now. Each of its children can then be split into pure leaves, so a tree starting with B would classify the training data perf\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",207,\"For the checkerboard data above (root: $200$ red, $200$ blue, Gini $0.5$), greedy CART scores the root split $x_1 \\\\le 0$ on its own, ignoring any later splits. What impurity decrease $\\\\Delta I$ does it get?\",0,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",199,\"Settings: minimum $5$ samples to split, maximum depth $2$ (the root is depth $0$). Partway through growing a tree, CART has these four nodes waiting:\\n\\n| node | depth | red | blue |\\n| :---: | :---: | :---: | :---: |\\n| $P$ | $1$ | $6$ | $6$ |\\n| $Q$ | $1$ | $0$ | $9$ |\\n| $R$ | $2$ | $4$ | $5$ |\\n| $S$ |\",0,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",195,\"Continue the tree above. The settings are: minimum $4$ samples to split a node, maximum depth $3$. The root split on $x_2$ produced a left child with $3$ red, $0$ blue and a right child with $2$ red, $5$ blue. What does CART do next?\",0,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",191,\"CART has just chosen the best root split, and the data has been sent into two children. Searching over every possible complete tree is far too expensive. What does CART do next?\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",187,\"A node holds $10$ points: $5$ red, $5$ blue, so its Gini is $0.5$. Two candidate splits:\\n\\n| split | left child | right child |\\n| :---: | :---: | :---: |\\n| on $x_1$ | $4$ red, $1$ blue | $1$ red, $4$ blue |\\n| on $x_2$ | $3$ red, $0$ blue | $2$ red, $5$ blue |\\n\\nUsing weighted Gini, which split does CA\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",183,\"A parent node has $100$ points: $50$ red, $50$ blue. Two candidate splits:\\n\\n| split | left child | right child |\\n| :---: | :---: | :---: |\\n| $X$ | $2$ red, $0$ blue | $48$ red, $50$ blue |\\n| $Y$ | $40$ red, $10$ blue | $10$ red, $40$ blue |\\n\\nChildren's Gini: $X$ gives $0$ and $\\\\approx 0.50$; $Y$ giv\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",162,\"A node holds $10$ points: $5$ red, $3$ blue, $2$ green. What is its Gini impurity $I_G$?\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",153,\"A node holds $10$ points: $6$ red, $3$ blue, $1$ green. What is its Gini impurity $I_G$?\",0,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",137,\"A node has two classes, and $p_1$ is the fraction of its points in class 1 (so class 2 has $1 - p_1$). You want an impurity score $I(p_1)$ that measures how mixed the node is. What shape should $I$ have as $p_1$ goes from $0$ to $1$?\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",132,\"The true class boundary is the diagonal line $x_2 = x_1$: red above it, blue below. You grow a decision tree with several splits on plenty of training data. What does the tree's decision boundary look like?\",1,0,100,null],[\"Foundational Nonparametric Models\",\"chat_my4r6ffp_e5d66e1a\",125,\"Using the tree above, which set of points in the $(x_1, x_2)$ plane gets predicted **Class B**?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",237,\"You run unregularised gradient descent on a **linearly separable** training set and record the model at step $1{,}000$ and at step $10{,}000$. Compared with step $1{,}000$, what do you expect at step $10{,}000$?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",232,\"On linearly separable data, scaling a separating $(\\\\mathbf{w}, b)$ by $c > 1$ pushes every spam $\\\\mu_n$ closer to $1$ and every non-spam $\\\\mu_n$ closer to $0$. What happens when you minimise the unregularised NLL with gradient descent?\",0,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",189,\"If the logistic-regression NLL is convex, what does that guarantee about any point where gradient descent finds $\\\\nabla\\\\mathrm{NLL} = \\\\mathbf{0}$?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",185,\"You train the same logistic regression model twice on $N = 1{,}000{,}000$ points: once with full gradient descent and once with SGD using mini-batches of $100$. Which description of the two runs is correct?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",181,\"With $N = 10^9$ training points, computing the full average gradient for every step is far too slow. What is the standard fix?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",177,\"Weights are $\\\\mathbf{w} = (2, -1)$. An email with $\\\\mathbf{x} = (1, 3)$ is **spam** ($y = 1$), and the model predicts $\\\\mu = 0.25$. With $\\\\eta = 1$, what is $\\\\mathbf{w}$ after one gradient-descent step (ignore the bias), and does $a$ move the right way?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",169,\"Weights are $\\\\mathbf{w} = (1, 1)$. An email with $\\\\mathbf{x} = (2, 1)$ is **not spam** ($y = 0$), but the model predicts $\\\\mu = 0.9$. With $\\\\eta = 0.5$, what is $\\\\mathbf{w}$ after one gradient-descent step (ignore the bias)?\",0,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",165,\"Current weights are $\\\\mathbf{w} = (0, 0)$. A single training email has $\\\\mathbf{x} = (1, 2)$ and is spam ($y = 1$), and the model currently predicts $\\\\mu = 0.2$. With $\\\\eta = 0.5$, what is $\\\\mathbf{w}$ after one gradient-descent step on this point (ignore the bias)?\",0,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",161,\"Multiply the three links $\\\\dfrac{\\\\mu - y}{\\\\mu(1-\\\\mu)} \\\\cdot \\\\mu(1-\\\\mu) \\\\cdot \\\\mathbf{x}$. What is the single-point gradient $\\\\nabla_{\\\\mathbf{w}} J$?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",139,\"You minimise $L(w) = \\\\log(1 + e^{-2w})$ by gradient descent with $\\\\eta = 0.5$. At $w = 0$ the derivative is $\\\\frac{dL}{dw} = \\\\frac{-2e^{0}}{1 + e^{0}} = -1$. What is $w$ after one step?\",1,0,90,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",84,\"You run $10$-fold cross-validation on $2{,}000$ training examples (with a separate held-out test set) and find that $\\\\lambda^* = 0.1$ gives the lowest average validation error. What is the correct next step to produce your final model?\",1,0,100,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",81,\"You have $N = 1{,}000$ training examples, a separate held-out test set, and $6$ candidate values of $\\\\lambda$. How many model fits are required during $5$-fold cross-validation versus leave-one-out cross-validation (LOOCV), and what data is the final model trained on once $\\\\lambda^*$ is selected?\",0,0,90,null],[\"Logistic Regression\",\"chat_mxp9fm3p_a4bfcd62\",54,\"At a fixed input $x_0$, the true value is $f(x_0) = 5$. Across $4$ independent training runs:\\n\\n- **Model X** predicts $1, 9, 1, 9$.\\n- **Model Y** predicts $8, 8, 8, 8$.\\n\\nWhat are the bias and variance of Model X and Model Y at $x_0$?\",1,0,90,null]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":10,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"title",
+					"session_id",
+					"message_index",
+					"question",
+					"correct",
+					"dont_know",
+					"confidence",
+					"thinking"
+				],
+				"rows": [
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						211,
+						"At the root of a tree, CART compares two candidate splits:\n\n- **Split A:** $\\Delta I = 0.20$ now. Neither child can be split well afterwards.\n- **Split B:** $\\Delta I = 0.05$ now. Each of its children can then be split into pure leaves, so a tree starting with B would classify the training data perf",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						207,
+						"For the checkerboard data above (root: $200$ red, $200$ blue, Gini $0.5$), greedy CART scores the root split $x_1 \\le 0$ on its own, ignoring any later splits. What impurity decrease $\\Delta I$ does it get?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						199,
+						"Settings: minimum $5$ samples to split, maximum depth $2$ (the root is depth $0$). Partway through growing a tree, CART has these four nodes waiting:\n\n| node | depth | red | blue |\n| :---: | :---: | :---: | :---: |\n| $P$ | $1$ | $6$ | $6$ |\n| $Q$ | $1$ | $0$ | $9$ |\n| $R$ | $2$ | $4$ | $5$ |\n| $S$ |",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						195,
+						"Continue the tree above. The settings are: minimum $4$ samples to split a node, maximum depth $3$. The root split on $x_2$ produced a left child with $3$ red, $0$ blue and a right child with $2$ red, $5$ blue. What does CART do next?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						191,
+						"CART has just chosen the best root split, and the data has been sent into two children. Searching over every possible complete tree is far too expensive. What does CART do next?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						187,
+						"A node holds $10$ points: $5$ red, $5$ blue, so its Gini is $0.5$. Two candidate splits:\n\n| split | left child | right child |\n| :---: | :---: | :---: |\n| on $x_1$ | $4$ red, $1$ blue | $1$ red, $4$ blue |\n| on $x_2$ | $3$ red, $0$ blue | $2$ red, $5$ blue |\n\nUsing weighted Gini, which split does CA",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						183,
+						"A parent node has $100$ points: $50$ red, $50$ blue. Two candidate splits:\n\n| split | left child | right child |\n| :---: | :---: | :---: |\n| $X$ | $2$ red, $0$ blue | $48$ red, $50$ blue |\n| $Y$ | $40$ red, $10$ blue | $10$ red, $40$ blue |\n\nChildren's Gini: $X$ gives $0$ and $\\approx 0.50$; $Y$ giv",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						162,
+						"A node holds $10$ points: $5$ red, $3$ blue, $2$ green. What is its Gini impurity $I_G$?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						153,
+						"A node holds $10$ points: $6$ red, $3$ blue, $1$ green. What is its Gini impurity $I_G$?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						137,
+						"A node has two classes, and $p_1$ is the fraction of its points in class 1 (so class 2 has $1 - p_1$). You want an impurity score $I(p_1)$ that measures how mixed the node is. What shape should $I$ have as $p_1$ goes from $0$ to $1$?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						132,
+						"The true class boundary is the diagonal line $x_2 = x_1$: red above it, blue below. You grow a decision tree with several splits on plenty of training data. What does the tree's decision boundary look like?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Foundational Nonparametric Models",
+						"chat_my4r6ffp_e5d66e1a",
+						125,
+						"Using the tree above, which set of points in the $(x_1, x_2)$ plane gets predicted **Class B**?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						237,
+						"You run unregularised gradient descent on a **linearly separable** training set and record the model at step $1{,}000$ and at step $10{,}000$. Compared with step $1{,}000$, what do you expect at step $10{,}000$?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						232,
+						"On linearly separable data, scaling a separating $(\\mathbf{w}, b)$ by $c > 1$ pushes every spam $\\mu_n$ closer to $1$ and every non-spam $\\mu_n$ closer to $0$. What happens when you minimise the unregularised NLL with gradient descent?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						189,
+						"If the logistic-regression NLL is convex, what does that guarantee about any point where gradient descent finds $\\nabla\\mathrm{NLL} = \\mathbf{0}$?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						185,
+						"You train the same logistic regression model twice on $N = 1{,}000{,}000$ points: once with full gradient descent and once with SGD using mini-batches of $100$. Which description of the two runs is correct?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						181,
+						"With $N = 10^9$ training points, computing the full average gradient for every step is far too slow. What is the standard fix?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						177,
+						"Weights are $\\mathbf{w} = (2, -1)$. An email with $\\mathbf{x} = (1, 3)$ is **spam** ($y = 1$), and the model predicts $\\mu = 0.25$. With $\\eta = 1$, what is $\\mathbf{w}$ after one gradient-descent step (ignore the bias), and does $a$ move the right way?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						169,
+						"Weights are $\\mathbf{w} = (1, 1)$. An email with $\\mathbf{x} = (2, 1)$ is **not spam** ($y = 0$), but the model predicts $\\mu = 0.9$. With $\\eta = 0.5$, what is $\\mathbf{w}$ after one gradient-descent step (ignore the bias)?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						165,
+						"Current weights are $\\mathbf{w} = (0, 0)$. A single training email has $\\mathbf{x} = (1, 2)$ and is spam ($y = 1$), and the model currently predicts $\\mu = 0.2$. With $\\eta = 0.5$, what is $\\mathbf{w}$ after one gradient-descent step on this point (ignore the bias)?",
+						0,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						161,
+						"Multiply the three links $\\dfrac{\\mu - y}{\\mu(1-\\mu)} \\cdot \\mu(1-\\mu) \\cdot \\mathbf{x}$. What is the single-point gradient $\\nabla_{\\mathbf{w}} J$?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						139,
+						"You minimise $L(w) = \\log(1 + e^{-2w})$ by gradient descent with $\\eta = 0.5$. At $w = 0$ the derivative is $\\frac{dL}{dw} = \\frac{-2e^{0}}{1 + e^{0}} = -1$. What is $w$ after one step?",
+						1,
+						0,
+						90,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						84,
+						"You run $10$-fold cross-validation on $2{,}000$ training examples (with a separate held-out test set) and find that $\\lambda^* = 0.1$ gives the lowest average validation error. What is the correct next step to produce your final model?",
+						1,
+						0,
+						100,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						81,
+						"You have $N = 1{,}000$ training examples, a separate held-out test set, and $6$ candidate values of $\\lambda$. How many model fits are required during $5$-fold cross-validation versus leave-one-out cross-validation (LOOCV), and what data is the final model trained on once $\\lambda^*$ is selected?",
+						0,
+						0,
+						90,
+						null
+					],
+					[
+						"Logistic Regression",
+						"chat_mxp9fm3p_a4bfcd62",
+						54,
+						"At a fixed input $x_0$, the true value is $f(x_0) = 5$. Across $4$ independent training runs:\n\n- **Model X** predicts $1, 9, 1, 9$.\n- **Model Y** predicts $8, 8, 8, 8$.\n\nWhat are the bias and variance of Model X and Model Y at $x_0$?",
+						1,
+						0,
+						90,
+						null
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": false,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 10,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"durationMs": 163,
+			"timestamp": 1798407110393,
+			"id": "msg_my6d60bh_aedf2203"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01WyED8WzMYWtveBG4aqvgSe",
+					"name": "probe",
+					"arguments": {
+						"question": "You train $500$ deep decision trees, each on its own bootstrap sample of the same dataset, and predict by majority vote (bagging). One feature is very strong, so almost every tree splits on it at the root, and the $500$ trees come out nearly identical. Compared with a single deep tree, what happens to the ensemble's test error?",
+						"options": [
+							{
+								"label": "It falls a lot, because averaging $500$ trees divides the variance by about $500$",
+								"value": "a"
+							},
+							{
+								"label": "It falls only a little, because near-identical trees make the same errors, so voting cancels few of them",
+								"value": "b"
+							},
+							{
+								"label": "It falls a lot, because each tree's bias is averaged away",
+								"value": "c"
+							},
+							{
+								"label": "It rises, because each tree sees only about $63\\%$ of the distinct points and underfits",
+								"value": "d"
+							}
+						],
+						"explanation": "Averaging cancels errors only where the models disagree. For $B$ models, each with variance $\\sigma^2$ and pairwise correlation $\\rho$, the variance of their average is\n$$\n\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2 .\n$$\nAs $B$ grows, the second term goes to $0$ but the first stays put. When the trees are nearly identical, $\\rho \\approx 1$ and the variance stays close to $\\sigma^2$. Averaging also leaves bias unchanged, since the average of similar models has about the same bias as one of them. Deep trees on bootstrap samples do not underfit. This correlation floor is exactly the problem random forests address: they choose each split from a random subset of features, which lowers $\\rho$.",
+						"correctAnswer": "b"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1025,
+				"cacheRead": 22109,
+				"cacheWrite": 4034,
+				"totalTokens": 27170,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798407110394,
+			"cliContextWindow": 400000,
+			"durationMs": 11554,
+			"thinkingLevel": "high",
+			"id": "msg_my6d60bh_bb331298"
 		}
 	],
 	"version": 2,
@@ -489,6 +910,30 @@
 					"outputTokens": 14,
 					"cacheReadTokens": 18981,
 					"cacheWriteTokens": 179,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "dcceed05-4439-4a07-bde6-3dd1cc64a01f",
+			"messageId": "msg_my6d60bh_cc7a7fc6",
+			"at": "2026-12-27T21:32:01.970Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 485,
+					"cacheReadTokens": 13691,
+					"cacheWriteTokens": 8418,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 1025,
+					"cacheReadTokens": 22109,
+					"cacheWriteTokens": 4034,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}

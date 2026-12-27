@@ -1,0 +1,90 @@
+{
+	"id": "job_my6d39mg_61dc7e23",
+	"kind": "pdf",
+	"chatId": "chat_my6d35oy_db1a3efe",
+	"toolCallId": "toolu_01GaFME6qnecL9fdzFj1161b",
+	"input": {
+		"path": "C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf",
+		"question": "Give a complete structured outline of this lecture: course/subject, title, every topic and subtopic in order with page citations, all key definitions, theorems, formulas/equations (in LaTeX), algorithms, worked examples, and diagrams described in words. Also list the prerequisite concepts the lecture assumes the student already knows (from earlier weeks or courses). Note which parts seem most central vs. peripheral."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-27T21:29:54.040Z",
+	"updatedAt": "2026-12-27T21:31:44.424Z",
+	"usage": {
+		"model": "claude-code:opus",
+		"inputTokens": 12,
+		"outputTokens": 3857,
+		"cacheReadTokens": 33396,
+		"cacheWriteTokens": 17591,
+		"cacheWrite1hTokens": 0,
+		"steps": 5,
+		"calls": [
+			{
+				"inputTokens": 2,
+				"outputTokens": 37,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 3927,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 2,
+				"outputTokens": 163,
+				"cacheReadTokens": 3927,
+				"cacheWriteTokens": 395,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 0,
+				"outputTokens": 0,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 219,
+				"cacheReadTokens": 11303,
+				"cacheWriteTokens": 9463,
+				"cacheWrite1hTokens": 0
+			},
+			{
+				"inputTokens": 4,
+				"outputTokens": 3438,
+				"cacheReadTokens": 18166,
+				"cacheWriteTokens": 3806,
+				"cacheWrite1hTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 4,
+			"outputTokens": 3438,
+			"cacheReadTokens": 18166,
+			"cacheWriteTokens": 3806,
+			"cacheWrite1hTokens": 0
+		}
+	},
+	"result": {
+		"path": "C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf",
+		"question": "Give a complete structured outline of this lecture: course/subject, title, every topic and subtopic in order with page citations, all key definitions, theorems, formulas/equations (in LaTeX), algorithms, worked examples, and diagrams described in words. Also list the prerequisite concepts the lecture assumes the student already knows (from earlier weeks or courses). Note which parts seem most central vs. peripheral.",
+		"brief": "I read all 18 pages. The PDF has no title slide and doesn't name the course or lecture. It starts on an \"Outline\" slide numbered 14 (p. 1) and ends with \"Summary of Lecture 2\" (p. 18), so the first 13 slides of the lecture are missing. PDF page N is slide N+13, and all citations below use PDF page numbers. Going by the three outline headings (p. 1), a fair working title (my guess) is **\"Ensemble Methods: Bagging, Random Forests, OOB Error & Feature Importance\"**, part of an ML course (Week 4, Lecture 2 according to the filename). The slides cite \"PML Book, Sec 18.3/18.4\" (p. 4, p. 7). That is probably Murphy's *Probabilistic Machine Learning*, but the slides don't say so.\n\n**Outline, in order**\n\n**1. Ensemble Learning and Bagging** (section divider, p. 2)\n- **Recap: high variance (p. 3).** Decision trees are very sensitive to the particular training data they see, and the slide calls this \"the definition of high variance.\" The core question is whether averaging many unstable models gives one stable, accurate model. That idea is **ensemble learning**.\n  - *Diagram:* three curve-fitting panels.\n    - \"Underfitted\": a straight line through curved data (high loss, low accuracy).\n    - \"Good\": a smooth curve that follows the trend (low loss, high accuracy).\n    - \"Overfitted\": a jagged curve through every noisy point (low loss, low accuracy, \"missed the point\").\n  - The diagram is about over/underfitting in general, not specifically about trees.\n- **Bagging = Bootstrap Aggregating (p. 4).** A general way to reduce the variance of any high-variance model. Algorithm:\n  1. Bootstrap: make $B$ new datasets by sampling with replacement.\n  2. Train one base model $f_b(x)$ (e.g., a deep tree) on each sample.\n  3. Aggregate: take a majority vote (classification) or an average (regression).\n- **Visualizing the bootstrap (p. 5).**\n  - *Diagram:* a boot labelled \"BOOTSTRAPS\" with an upward arrow, for the metaphor \"pull oneself up by one's bootstraps,\" meaning you estimate things from the sample alone. Next to it, a row of coloured dots labelled \"Original Data\" has arrows to boxes \"Bootstrap sample 1, 2, …, n,\" each a resampled mix of dots.\n  - Key point: each bootstrap sample is the same size as the original. Because sampling is with replacement, some points appear more than once and others are left out entirely.\n\n**2. Random Forests and Out-of-Bag Error** (divider, p. 6)\n- **Random Forest algorithm (p. 7).**\n  1. Make $B$ bootstrap samples.\n  2. Grow one tree on each.\n  3. Key difference from bagging: at each node, pick a random subset of $m < D$ features and search for the best split only among those.\n  4. Combine the trees by majority vote.\n  - Why it helps: it decorrelates the trees. A dominant feature can't be picked at every split, so other features get a chance, and more diversity makes a better ensemble.\n- **OOB error, the derivation (p. 8).** This is the main mathematical result, though the slide doesn't call it a theorem. For a bootstrap sample of size $N$ drawn from $N$ points:\n  - $P(\\text{a point is not picked in one draw}) = 1 - \\tfrac{1}{N}$\n  - $P(\\text{not picked in any of the } N \\text{ draws}) = \\left(1-\\tfrac{1}{N}\\right)^N$\n  - $\\lim_{N\\to\\infty}\\left(1-\\tfrac{1}{N}\\right)^N = e^{-1}\\approx 0.368$\n  - So about **37%** of the points are left out of each tree's training set. These are that tree's **OOB samples**.\n- **OOB evaluation algorithm (p. 9).**\n  - For each training point $i$, find the trees that didn't train on it, and let that sub-ensemble predict $i$.\n  - OOB error = number of wrong predictions ÷ $N$.\n  - This gives a \"free\" estimate of test error, with no validation set or cross-validation.\n  - It is nearly unbiased once the forest has enough trees. With few trees it runs high, because each point is predicted by only about 37% of them.\n\n**3. Feature Importance and Attribution** (divider, p. 10)\n- **Attribution in general (p. 11).** Attribution asks how much each feature contributed to a prediction.\n  - *Linear models:* $\\partial\\hat y/\\partial x_j = w_j$ exactly, so $|w_j|$ ranks the features.\n  - *Black boxes:* use the local linear approximation $f(x+\\delta)\\approx f(x)+\\nabla f(x)^T\\delta$. The attribution is $a_j(x)=\\frac{\\partial f(x)}{\\partial x_j}$ or $x_j\\frac{\\partial f(x)}{\\partial x_j}$, i.e., how far the prediction moves when $x_j$ is nudged. This gives one number per prediction, not one per model.\n  - *My note:* the slide says that for linear $f$ this \"returns $w_j$.\" That holds for the plain-gradient form. The $x_j\\,\\partial f/\\partial x_j$ form gives $x_j w_j$.\n  - A forest is piecewise constant, so $\\nabla_x f = 0$ almost everywhere. That is why the next two methods are needed.\n- **Why feature importance matters (p. 12).** Random forests look like a black box. Importance shows which features are most predictive and whether the model could use fewer features. The two methods are MDI and permutation importance (also called Mean Decrease in Accuracy).\n- **Method 1: Mean Decrease in Impurity (MDI) (pp. 13–14).**\n  - Per tree: add up the impurity reductions (Gini or entropy) at every node that splits on the feature, each weighted by the fraction of training samples reaching that node.\n  - Forest: average this over all trees.\n  - The slides give this only in words. Written as a formula (mine, not from the slides): $\\text{MDI}_j=\\frac{1}{B}\\sum_b\\sum_{t:\\,\\text{split on }j}\\frac{N_t}{N}\\Delta i(t)$.\n  - Pro: fast, since it comes free with training.\n  - Con: biased toward high-cardinality features.\n  - Con: computed on training data, so it can credit features that don't help on new data, even pure noise.\n- **Method 2: Permutation importance (pp. 15–16).**\n  1. Compute a baseline score, e.g., OOB accuracy.\n  2. For each feature $j$: shuffle column $j$ in the OOB data, predict again, and take importance = baseline score − shuffled score.\n  3. Rank the features.\n  - Pros: more reliable and less biased than MDI, and works with any fitted model.\n  - Con: slower, because the model has to be re-evaluated for every feature.\n- **Visualizing importance (p. 17).**\n  - *Diagram:* horizontal bar chart, \"Example Feature Importances (Iris Dataset)\": Petal Width 0.42, Petal Length 0.38, Sepal Length 0.15, Sepal Width 0.05.\n  - The slide doesn't say which method produced these numbers. This is the only worked example in the lecture, and it is only an illustration.\n- **Summary (p. 18).**\n  - Ensembles combine models.\n  - Bagging reduces variance.\n  - Random forests decorrelate trees through feature subsampling.\n  - OOB error is a fast estimate of test error.\n  - Feature importance is attribution: $|w_j|$ for linear models, input gradients for differentiable models, and MDI or permutation for forests, whose gradients vanish.\n\n**Prerequisites** (my inference: the slides use these without defining them)\n- Decision trees: how splits are chosen, and Gini and entropy impurity (p. 3, p. 13; \"Recap\" on p. 3 suggests trees were covered earlier, probably in Week 4 Lecture 1 or the missing slides 1–13).\n- Bias, variance and overfitting (p. 3).\n- Validation sets and cross-validation (p. 9).\n- Classification accuracy and majority voting (pp. 4, 9, 15).\n- Linear models and their weights (p. 11).\n- Partial derivatives, gradients and the first-order Taylor approximation (p. 11).\n- Basic probability of sampling with replacement, and the limit $(1-1/N)^N\\to e^{-1}$ (p. 8).\n\n**Central vs. peripheral**\n- **Central:** everything on the summary slide (p. 18).\n  - Bagging (p. 4)\n  - Random forest feature subsampling (p. 7)\n  - The 37% OOB derivation and OOB error (pp. 8–9)\n  - MDI vs. permutation importance and their trade-offs (pp. 13–16)\n  - The idea that forests have zero gradients, which is why gradient attribution fails for them (p. 11)\n- **Peripheral:**\n  - The bootstraps metaphor (p. 5)\n  - The generic over/underfitting picture (p. 3)\n  - The motivation slide (p. 12)\n  - The illustrative Iris chart (p. 17)\n\nThe lecture states no formal theorems, and nothing is worked through numerically beyond the $e^{-1}$ derivation (p. 8) and the chart (p. 17).\n\nPages consulted: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+		"pagesRead": [
+			3,
+			5,
+			8,
+			11,
+			17
+		],
+		"pagesConsulted": [
+			3,
+			5,
+			8,
+			11,
+			17
+		]
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "delivered"
+	}
+}
