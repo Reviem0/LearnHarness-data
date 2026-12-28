@@ -2,7 +2,7 @@
 	"id": "chat_my6d35oy_db1a3efe",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2026-12-27T21:29:48.946Z",
-	"updatedAt": "2026-12-28T00:56:54.234Z",
+	"updatedAt": "2026-12-28T01:05:26.464Z",
 	"messages": [
 		{
 			"id": "msg_my6d35wh_548bc7e8",
@@ -2946,6 +2946,179 @@
 			"durationMs": 6,
 			"thinkingLevel": "high",
 			"id": "msg_my6khh3u_f46d8865"
+		},
+		{
+			"id": "msg_my6krxwd_08c003ef",
+			"role": "toolResult",
+			"toolCallId": "toolu_01LuvT2JbktDND1fih9B6bfn",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":2,\"B\":1,\"C\":3,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"About $4$\",\"letter\":\"C\"}],\"correct\":false,\"confidence\":0}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "Keep **sigma** $= 2$ (so $\\sigma^2 = 4$) and set **rho** $= 0.9$. The models now mostly wobble *together*: $90\\%$ of each model's wobble is shared by all of them, and only the remainder is independent. Before you move **B**, predict roughly what the variance of the average will be at $B = 500$.",
+				"options": [
+					{
+						"index": 1,
+						"label": "About $3.6$"
+					},
+					{
+						"index": 2,
+						"label": "About $0.008$"
+					},
+					{
+						"index": 3,
+						"label": "About $4$"
+					},
+					{
+						"index": 4,
+						"label": "About $0.4$"
+					}
+				],
+				"optionOrder": {
+					"A": 2,
+					"B": 1,
+					"C": 3,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "About $4$",
+						"value": "c",
+						"index": 3
+					}
+				],
+				"answeredAt": "2026-12-28T01:05:02.541Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Split each model's wobble into a shared part and an independent part. The shared part is identical in every model, just like the offset, so averaging leaves it alone. It contributes $\\rho\\sigma^2 = 0.9 \\times 4 = 3.6$ no matter how many models you average. The independent part behaves like the $\\rho = 0$ case and shrinks by a factor of $B$: $(1-\\rho)\\sigma^2/B = 0.4/500 \\approx 0.0008$. The total is about $3.6$.\n\n- $0.008$ ($= 4/500$) is what you'd get by treating the models as independent.\n- $4$ assumes nothing cancels, which is only true at $\\rho = 1$.\n- $0.4$ keeps the independent part but drops the shared part, which is backwards: the independent part is what shrinks, and the shared part is what stays.",
+				"correct": false,
+				"confidence": 0
+			},
+			"isError": false,
+			"timestamp": 1798419902557
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01GorL1oE63zqeszWJnSiEte",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "## Correlated models: the part averaging can't remove\n\nYou picked \"about $4$\" at 0% confidence, so you were guessing. The answer is **about $3.6$**. Here's where that number comes from.\n\n### Split the wobble into two parts\nAt $\\rho = 0.9$, every model's wobble is made of two parts:\n\n$$\n\\varepsilon_b \\;=\\; \\underbrace{\\text{shared wobble}}_{\\text{identical in all } B \\text{ models}} \\;+\\; \\underbrace{\\text{own wobble}}_{\\text{independent per model}}\n$$\n\nThen apply the two facts you already have:\n- **The shared wobble acts like the offset.** It is the same number in every model on a given retrain, and averaging copies of one number returns that number. It survives in full. Its variance is $\\rho\\sigma^2$.\n- **Each model's own wobble acts like the $\\rho = 0$ case.** These are independent, so they cancel and their variance shrinks by a factor of $B$. Together they contribute $(1-\\rho)\\sigma^2/B$.\n\n> [!IMPORTANT]\n> Average $B$ models, each with variance $\\sigma^2$ and pairwise correlation $\\rho$:\n> $$\n> \\mathrm{Var}(\\text{average}) \\;=\\; \\underbrace{\\rho\\,\\sigma^2}_{\\text{floor: never shrinks}} \\;+\\; \\underbrace{\\frac{(1-\\rho)\\,\\sigma^2}{B}}_{\\text{shrinks to } 0 \\text{ as } B \\to \\infty}\n> $$\n\nWith $\\sigma^2 = 4$, $\\rho = 0.9$ and $B = 500$, that's $3.6 + 0.0008 \\approx 3.6$. **Adding models only removes the second term.** Once that term is gone, more models do nothing.\n\nYour answer of $4$ is exactly correct at $\\rho = 1$. There every wobble is fully shared, the floor is $1 \\cdot \\sigma^2 = \\sigma^2$, and the average behaves exactly like a single model. That's the \"always wobble together\" case from the previous step.\n\n### See it in the simulator\n1. Set **rho** $= 0.9$ and press **B** $= 1, 10, 100, 500$. In the stats panel, \"shrinking part\" falls to almost nothing, while \"floor (shared)\" stays at $3.6$. The blue histogram stays wide.\n2. Look at the line chart at the bottom. The curve flattens onto the dashed \"floor $\\rho\\sigma^2$\" line by roughly $B \\approx 20$. Everything after that adds nothing.\n3. Now lower **rho** to $0.3$ and then to $0.1$. The floor line drops, and the variance at $B = 500$ drops with it.\n\nStep 3 tells you which lever to pull. Once you have enough models, adding more of them doesn't help. **Making them less alike** does: lowering $\\rho$ lowers the floor.\n\nThis is the problem from the first probe question. $500$ bagged trees that all split on the same strong feature are nearly identical, so $\\rho$ is close to $1$ and the floor is close to one tree's variance. The lecture's fix, the random forest, works by lowering $\\rho$ (p. 7, \"decorrelates the trees\")."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2463,
+				"cacheRead": 50798,
+				"cacheWrite": 1792,
+				"totalTokens": 55055,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798419902574,
+			"cliContextWindow": 400000,
+			"durationMs": 23880,
+			"thinkingLevel": "high",
+			"id": "msg_my6ksgcf_7fa23012"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01GorL1oE63zqeszWJnSiEte",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798419926455,
+			"id": "msg_my6ksgcf_ec26fee5"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01Dd2qaJnmjShK83ehCvVGNf",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "correlation-limit",
+						"question": "Each model has variance $\\sigma^2 = 10$. You can build one of two ensembles:\n\n- **X:** $100$ models with pairwise correlation $\\rho = 0.5$\n- **Y:** $10$ models with pairwise correlation $\\rho = 0.1$\n\nWhich ensemble's average has the lower variance, and roughly what are the two variances?",
+						"options": [
+							{
+								"label": "Y: about $1.9$, against about $5.05$ for X",
+								"value": "a"
+							},
+							{
+								"label": "X: about $0.1$, against about $1.0$ for Y",
+								"value": "b"
+							},
+							{
+								"label": "X: about $0.05$, against about $0.9$ for Y",
+								"value": "c"
+							},
+							{
+								"label": "Neither: both stay at about $10$",
+								"value": "d"
+							}
+						],
+						"explanation": "Use $\\rho\\sigma^2 + \\frac{(1-\\rho)\\sigma^2}{B}$ for each ensemble.\n\n- **X:** $0.5 \\times 10 + \\frac{0.5 \\times 10}{100} = 5 + 0.05 = 5.05$\n- **Y:** $0.1 \\times 10 + \\frac{0.9 \\times 10}{10} = 1 + 0.9 = 1.9$\n\nY wins with ten times fewer models, because its floor ($1$) is much lower than X's ($5$). Once $B$ is large, the floor $\\rho\\sigma^2$ is what's left, so decorrelating the models helps more than adding more of them.\n\n- $0.1$ and $1.0$ come from $\\sigma^2/B$, which treats the models as independent.\n- $0.05$ and $0.9$ keep only the shrinking term and drop the floor.\n- \"Both about $10$\" assumes nothing cancels, which only happens at $\\rho = 1$.",
+						"correctAnswer": "a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798419926457,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_my6ksgcf_d78524e1"
 		}
 	],
 	"version": 2,
@@ -3304,6 +3477,30 @@
 					"outputTokens": 1625,
 					"cacheReadTokens": 24086,
 					"cacheWriteTokens": 26712,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "8b96579d-6845-4658-983c-5bdf83779efe",
+			"messageId": "msg_my6ksgcf_7fa23012",
+			"at": "2026-12-28T01:05:26.474Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2463,
+					"cacheReadTokens": 50798,
+					"cacheWriteTokens": 1792,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
