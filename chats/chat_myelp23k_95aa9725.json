@@ -2,7 +2,7 @@
 	"id": "chat_myelp23k_95aa9725",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2027-01-02T15:52:57.056Z",
-	"updatedAt": "2027-01-02T17:37:35.139Z",
+	"updatedAt": "2027-01-02T17:51:16.587Z",
 	"messages": [
 		{
 			"id": "msg_myelp27k_d35e3bec",
@@ -7304,6 +7304,223 @@
 			"durationMs": 5,
 			"thinkingLevel": "high",
 			"id": "msg_myepfmaq_2cada375"
+		},
+		{
+			"id": "msg_myepwohx_4d4d14b0",
+			"role": "toolResult",
+			"toolCallId": "toolu_01854FfhR6oo3QcvM8vNqcoG",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":2,\"C\":3,\"D\":4},\"answers\":[{\"index\":2,\"label\":\"About $0.13$\",\"letter\":\"B\"}],\"correct\":true,\"confidence\":50,\"thinking\":\"0.5-(2/10(0)+8/10(1-(9/64+25/64)))=0.125\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "A node has $10$ emails: $5$ spam and $5$ ham. A split sends $2$ spam and $0$ ham to the left, and $3$ spam and $5$ ham to the right. What is the impurity decrease of this split, using Gini?",
+				"options": [
+					{
+						"index": 1,
+						"label": "About $0.03$"
+					},
+					{
+						"index": 2,
+						"label": "About $0.13$"
+					},
+					{
+						"index": 3,
+						"label": "About $0.27$"
+					},
+					{
+						"index": 4,
+						"label": "About $0.38$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 3,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "About $0.13$",
+						"value": "correct",
+						"index": 2
+					}
+				],
+				"thinking": "0.5-(2/10(0)+8/10(1-(9/64+25/64)))=0.125",
+				"answeredAt": "2027-01-02T17:50:51.117Z",
+				"correctIndices": [
+					2
+				],
+				"explanation": "The left child is pure, so its impurity is $0$. The right child has $8$ emails:\n\n$$\n1 - \\left(\\left(\\tfrac38\\right)^2 + \\left(\\tfrac58\\right)^2\\right) = 1 - \\tfrac{34}{64} \\approx 0.469\n$$\n\nWeight by size, then subtract from the parent's $0.5$:\n\n$$\n0.5 - \\left(\\tfrac{2}{10}(0) + \\tfrac{8}{10}(0.469)\\right) = 0.5 - 0.375 = 0.125\n$$\n\n- **About $0.03$** subtracts the children's impurities without any weights, $0.5 - 0.469$.\n- **About $0.27$** uses a plain average of the two children, $0.5 - \\frac{0 + 0.469}{2}$.\n- **About $0.38$** is the impurity left **after** the split, not the decrease.",
+				"correct": true,
+				"confidence": 50
+			},
+			"isError": false,
+			"timestamp": 1798912251141
+		},
+		{
+			"id": "exchange_side_msg_myepfmaq_06c94e6a_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_myepfmaq_06c94e6a\n\nLearner:\nWhat is MDI?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_myepfmaq_06c94e6a",
+				"updates": [
+					{
+						"id": "ask_d857ca1d6966727f9d5df90ca0f51914",
+						"role": "user",
+						"text": "What is MDI?",
+						"at": "2027-01-02T17:40:41.060Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798911641060
+		},
+		{
+			"id": "exchange_side_msg_myepfmaq_06c94e6a_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_myepfmaq_06c94e6a\n\nHelper:\n**MDI** stands for **mean decrease in impurity**. It scores a feature by adding up the impurity decreases from every split in a tree that uses that feature, with splits that handle more data counting more, then averaging that total over all the trees in the forest. A high score means the feature did a lot of the work of making nodes purer during training.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_myepfmaq_06c94e6a",
+				"updates": [
+					{
+						"id": "msg_myepjlrh_acb4d96d",
+						"role": "assistant",
+						"text": "**MDI** stands for **mean decrease in impurity**. It scores a feature by adding up the impurity decreases from every split in a tree that uses that feature, with splits that handle more data counting more, then averaging that total over all the trees in the forest. A high score means the feature did a lot of the work of making nodes purer during training.",
+						"at": "2027-01-02T17:40:43.903Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_d857ca1d6966727f9d5df90ca0f51914",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798911643903
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01R5TY7xBwou49tNZ4Nt2HzW",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Your working is right at every step, and $0.125$ rounds to the $0.13$ in the option. You were at $50\\%$ confidence, but there is nothing to fix: you weighted each child by its size, added them, and subtracted from the parent's impurity.\n\n## From one split to one feature\n\nAs you read on the side, MDI (**mean decrease in impurity**) scores a feature by adding up the impurity decreases of the splits that use it. Before adding them, we need to know how much each split should count, because splits happen at nodes of very different sizes.\n\nHere are two splits from the same tree, which was trained on $100$ emails:\n\n| split | feature | emails at the node | before (spam, ham) | after (spam, ham) | impurity decrease at that node |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| A (the root) | $X_1$ | $100$ | $50, 50$ | $40, 10$ and $10, 40$ | $0.18$ |\n| B (deep in the tree) | $X_2$ | $10$ | $5, 5$ | $5, 0$ and $0, 5$ | $0.50$ |\n\nSplit B separates its emails perfectly. Split A leaves both of its children mixed."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2683,
+				"cacheRead": 24085,
+				"cacheWrite": 65141,
+				"totalTokens": 91911,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798912251224,
+			"cliContextWindow": 1000000,
+			"durationMs": 25348,
+			"thinkingLevel": "high",
+			"id": "msg_myepx84q_74ebc7ed"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01R5TY7xBwou49tNZ4Nt2HzW",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798912276573,
+			"id": "msg_myepx84q_90a2b903"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01JxB8gcUhPCs3vvz5d26RaU",
+					"name": "quiz",
+					"arguments": {
+						"type": "predict",
+						"nodeId": "mdi",
+						"question": "Look at the tree as a whole. By how much does each split lower the average impurity across **all $100$ emails**?",
+						"details": "Think about how many of the $100$ emails each split touches. In the thinking field, write what you did with $0.18$ and $0.50$.",
+						"options": [
+							{
+								"label": "A: $0.18$; B: $0.50$",
+								"value": "unweighted"
+							},
+							{
+								"label": "A: $0.18$; B: $0.05$",
+								"value": "correct"
+							},
+							{
+								"label": "A: $0.09$; B: $0.25$",
+								"value": "halved"
+							},
+							{
+								"label": "A: $0.18$; B: $0.45$",
+								"value": "wrongweight"
+							}
+						],
+						"explanation": "Weight each decrease by the fraction of the emails that reach the node:\n\n- **Split A:** all $100$ emails are at the root, so $\\frac{100}{100} \\times 0.18 = 0.18$.\n- **Split B:** only $10$ of the $100$ emails are at that node, so $\\frac{10}{100} \\times 0.50 = 0.05$. The other $90$ emails are not affected by it.\n\nSplit B looks better at its own node, but split A does more for the tree as a whole.\n\n- **B: $0.50$** counts B as if it had purified all $100$ emails.\n- **A: $0.09$; B: $0.25$** divides both by the number of splits, which ignores the node sizes.\n- **B: $0.45$** weights B by the $90$ emails that are **not** at its node.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798912276578,
+			"cliContextWindow": 1000000,
+			"durationMs": 6,
+			"thinkingLevel": "high",
+			"id": "msg_myepx84q_140b7bd1"
 		}
 	],
 	"version": 2,
@@ -8242,6 +8459,46 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_myepjlrh_acb4d96d",
+			"messageId": "msg_myepjlrh_acb4d96d",
+			"at": "2027-01-02T17:40:43.903Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 105,
+					"cacheReadTokens": 2861,
+					"cacheWriteTokens": 30431,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "6b49b18f-a028-4b5a-97be-bae1af0d758f",
+			"messageId": "msg_myepx84q_74ebc7ed",
+			"at": "2027-01-02T17:51:16.637Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2683,
+					"cacheReadTokens": 24085,
+					"cacheWriteTokens": 65141,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -8557,6 +8814,33 @@
 					"at": "2027-01-02T17:03:04.462Z",
 					"model": "claude-code:opus",
 					"requestId": "ask_a8961e82fdfba4e28ab0e30cc8572d9b"
+				}
+			]
+		},
+		{
+			"id": "side_msg_myepfmaq_06c94e6a",
+			"anchor": {
+				"messageId": "msg_myepfmaq_06c94e6a",
+				"partId": "msg_myepfmaq_06c94e6a-t0",
+				"blockIndex": 0,
+				"blockText": "Correct: the gradient is $0$ at $85$, yet moving to $95$ changes the prediction by $20$. That settles why forests need something other than gradients.\n\nThe lecture gives two replacements, and they look in different places:\n\n1. **MDI** looks at the **training record**: how much did each feature help while the trees were being built?\n2. **Permutation importance** looks at the **finished forest**: how much worse does it do when a feature is scrambled?\n\nWe'll take MDI first. It is built from one quantity you met in an earlier lecture, so here is a refresher.\n\n## How much one split helps\n\nA tree chooses splits that make its nodes **purer**, meaning closer to a single class. Gini impurity measures how mixed a node is:\n\n$$\nG = 1 - \\sum_k p_k^2\n$$\n\nwhere $p_k$ is the fraction of the node in class $k$. A pure node has $G = 0$, and a 50/50 node has $G = 0.5$.\n\nTake a node with $10$ emails, $5$ spam and $5$ ham, and split it:\n\n| node | spam | ham | impurity |\n| :--- | :---: | :---: | :---: |\n| parent ($10$) | $5$ | $5$ | $1 - (0.5^2 + 0.5^2) = 0.5$ |\n| left child ($4$) | $4$ | $0$ | $0$ |\n| right child ($6$) | $1$ | $5$ | $1 - \\left(\\frac{1}{36} + \\frac{25}{36}\\right) \\approx 0.278$ |\n\nThe children have different sizes, so each one counts in proportion to how many emails it holds:\n\n$$\n\\text{impurity after} = \\frac{4}{10}(0) + \\frac{6}{10}(0.278) \\approx 0.167\n$$\n\n$$\n\\text{impurity decrease} = \\underbrace{0.5}_{\\text{before}} - \\underbrace{0.167}_{\\text{after}} \\approx 0.333\n$$\n\n> [!IMPORTANT]\n> Impurity decrease = the parent's impurity minus the **size-weighted** average impurity of its children."
+			},
+			"open": true,
+			"createdAt": "2027-01-02T17:40:41.060Z",
+			"messages": [
+				{
+					"id": "ask_d857ca1d6966727f9d5df90ca0f51914",
+					"role": "user",
+					"text": "What is MDI?",
+					"at": "2027-01-02T17:40:41.060Z"
+				},
+				{
+					"id": "msg_myepjlrh_acb4d96d",
+					"role": "assistant",
+					"text": "**MDI** stands for **mean decrease in impurity**. It scores a feature by adding up the impurity decreases from every split in a tree that uses that feature, with splits that handle more data counting more, then averaging that total over all the trees in the forest. A high score means the feature did a lot of the work of making nodes purer during training.",
+					"at": "2027-01-02T17:40:43.903Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_d857ca1d6966727f9d5df90ca0f51914"
 				}
 			]
 		}
