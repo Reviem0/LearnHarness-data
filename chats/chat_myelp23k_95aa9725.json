@@ -2,7 +2,7 @@
 	"id": "chat_myelp23k_95aa9725",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2027-01-02T15:52:57.056Z",
-	"updatedAt": "2027-01-02T18:30:22.428Z",
+	"updatedAt": "2027-01-02T18:31:14.387Z",
 	"messages": [
 		{
 			"id": "msg_myelp27k_d35e3bec",
@@ -8907,6 +8907,193 @@
 			"durationMs": 6,
 			"thinkingLevel": "high",
 			"id": "msg_myerbi6y_be95ca56"
+		},
+		{
+			"id": "msg_myercct4_936bf80f",
+			"role": "toolResult",
+			"toolCallId": "toolu_01P1FxsnNeTpcCWsmFjFuSic",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":4,\"C\":2,\"D\":1},\"answers\":[{\"index\":1,\"label\":\"1: permutation; 2: MDI; 3: permutation\",\"letter\":\"A\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Choose the better method for each situation:\n\n1. You have a trained **neural network** and want to rank its features by how much its accuracy depends on them.\n2. You have a forest with $10{,}000$ features and want a **rough ranking right away**, with no extra computation.\n3. Your forest uses both yes/no features and features with thousands of distinct values, and you need a ranking that is **fair to both**.",
+				"options": [
+					{
+						"index": 1,
+						"label": "1: permutation; 2: MDI; 3: permutation"
+					},
+					{
+						"index": 2,
+						"label": "1: permutation; 2: permutation; 3: MDI"
+					},
+					{
+						"index": 3,
+						"label": "1: permutation; 2: MDI; 3: MDI"
+					},
+					{
+						"index": 4,
+						"label": "1: MDI; 2: MDI; 3: permutation"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 4,
+					"C": 2,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "1: permutation; 2: MDI; 3: permutation",
+						"value": "correct",
+						"index": 1
+					}
+				],
+				"answeredAt": "2027-01-02T18:31:02.091Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "1. **Permutation.** A neural network has no nodes to purify, so MDI doesn't exist for it. Shuffling a column and scoring again works for any fitted model.\n2. **MDI.** Its numbers were already computed while the forest was being built. Permutation importance would need another $10{,}000$ scorings.\n3. **Permutation.** MDI favours features with many distinct values, because they offer more chances for an accidental split. Accidental splits don't help on unseen data, so permutation importance gives them little credit.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798914662104
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01D2muDe9BR5c41GuJ2Pa33c",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "All three are right, and that was the last new material.\n\n## Final review\n\nYou can now follow a forest through the whole lecture: **build** it, **test** it and **explain** it. The last question covers all three stages. I'm not summarising first, because answering from memory shows better what has stuck. The summary comes afterwards.\n\nSeveral statements go back to ideas from the opening questions. Judge each one separately, by working out *why* it would be true or false."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1461,
+				"cacheRead": 103701,
+				"cacheWrite": 2256,
+				"totalTokens": 107420,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798914662180,
+			"cliContextWindow": 400000,
+			"durationMs": 12189,
+			"thinkingLevel": "high",
+			"id": "msg_myercmaa_dbbc5406"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01D2muDe9BR5c41GuJ2Pa33c",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798914674374,
+			"id": "msg_myercmaa_0f381f56"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01RovvTsKhfVQfNjH8q6GGNG",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "forest-explained",
+						"question": "You have a random forest of $500$ deep trees. Which of these statements are true? Select **all** that apply.",
+						"details": "In the thinking field, say what is wrong with each statement you reject.",
+						"multiSelect": true,
+						"options": [
+							{
+								"label": "Growing $5{,}000$ trees instead would shrink the shared variance $\\rho\\sigma^2$",
+								"value": "moretrees"
+							},
+							{
+								"label": "Drawing $m$ random features at each node makes the trees' errors less alike",
+								"value": "decorrelate"
+							},
+							{
+								"label": "Its out-of-bag error judges each email by a majority vote of all $500$ trees",
+								"value": "oob_all"
+							},
+							{
+								"label": "It can rely heavily on a feature whose gradient is $0$",
+								"value": "gradient"
+							},
+							{
+								"label": "Its single trees are usually more accurate than those of a bagged ensemble",
+								"value": "bettertrees"
+							},
+							{
+								"label": "It can give a useless feature an MDI score well above $0$",
+								"value": "mdi_noise"
+							}
+						],
+						"explanation": "**True:**\n\n- **Random features at each node** sometimes hide the strongest feature, so the trees start differently and make different mistakes. That lowers $\\rho$.\n- **Gradient of $0$:** a forest is a staircase, so a tiny nudge changes nothing for any feature, important or not.\n- **MDI above $0$ for a useless feature:** MDI credits accidental splits on the training data, especially for features with many distinct values.\n\n**False:**\n\n- **More trees** shrink only the own part, $\\frac{(1-\\rho)\\sigma^2}{B}$. The shared part doesn't depend on $B$.\n- **Out-of-bag error** uses only the trees that never saw the email, about $185$ of the $500$.\n- **Single trees** in a forest are usually slightly **worse**, because good features are often hidden from them. The gain comes from averaging trees that are less alike.",
+						"correctAnswer": [
+							"decorrelate",
+							"gradient",
+							"mdi_noise"
+						]
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798914674378,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_myercmaa_d5569d85"
 		}
 	],
 	"version": 2,
@@ -10077,6 +10264,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "886213e6-6477-4991-bbdd-fde2a9a77990",
+			"messageId": "msg_myercmaa_dbbc5406",
+			"at": "2027-01-02T18:31:14.448Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1461,
+					"cacheReadTokens": 103701,
+					"cacheWriteTokens": 2256,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -10396,6 +10607,51 @@
 							"outputTokens": 596,
 							"cacheReadTokens": 0,
 							"cacheWriteTokens": 18685,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1798914626566,
+			"at": "2027-01-02T18:31:32.325Z",
+			"durationMs": 65754,
+			"stats": {
+				"nodes": 2,
+				"chains": 1
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 4,
+							"outputTokens": 1007,
+							"cacheReadTokens": 14402,
+							"cacheWriteTokens": 11490,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 4,
+							"outputTokens": 613,
+							"cacheReadTokens": 8800,
+							"cacheWriteTokens": 5632,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						},
+						{
+							"inputTokens": 2,
+							"outputTokens": 76,
+							"cacheReadTokens": 6642,
+							"cacheWriteTokens": 5575,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}
