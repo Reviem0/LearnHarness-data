@@ -2,7 +2,7 @@
 	"id": "chat_myerj5g2_10872aad",
 	"title": "Boosting",
 	"createdAt": "2027-01-02T18:36:19.154Z",
-	"updatedAt": "2027-01-02T18:55:44.593Z",
+	"updatedAt": "2027-01-02T18:59:23.150Z",
 	"messages": [
 		{
 			"id": "msg_myerj5jd_84449d22",
@@ -3120,6 +3120,144 @@
 				}
 			},
 			"timestamp": 1798916144592
+		},
+		{
+			"id": "steer_job_myes83w1_09864c70",
+			"role": "custom",
+			"customType": "subagent-steer",
+			"content": "Research complete — the researcher's full brief follows. Weave it into the lesson and cite its sources when you use its findings:\n\n## Summary\nThe penalty Ω applies to each tree: it charges for the **number of leaves T** (γ) and applies an **L2 penalty to the leaf weights** (λ), plus L1 (α) in the library only. **It has no term for the number of trees**, which is set by the number of boosting rounds, optionally cut short by early stopping. The lecturer's statement is wrong; the slide is right that weights are regularised, but L1 is library-only and off by default, and \"L1 and L2\" leaves out the γT leaf penalty.\n\n## Findings\n\n1. **The paper's formula has γ and λ only** (p. 2, Eq. 2). [Chen & Guestrin](https://arxiv.org/pdf/1603.02754)\n\n   L(φ) = Σᵢ l(ŷᵢ, yᵢ) + Σₖ Ω(fₖ), where **Ω(f) = γT + ½λ‖w‖²**\n\n   - T is the number of **leaves** in one tree.\n   - w is the vector of **leaf weights** (the score in each leaf), so ‖w‖² = Σⱼ wⱼ² over the leaves (p. 3, Eq. 4).\n   - K, a different symbol, is the number of **trees**.\n\n   The paper says the extra term \"helps to smooth the final learnt weights to avoid over-fitting\" (p. 2). Searching the paper for \"L1\" and \"alpha\" found nothing. The [official tutorial](https://xgboost.readthedocs.io/en/stable/tutorials/model.html) gives the same formula, written ω(f) = γT + ½λ Σⱼ₌₁ᵀ wⱼ².\n\n2. **What each term does** (p. 3). [Paper](https://arxiv.org/pdf/1603.02754)\n   - **λ** shrinks each leaf's optimal weight: wⱼ* = −Gⱼ/(Hⱼ + λ), where Gⱼ and Hⱼ are the sums of the loss's first and second derivatives over the examples in that leaf.\n   - **γ** is subtracted from the gain of every split, because a split adds one leaf: Gain = ½[G_L²/(H_L+λ) + G_R²/(H_R+λ) − (G_L+G_R)²/(H_L+H_R+λ)] − γ.\n\n3. **Which symbols appear where.** [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n\n   | Symbol | Paper | Library | Tree-booster default | Documented meaning |\n   |---|---|---|---|---|\n   | γ | yes | `gamma` / `min_split_loss` | 0 | minimum loss reduction needed to split a leaf |\n   | λ | yes | `lambda` / `reg_lambda` | 1 | L2 regularisation on weights |\n   | α | **no** | `alpha` / `reg_alpha` | 0 | L1 regularisation on weights |\n\n   With default settings, only the L2 term is active.\n\n4. **How L1 enters (read from source code; the docs give no formula).** The current [split_gain.h](https://raw.githubusercontent.com/dmlc/xgboost/master/src/tree/split_gain.h) states the per-leaf objective as G·w + ½(H+λ)w² + α|w|. The library's penalty is therefore effectively γT + ½λΣwⱼ² + αΣ|wⱼ| (my assembly of the pieces). The optimal weight becomes −T_α(G)/(H+λ), where T_α moves G toward zero by α and gives 0 if |G| ≤ α.\n\n5. **The number of trees is not what Ω controls.**\n   - In Eq. 2, Ω is computed tree by tree and then summed. K appears only as the range of the sum (p. 2). [Paper](https://arxiv.org/pdf/1603.02754)\n   - Training adds one tree per step (in the basic single-output case), and only the new tree's Ω(f_t) is optimised. Earlier trees are constants. [Tutorial](https://xgboost.readthedocs.io/en/stable/tutorials/model.html)\n   - A large γ makes trees **smaller**, not fewer. The docs note that a tree with no splits \"might still contain a single terminal node with a non-zero score\". [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n   - **Subtlety a sharp student might raise:** every tree has at least one leaf, so on paper the summed penalty does grow by at least γ per extra tree. That is a consequence of counting leaves. The training procedure does not use it to decide when to stop adding trees.\n\n6. **What does control the number of trees.**\n   - **Native Python API:** `num_boost_round` in `xgb.train`, \"Number of boosting iterations\", default 10. [training.py](https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/training.py)\n   - **scikit-learn API:** `n_estimators`, described as \"Number of gradient boosted trees. Equivalent to number of boosting rounds.\" The source defines a default of 100. [sklearn.py](https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/sklearn.py)\n   - **Early stopping:** `early_stopping_rounds` stops training when the validation metric stops improving. `xgb.train` returns the model from the **last** iteration, not the best one. [Python intro](https://xgboost.readthedocs.io/en/stable/python/python_intro.html) The scikit-learn `predict` uses the best iteration automatically. [Estimator docs](https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html)\n   - **Rounds and trees are not always equal.** `num_parallel_tree` builds several trees per round, and multi-class or multi-target models by default use one model per target. [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n\n7. **Other overfitting controls are separate from Ω.** The paper presents shrinkage (η) and column subsampling as \"additional techniques\" besides the regularised objective (p. 3, §2.3). [Paper](https://arxiv.org/pdf/1603.02754)\n\n**Suggested wording for the lesson:** \"XGBoost penalises each tree for having many leaves (γT) and large leaf scores (½λΣw²). The library also offers an L1 penalty on leaf scores (α), off by default. The number of trees is not penalised by a term of its own; you set it with the number of boosting rounds, often with early stopping.\"\n\n## Sources\n- Kept: Chen & Guestrin, *XGBoost: A Scalable Tree Boosting System*, arXiv v3 of the KDD 2016 paper (https://arxiv.org/pdf/1603.02754): primary source; page numbers refer to this PDF.\n- Kept: Introduction to Boosted Trees, docs 3.5.0 (https://xgboost.readthedocs.io/en/stable/tutorials/model.html): official derivation.\n- Kept: XGBoost Parameters (https://xgboost.readthedocs.io/en/stable/parameter.html): official definitions and defaults.\n- Kept: Python intro and scikit-learn estimator pages (https://xgboost.readthedocs.io/en/stable/python/python_intro.html, https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html): early stopping.\n- Kept: `split_gain.h`, `training.py`, `sklearn.py` on the dmlc/xgboost master branch (links above): how α is applied, and the round-count arguments.\n- Dropped: xgboost.org \"Reader's Encyclopedia\" pages, which are not the official documentation; tuning blogs and forum threads, which are secondary; an old-commit `param.h`, which is outdated.\n\n## Gaps\n- **Source version:** the code was read from the master branch, which may differ slightly from the 3.5.0 release the docs describe.\n- **Scale of γ (side issue, not verified):** the code appears to compute split gain without the paper's factor of ½. If so, a library `gamma` value would act like half that value in the paper's formula, although the docs call them the same γ. I did not check the exact line that computes the gain, so don't teach this without checking it. It does not affect the answer above.\n- **Lecturer's intent:** I can't tell what was meant. Mixing up T (leaves per tree) with K (number of trees) is a plausible explanation, but that is a guess.",
+			"display": true,
+			"details": {
+				"jobId": "job_myes83w1_09864c70",
+				"kind": "research",
+				"toolCallId": "toolu_0196rn4z1zAMjES3SepD71w9",
+				"result": {
+					"brief": "## Summary\nThe penalty Ω applies to each tree: it charges for the **number of leaves T** (γ) and applies an **L2 penalty to the leaf weights** (λ), plus L1 (α) in the library only. **It has no term for the number of trees**, which is set by the number of boosting rounds, optionally cut short by early stopping. The lecturer's statement is wrong; the slide is right that weights are regularised, but L1 is library-only and off by default, and \"L1 and L2\" leaves out the γT leaf penalty.\n\n## Findings\n\n1. **The paper's formula has γ and λ only** (p. 2, Eq. 2). [Chen & Guestrin](https://arxiv.org/pdf/1603.02754)\n\n   L(φ) = Σᵢ l(ŷᵢ, yᵢ) + Σₖ Ω(fₖ), where **Ω(f) = γT + ½λ‖w‖²**\n\n   - T is the number of **leaves** in one tree.\n   - w is the vector of **leaf weights** (the score in each leaf), so ‖w‖² = Σⱼ wⱼ² over the leaves (p. 3, Eq. 4).\n   - K, a different symbol, is the number of **trees**.\n\n   The paper says the extra term \"helps to smooth the final learnt weights to avoid over-fitting\" (p. 2). Searching the paper for \"L1\" and \"alpha\" found nothing. The [official tutorial](https://xgboost.readthedocs.io/en/stable/tutorials/model.html) gives the same formula, written ω(f) = γT + ½λ Σⱼ₌₁ᵀ wⱼ².\n\n2. **What each term does** (p. 3). [Paper](https://arxiv.org/pdf/1603.02754)\n   - **λ** shrinks each leaf's optimal weight: wⱼ* = −Gⱼ/(Hⱼ + λ), where Gⱼ and Hⱼ are the sums of the loss's first and second derivatives over the examples in that leaf.\n   - **γ** is subtracted from the gain of every split, because a split adds one leaf: Gain = ½[G_L²/(H_L+λ) + G_R²/(H_R+λ) − (G_L+G_R)²/(H_L+H_R+λ)] − γ.\n\n3. **Which symbols appear where.** [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n\n   | Symbol | Paper | Library | Tree-booster default | Documented meaning |\n   |---|---|---|---|---|\n   | γ | yes | `gamma` / `min_split_loss` | 0 | minimum loss reduction needed to split a leaf |\n   | λ | yes | `lambda` / `reg_lambda` | 1 | L2 regularisation on weights |\n   | α | **no** | `alpha` / `reg_alpha` | 0 | L1 regularisation on weights |\n\n   With default settings, only the L2 term is active.\n\n4. **How L1 enters (read from source code; the docs give no formula).** The current [split_gain.h](https://raw.githubusercontent.com/dmlc/xgboost/master/src/tree/split_gain.h) states the per-leaf objective as G·w + ½(H+λ)w² + α|w|. The library's penalty is therefore effectively γT + ½λΣwⱼ² + αΣ|wⱼ| (my assembly of the pieces). The optimal weight becomes −T_α(G)/(H+λ), where T_α moves G toward zero by α and gives 0 if |G| ≤ α.\n\n5. **The number of trees is not what Ω controls.**\n   - In Eq. 2, Ω is computed tree by tree and then summed. K appears only as the range of the sum (p. 2). [Paper](https://arxiv.org/pdf/1603.02754)\n   - Training adds one tree per step (in the basic single-output case), and only the new tree's Ω(f_t) is optimised. Earlier trees are constants. [Tutorial](https://xgboost.readthedocs.io/en/stable/tutorials/model.html)\n   - A large γ makes trees **smaller**, not fewer. The docs note that a tree with no splits \"might still contain a single terminal node with a non-zero score\". [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n   - **Subtlety a sharp student might raise:** every tree has at least one leaf, so on paper the summed penalty does grow by at least γ per extra tree. That is a consequence of counting leaves. The training procedure does not use it to decide when to stop adding trees.\n\n6. **What does control the number of trees.**\n   - **Native Python API:** `num_boost_round` in `xgb.train`, \"Number of boosting iterations\", default 10. [training.py](https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/training.py)\n   - **scikit-learn API:** `n_estimators`, described as \"Number of gradient boosted trees. Equivalent to number of boosting rounds.\" The source defines a default of 100. [sklearn.py](https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/sklearn.py)\n   - **Early stopping:** `early_stopping_rounds` stops training when the validation metric stops improving. `xgb.train` returns the model from the **last** iteration, not the best one. [Python intro](https://xgboost.readthedocs.io/en/stable/python/python_intro.html) The scikit-learn `predict` uses the best iteration automatically. [Estimator docs](https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html)\n   - **Rounds and trees are not always equal.** `num_parallel_tree` builds several trees per round, and multi-class or multi-target models by default use one model per target. [Parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html)\n\n7. **Other overfitting controls are separate from Ω.** The paper presents shrinkage (η) and column subsampling as \"additional techniques\" besides the regularised objective (p. 3, §2.3). [Paper](https://arxiv.org/pdf/1603.02754)\n\n**Suggested wording for the lesson:** \"XGBoost penalises each tree for having many leaves (γT) and large leaf scores (½λΣw²). The library also offers an L1 penalty on leaf scores (α), off by default. The number of trees is not penalised by a term of its own; you set it with the number of boosting rounds, often with early stopping.\"\n\n## Sources\n- Kept: Chen & Guestrin, *XGBoost: A Scalable Tree Boosting System*, arXiv v3 of the KDD 2016 paper (https://arxiv.org/pdf/1603.02754): primary source; page numbers refer to this PDF.\n- Kept: Introduction to Boosted Trees, docs 3.5.0 (https://xgboost.readthedocs.io/en/stable/tutorials/model.html): official derivation.\n- Kept: XGBoost Parameters (https://xgboost.readthedocs.io/en/stable/parameter.html): official definitions and defaults.\n- Kept: Python intro and scikit-learn estimator pages (https://xgboost.readthedocs.io/en/stable/python/python_intro.html, https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html): early stopping.\n- Kept: `split_gain.h`, `training.py`, `sklearn.py` on the dmlc/xgboost master branch (links above): how α is applied, and the round-count arguments.\n- Dropped: xgboost.org \"Reader's Encyclopedia\" pages, which are not the official documentation; tuning blogs and forum threads, which are secondary; an old-commit `param.h`, which is outdated.\n\n## Gaps\n- **Source version:** the code was read from the master branch, which may differ slightly from the 3.5.0 release the docs describe.\n- **Scale of γ (side issue, not verified):** the code appears to compute split gain without the paper's factor of ½. If so, a library `gamma` value would act like half that value in the paper's formula, although the docs call them the same γ. I did not check the exact line that computes the gain, so don't teach this without checking it. It does not affect the answer above.\n- **Lecturer's intent:** I can't tell what was meant. Mixing up T (leaves per tree) with K (number of trees) is a plausible explanation, but that is a guess.",
+					"sources": [
+						{
+							"title": "Chen & Guestrin",
+							"url": "https://arxiv.org/pdf/1603.02754"
+						},
+						{
+							"title": "official tutorial",
+							"url": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html"
+						},
+						{
+							"title": "Parameter docs",
+							"url": "https://xgboost.readthedocs.io/en/stable/parameter.html"
+						},
+						{
+							"title": "split_gain.h",
+							"url": "https://raw.githubusercontent.com/dmlc/xgboost/master/src/tree/split_gain.h"
+						},
+						{
+							"title": "training.py",
+							"url": "https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/training.py"
+						},
+						{
+							"title": "sklearn.py",
+							"url": "https://raw.githubusercontent.com/dmlc/xgboost/master/python-package/xgboost/sklearn.py"
+						},
+						{
+							"title": "Python intro",
+							"url": "https://xgboost.readthedocs.io/en/stable/python/python_intro.html"
+						},
+						{
+							"title": "Estimator docs",
+							"url": "https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html"
+						}
+					]
+				}
+			},
+			"timestamp": 1798916354611
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01WckVCxvHJ1Z8jJavNYxj5t",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "The XGBoost check is back. The slide and the captions are each partly off:\n\n| Source | What it says is penalised | Verdict |\n| :--- | :--- | :--- |\n| Captions (37:22) | the number of trees | Not correct. You set that yourself as the number of boosting rounds, often with early stopping. |\n| Slide p. 32 | L1 and L2 terms | Partly right. The original paper penalises the number of **leaves in each tree** and the **L2** size of the leaf values. L1 is an extra option in the software, off by default. |\n\nSources: [Chen & Guestrin, p. 2, Eq. 2](https://arxiv.org/pdf/1603.02754) and the [XGBoost parameter docs](https://xgboost.readthedocs.io/en/stable/parameter.html).\n\nYou don't need to learn this now. We'll cover it in the XGBoost step, once leaf values and boosting rounds are familiar. The plan and the map stay the same.\n\n**Are you happy with the plan, or would you change anything?** Once you confirm, we'll start with the house prices."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 645,
+				"cacheRead": 24085,
+				"cacheWrite": 73704,
+				"totalTokens": 98436,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798916355430,
+			"cliContextWindow": 1000000,
+			"durationMs": 6477,
+			"thinkingLevel": "high",
+			"id": "msg_myesctcd_9d81c8fb"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01WckVCxvHJ1Z8jJavNYxj5t",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798916361907,
+			"id": "msg_myesctcd_db8f4e6d"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 12,
+				"cacheRead": 97789,
+				"cacheWrite": 656,
+				"totalTokens": 98459,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "stop",
+			"timestamp": 1798916361910,
+			"cliContextWindow": 400000,
+			"durationMs": 1237,
+			"thinkingLevel": "high",
+			"id": "msg_myesctcd_31f513ed"
 		}
 	],
 	"version": 2,
@@ -3398,6 +3536,30 @@
 					"outputTokens": 13,
 					"cacheReadTokens": 92939,
 					"cacheWriteTokens": 6269,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "a142fcc1-5431-4d5a-ae68-2f3834a68bda",
+			"messageId": "msg_myesctcd_9d81c8fb",
+			"at": "2027-01-02T18:59:23.161Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 645,
+					"cacheReadTokens": 24085,
+					"cacheWriteTokens": 73704,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 12,
+					"cacheReadTokens": 97789,
+					"cacheWriteTokens": 656,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				}
