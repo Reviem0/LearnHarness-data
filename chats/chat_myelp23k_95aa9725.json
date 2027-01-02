@@ -2,7 +2,7 @@
 	"id": "chat_myelp23k_95aa9725",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2027-01-02T15:52:57.056Z",
-	"updatedAt": "2027-01-02T18:29:21.160Z",
+	"updatedAt": "2027-01-02T18:30:22.428Z",
 	"messages": [
 		{
 			"id": "msg_myelp27k_d35e3bec",
@@ -8733,6 +8733,180 @@
 			"durationMs": 5,
 			"thinkingLevel": "high",
 			"id": "msg_myera6x3_1dcb72ed"
+		},
+		{
+			"id": "msg_myerb4cz_f5a55305",
+			"role": "toolResult",
+			"toolCallId": "toolu_01QmpF1AwVn72D6ZtHaeNKJG",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":1,\"C\":4,\"D\":2},\"answers\":[{\"index\":4,\"label\":\"Train $1$ time; score $21$ times\",\"letter\":\"D\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "You have data with $20$ features and want the permutation importance of every feature, using a random forest of $500$ trees. Each column is shuffled once. How many times do you **train a forest**, and how many times do you **score** one?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Train $21$ times; score $21$ times"
+					},
+					{
+						"index": 2,
+						"label": "Train $1$ time; score $20$ times"
+					},
+					{
+						"index": 3,
+						"label": "Train $500$ times; score $21$ times"
+					},
+					{
+						"index": 4,
+						"label": "Train $1$ time; score $21$ times"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 1,
+					"C": 4,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Train $1$ time; score $21$ times",
+						"value": "correct",
+						"index": 4
+					}
+				],
+				"answeredAt": "2027-01-02T18:30:04.488Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "- **Training:** the forest is grown once, at the start. Its $500$ trees are all part of that one forest.\n- **Scoring:** once for the baseline, then once for each of the $20$ shuffled columns, which makes $1 + 20 = 21$.\n\nThe other options:\n\n- **Score $20$ times** leaves out the baseline. Without it, there is nothing to subtract the shuffled scores from.\n- **Train $21$ times** grows a new forest for each score, but shuffling changes only the data.\n- **Train $500$ times** counts the trees instead of the forest.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798914604499
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_012nThPR69LoQQreS9TMVsUc",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "**What I'm doing:** comparing the two importance methods, the last new material, before a final review of the whole lecture.\n\n$1$ training and $21$ scorings is correct: one baseline plus one score per feature.\n\n## MDI and permutation importance side by side\n\n| | MDI | permutation importance |\n| :--- | :--- | :--- |\n| **what it asks** | how much did this feature purify the nodes during training? | how much worse does the finished model do without this feature's information? |\n| **data used** | training data | unseen data, such as out-of-bag |\n| **extra cost** | almost none | one more scoring per feature |\n| **features with many distinct values** | inflated | much less affected |\n| **a pure noise feature** | can score well above $0$ | scores near $0$ |\n| **works for** | trees and forests only | any fitted model |\n\nMost of the rows follow from the first one. MDI reads the training record, so it is fast, needs a tree, and repeats the training accidents. Permutation importance tests the finished model, so it is slower, works for any model, and ignores accidents that don't carry over.\n\n## The lecture's example: Iris flowers\n\nSlide p. 17 ranks four measurements used to classify iris flowers by species:\n\n| feature | importance |\n| :--- | :---: |\n| petal width | $0.42$ |\n| petal length | $0.38$ |\n| sepal length | $0.15$ |\n| sepal width | $0.05$ |\n\nThe two petal measurements account for $0.80$ of the total, so the forest separates the species mostly by their petals. A ranking like this also suggests how to simplify a model: sepal width is the first feature to try leaving out.\n\nThe slide doesn't say which method produced these numbers. They add up to $1$, which fits rescaled MDI, but that is my inference."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2081,
+				"cacheRead": 101903,
+				"cacheWrite": 1798,
+				"totalTokens": 105784,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798914604559,
+			"cliContextWindow": 400000,
+			"durationMs": 17849,
+			"thinkingLevel": "high",
+			"id": "msg_myerbi6y_ed4725a9"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_012nThPR69LoQQreS9TMVsUc",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798914622413,
+			"id": "msg_myerbi6y_59577991"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01P1FxsnNeTpcCWsmFjFuSic",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "forest-explained",
+						"question": "Choose the better method for each situation:\n\n1. You have a trained **neural network** and want to rank its features by how much its accuracy depends on them.\n2. You have a forest with $10{,}000$ features and want a **rough ranking right away**, with no extra computation.\n3. Your forest uses both yes/no features and features with thousands of distinct values, and you need a ranking that is **fair to both**.",
+						"details": "In the thinking field, give the one fact that decided each situation.",
+						"options": [
+							{
+								"label": "1: MDI; 2: MDI; 3: permutation",
+								"value": "mdi_nn"
+							},
+							{
+								"label": "1: permutation; 2: MDI; 3: MDI",
+								"value": "mdi_fair"
+							},
+							{
+								"label": "1: permutation; 2: MDI; 3: permutation",
+								"value": "correct"
+							},
+							{
+								"label": "1: permutation; 2: permutation; 3: MDI",
+								"value": "reversed"
+							}
+						],
+						"explanation": "1. **Permutation.** A neural network has no nodes to purify, so MDI doesn't exist for it. Shuffling a column and scoring again works for any fitted model.\n2. **MDI.** Its numbers were already computed while the forest was being built. Permutation importance would need another $10{,}000$ scorings.\n3. **Permutation.** MDI favours features with many distinct values, because they offer more chances for an accidental split. Accidental splits don't help on unseen data, so permutation importance gives them little credit.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798914622418,
+			"cliContextWindow": 400000,
+			"durationMs": 6,
+			"thinkingLevel": "high",
+			"id": "msg_myerbi6y_be95ca56"
 		}
 	],
 	"version": 2,
@@ -9879,6 +10053,30 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "ba781cb2-d2d9-4433-9b20-e602f48c5bb2",
+			"messageId": "msg_myerbi6y_ed4725a9",
+			"at": "2027-01-02T18:30:22.493Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2081,
+					"cacheReadTokens": 101903,
+					"cacheWriteTokens": 1798,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -10161,6 +10359,43 @@
 							"outputTokens": 603,
 							"cacheReadTokens": 18560,
 							"cacheWriteTokens": 2399,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"startedAt": 1798914561283,
+			"at": "2027-01-02T18:30:26.559Z",
+			"durationMs": 65269,
+			"stats": {
+				"nodes": 15,
+				"chains": 9
+			},
+			"stages": {
+				"extractor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 4,
+							"outputTokens": 2441,
+							"cacheReadTokens": 15740,
+							"cacheWriteTokens": 17071,
+							"cacheWrite1hTokens": 0,
+							"reasoningTokens": 0
+						}
+					]
+				},
+				"auditor": {
+					"model": "claude-code:sonnet",
+					"steps": [
+						{
+							"inputTokens": 2,
+							"outputTokens": 596,
+							"cacheReadTokens": 0,
+							"cacheWriteTokens": 18685,
 							"cacheWrite1hTokens": 0,
 							"reasoningTokens": 0
 						}
