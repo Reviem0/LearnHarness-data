@@ -2,7 +2,7 @@
 	"id": "chat_myelp23k_95aa9725",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2027-01-02T15:52:57.056Z",
-	"updatedAt": "2027-01-02T17:32:57.054Z",
+	"updatedAt": "2027-01-02T17:37:35.139Z",
 	"messages": [
 		{
 			"id": "msg_myelp27k_d35e3bec",
@@ -7130,6 +7130,180 @@
 			"durationMs": 7,
 			"thinkingLevel": "high",
 			"id": "msg_myep9nq5_afc6fbe3"
+		},
+		{
+			"id": "msg_myepfavp_e2180a1e",
+			"role": "toolResult",
+			"toolCallId": "toolu_016V2oPXCtR7GMLrfPjj11oR",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":1,\"C\":2,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"Gradient $0$; change $+20$\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":90}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "A new forest averages two trees, with size as the only feature:\n\n| | question | yes | no |\n| :--- | :---: | :---: | :---: |\n| tree 1 | size at most $80$? | $100$ | $180$ |\n| tree 2 | size at most $90$? | $120$ | $160$ |\n\nA house has size $85$ m². What is the forest's gradient for size there, and how much does the prediction change if the size goes from $85$ to $95$?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Gradient $0$; change $+40$"
+					},
+					{
+						"index": 2,
+						"label": "Gradient $0$; change $0$"
+					},
+					{
+						"index": 3,
+						"label": "Gradient $0$; change $+20$"
+					},
+					{
+						"index": 4,
+						"label": "Gradient $2$; change $+20$"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 1,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "Gradient $0$; change $+20$",
+						"value": "correct",
+						"index": 3
+					}
+				],
+				"answeredAt": "2027-01-02T17:37:20.325Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "| size | tree 1 | tree 2 | forest |\n| :---: | :---: | :---: | :---: |\n| $85$ | $180$ | $120$ | $150$ |\n| $95$ | $180$ | $160$ | $170$ |\n\nThe change is $170 - 150 = +20$. The gradient at $85$ is $0$, because a tiny nudge from $85$ crosses neither $80$ nor $90$.\n\n- **Change $0$** takes the zero gradient to mean that size can never matter, but going to $95$ crosses tree 2's threshold.\n- **Change $+40$** is tree 2's own jump. The forest averages two trees, so it moves by half of that.\n- **Gradient $2$** is $\\frac{20}{10}$, the average slope over the whole move. The gradient asks about a tiny nudge at $85$ itself.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1798911440341
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_017ZmZQE6ptygV4BS5Z7Zokt",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Correct: the gradient is $0$ at $85$, yet moving to $95$ changes the prediction by $20$. That settles why forests need something other than gradients.\n\nThe lecture gives two replacements, and they look in different places:\n\n1. **MDI** looks at the **training record**: how much did each feature help while the trees were being built?\n2. **Permutation importance** looks at the **finished forest**: how much worse does it do when a feature is scrambled?\n\nWe'll take MDI first. It is built from one quantity you met in an earlier lecture, so here is a refresher.\n\n## How much one split helps\n\nA tree chooses splits that make its nodes **purer**, meaning closer to a single class. Gini impurity measures how mixed a node is:\n\n$$\nG = 1 - \\sum_k p_k^2\n$$\n\nwhere $p_k$ is the fraction of the node in class $k$. A pure node has $G = 0$, and a 50/50 node has $G = 0.5$.\n\nTake a node with $10$ emails, $5$ spam and $5$ ham, and split it:\n\n| node | spam | ham | impurity |\n| :--- | :---: | :---: | :---: |\n| parent ($10$) | $5$ | $5$ | $1 - (0.5^2 + 0.5^2) = 0.5$ |\n| left child ($4$) | $4$ | $0$ | $0$ |\n| right child ($6$) | $1$ | $5$ | $1 - \\left(\\frac{1}{36} + \\frac{25}{36}\\right) \\approx 0.278$ |\n\nThe children have different sizes, so each one counts in proportion to how many emails it holds:\n\n$$\n\\text{impurity after} = \\frac{4}{10}(0) + \\frac{6}{10}(0.278) \\approx 0.167\n$$\n\n$$\n\\text{impurity decrease} = \\underbrace{0.5}_{\\text{before}} - \\underbrace{0.167}_{\\text{after}} \\approx 0.333\n$$\n\n> [!IMPORTANT]\n> Impurity decrease = the parent's impurity minus the **size-weighted** average impurity of its children."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 1913,
+				"cacheRead": 87127,
+				"cacheWrite": 2203,
+				"totalTokens": 91245,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798911440411,
+			"cliContextWindow": 400000,
+			"durationMs": 14716,
+			"thinkingLevel": "high",
+			"id": "msg_myepfmaq_06c94e6a"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_017ZmZQE6ptygV4BS5Z7Zokt",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798911455127,
+			"id": "msg_myepfmaq_5d910267"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01854FfhR6oo3QcvM8vNqcoG",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "impurity-decrease",
+						"question": "A node has $10$ emails: $5$ spam and $5$ ham. A split sends $2$ spam and $0$ ham to the left, and $3$ spam and $5$ ham to the right. What is the impurity decrease of this split, using Gini?",
+						"details": "In the thinking field, write the impurity of each child and how you combined them.",
+						"options": [
+							{
+								"label": "About $0.03$",
+								"value": "summed"
+							},
+							{
+								"label": "About $0.13$",
+								"value": "correct"
+							},
+							{
+								"label": "About $0.27$",
+								"value": "unweighted"
+							},
+							{
+								"label": "About $0.38$",
+								"value": "afteronly"
+							}
+						],
+						"explanation": "The left child is pure, so its impurity is $0$. The right child has $8$ emails:\n\n$$\n1 - \\left(\\left(\\tfrac38\\right)^2 + \\left(\\tfrac58\\right)^2\\right) = 1 - \\tfrac{34}{64} \\approx 0.469\n$$\n\nWeight by size, then subtract from the parent's $0.5$:\n\n$$\n0.5 - \\left(\\tfrac{2}{10}(0) + \\tfrac{8}{10}(0.469)\\right) = 0.5 - 0.375 = 0.125\n$$\n\n- **About $0.03$** subtracts the children's impurities without any weights, $0.5 - 0.469$.\n- **About $0.27$** uses a plain average of the two children, $0.5 - \\frac{0 + 0.469}{2}$.\n- **About $0.38$** is the impurity left **after** the split, not the decrease.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798911455131,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_myepfmaq_2cada375"
 		}
 	],
 	"version": 2,
@@ -8032,6 +8206,30 @@
 					"outputTokens": 2034,
 					"cacheReadTokens": 85068,
 					"cacheWriteTokens": 2059,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "84f6d83e-bacd-4b2c-9b85-1128ad23d7e9",
+			"messageId": "msg_myepfmaq_06c94e6a",
+			"at": "2027-01-02T17:37:35.201Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 1913,
+					"cacheReadTokens": 87127,
+					"cacheWriteTokens": 2203,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 0
 				},
