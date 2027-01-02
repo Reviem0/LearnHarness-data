@@ -1,0 +1,1308 @@
+{
+	"id": "chat_myelp23k_95aa9725",
+	"title": "Ensemble Learning and Bagging",
+	"createdAt": "2027-01-02T15:52:57.056Z",
+	"updatedAt": "2027-01-02T15:53:38.329Z",
+	"messages": [
+		{
+			"id": "msg_myelp27k_d35e3bec",
+			"role": "user",
+			"content": "`C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf`Teach me this lecture with the captions `C:\\Users\\iftee\\Desktop\\Captions.txt`",
+			"timestamp": 1798905177200
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01WxFDgqTXr31RW4BMtF9wFZ",
+					"name": "read",
+					"arguments": {
+						"path": "C:\\Users\\iftee\\Desktop\\Captions.txt"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 339,
+				"cacheRead": 0,
+				"cacheWrite": 15806,
+				"totalTokens": 16147,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905177213,
+			"cliContextWindow": 1000000,
+			"durationMs": 5036,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_8a8b8a5f"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01WxFDgqTXr31RW4BMtF9wFZ",
+			"toolName": "read",
+			"content": [
+				{
+					"type": "text",
+					"text": "That's the reality. What does that mean for.\r\n0:03\r\nMy two boys. You know.\r\n0:13\r\nThree. Two. Three. Yeah. So that's something.\r\n0:16\r\nThat. I need to get.\r\n0:26\r\nAnd then I got up. All.\r\n1:06\r\nThe time? Yeah. That time?\r\n1:14\r\nYeah. Did you treat.\r\n1:23\r\nIt like that? I have no idea what you're talking about.\r\n1:42\r\nYeah. Well, if you can always help me.\r\n1:49\r\nI am. So.\r\n1:53\r\nWednesday. November 15th, 2014.\r\n2:14\r\nUh, hello. So let's start.\r\n2:29\r\nUh, because I don't know why there is no microphone here.\r\n2:33\r\nSo I don't know whether the students in the back of the lecture room are wise or not.\r\n2:38\r\nGood. Okay, so we continue from last lecture about this bootstrap.\r\n2:45\r\nRight. So the bootstrap is a very uh, is an important process for the enduring ensemble method.\r\n2:51\r\nBasically, have you to, uh, have you sampling, you know, independent.\r\n2:59\r\nNot independent. Okay. Sampling multiple, you know, multiple data set from an original data set with replacement.\r\n3:05\r\nOkay. So it's it's the it's the possible that it's in the sample data set.\r\n3:15\r\nThere might be some replicated data points. Right. Because it's a sample with replacement.\r\n3:22\r\nOkay. So, uh, a very well, well known and very popular ensemble method called the Random Forest.\r\n3:29\r\nSo, uh, according to the name, right?\r\n3:39\r\nThe random forest, you can, you can, you can imagine.\r\n3:44\r\nRight. What's the basically Bayes classifier Bayesian model.\r\n3:48\r\nThe for the ensemble method is the is the decision tree because the multiple trees form the forest, right?\r\n3:52\r\nSo the because the the random because that we randomly sample the data set.\r\n3:59\r\nAdditionally, for random forest, besides the random sample of the data set,\r\n4:05\r\nwe also randomly sample the subsets of the features to form the base classifier based each tree classifier.\r\n4:10\r\nSo this is a. This is the idea of the random forest as the.\r\n4:19\r\nBecause the goal here is we want to. We want the each base classifier, like each decision tree here to be much, much dependent from each other.\r\n4:25\r\nOtherwise, you know this kind of assemble to assemble method to reduce the variance.\r\n4:38\r\nIt doesn't make so much sense, right? If you if every Bayes classifier like decision tree is just the same to an extreme right,\r\n4:43\r\nthen There's you cannot reduce the variance basically say so we want the diversity of this group of the assemble classifiers.\r\n4:51\r\nDoes that make sense. Right. Every Bayes classifier should be should be very different from each other.\r\n5:03\r\nSo we want to the goal here is we want to decorate the trees between each other right.\r\n5:11\r\nSo one way to one way to decorate the tree is that we can randomly sample dataset because each tree fitted to with the different data set right.\r\n5:17\r\nAnother way to achieve that also the random forest use here is that we randomly sample the subsets of the features.\r\n5:26\r\nOkay. So you can think about this look like here right. So we have this kind of original data set look denoted by this matrix.\r\n5:35\r\nSo you can think about it. This is a it has n n n rows.\r\n5:44\r\nHere's the number of data points. So it also has.\r\n5:48\r\nIt also has D columns with the features. Right. This is basically x.\r\n5:56\r\nHow all the original data is that you have here.\r\n6:00\r\nSo what's the back end doing here is we randomly sample the data, set sample results right to form different dataset.\r\n6:03\r\nWhat Random Forest does is additionally that besides randomly sample rows we also randomly sample the columns.\r\n6:12\r\nOkay, so for each tree here we randomly sample the subsets of the features.\r\n6:23\r\nFor example, for the first tree we might only sample the the second.\r\n6:28\r\nThe third columns the features to fit the tree for the second tree.\r\n6:34\r\nFor another tree we might only sample the the the first and the last column of the features.\r\n6:40\r\nDoes that make sense from two dimensional one?\r\n6:48\r\nIs the row and its column to decorate decorated the fitted trees?\r\n6:53\r\nOkay, so that is uh uh, that's the random forest algorithm, right?\r\n6:59\r\nSo you first create a create a bootstrapped samples from data set random sample rows like a bagging.\r\n7:06\r\nThen the for each sample you grow a decision tree. This here we randomly sample a small subset of the subset.\r\n7:12\r\nThen you just sample M features out of the D features and find the best split among these features.\r\n7:20\r\nOkay. Yeah. Uh, statistically, why this?\r\n7:29\r\nYou know, the variance, the variance of this sample method can be reduced.\r\n7:37\r\nThe variance is really depends on the the independence between each classifier.\r\n7:41\r\nSo suppose you all your final classifier look like this one.\r\n7:47\r\nIt's a it's a assembled classifier I use.\r\n7:51\r\nMaybe I can use M here I already used, so maybe uh m one number.\r\n7:57\r\nMaybe I'll use a t I sample t I fitted t trees.\r\n8:05\r\nAnd so this is a the final classifier should be the average of the teachers T two is three.\r\n8:10\r\nSo you can think about it. So this is h t x here right.\r\n8:20\r\nOkay. If we compute the variance evaluate the variance of this sample the classifier.\r\n8:26\r\nRight. It should be the variance between you know Use this.\r\n8:36\r\nUse this formula right here. Right. If the if the you know, its its decision tree.\r\n8:46\r\nHere depends its other quite a lot. This variation cannot be reduced quite dramatically here.\r\n8:52\r\nOkay. So that's the key point here right.\r\n8:59\r\nOkay. So. The basic idea as I said here is a more diverse list of better examples.\r\n9:03\r\nRight. So you can try that.\r\n9:12\r\nI think you already already uh, if you have time to do the lab to try the random forest in your lab questions, you should be some data, right?\r\n9:15\r\nSo when you increase the number of trees. Right. So to a very, very large number,\r\n9:27\r\nactually the performance variable saturated will be saturated because then that's exactly so many independent retrieves.\r\n9:34\r\nOkay. So how do you evaluate the performance of the random forest.\r\n9:43\r\nSo we call this out of the bag error of error here.\r\n9:50\r\nSo because we randomly sample the bootstrap this data set right.\r\n9:56\r\nThere must be some data set. Some must be some data point some missing and not sample.\r\n10:01\r\nRight. So consider about the probability of a specific data point not picking in the single draw.\r\n10:07\r\nSo this is probability right. Because you replacement sample sampling.\r\n10:17\r\nBasically probability is one over n here.\r\n10:22\r\nSo this probability one one minus one over n is basically not picking not being picked for particular data points.\r\n10:25\r\nRight. So you think about the n data point you sample n times.\r\n10:34\r\nSo the. So the probability of it not being peaked in n if the n bootstrap data set is this number.\r\n10:39\r\nRight. Okay. So we can let the n go goes to infinity.\r\n10:48\r\nSo this is actually this is a very classic very you know very classic limited number computation.\r\n10:57\r\nYou know in your calculus class right. I think in the first several classes of the calculus calculus you will learn what is the limit.\r\n11:05\r\nRight. So this is a very classic beautiful result of the limit here.\r\n11:15\r\nIf n goes to infinity. So this number goes to natural exponent here.\r\n11:22\r\nOkay. So this number is around 0.368.\r\n11:31\r\nThis probability here. So the basic thing, if you if the number of results are quite large tends to infinity.\r\n11:37\r\nIt has. Nearly 37% of the data points not being picked by by this design but this bootstrap data set right.\r\n11:45\r\nSo we call this leftover data set all called out of out of the back samples.\r\n11:58\r\nThen we can use this out by example to evaluate the performance of the random forest.\r\n12:05\r\nRight. Okay. Because you can think about this out back data sample is a kind of a validation set.\r\n12:11\r\nRight. Because you already the data set you already selected, you can think about the training set.\r\n12:17\r\nThis outer bag of samples is a validation. So we can use this validation set to evaluate the performance of the random forest okay.\r\n12:25\r\nHow do we do it. Right. So for each data point, I here for each column is a row here.\r\n12:35\r\nBasically, in the origin training dataset we can find the trees that didn't use this dataset.\r\n12:40\r\nData samples I here in the training that is we call this OB trace.\r\n12:47\r\nThen we can let this is some sample of the of trees to make a prediction for this particular data point and not being selected.\r\n12:55\r\nRight. So this is then you average out the total number of incorrect predictions made by this one.\r\n13:01\r\nThen divide it in. So this is how we call the O of errors of random forest.\r\n13:09\r\nIt's a very underestimate, uh, very, you know, unbiased estimate of the validation error of the random forest.\r\n13:17\r\nAnd it claims it comes quite a naturally and straightforward way.\r\n13:24\r\nSo when you use your in the Python implementation of the sklearn packages.\r\n13:29\r\nIt is very easy for you to to query this error I think.\r\n13:36\r\nYeah. So in the lab question,\r\n13:40\r\nI think there is a question that led you to plot the OOB error along the number of number of trees right in the for the random forest.\r\n13:42\r\nSo yeah. Okay. See that? Okay. Uh, does that make sense about the OOB stuff?\r\n13:51\r\nRight. Okay. So another thing.\r\n14:02\r\nSo when we talk about this, uh, classifier, either the, you know, either the, uh, uh, for example,\r\n14:09\r\nlogistic regression and the ensemble method, all these kind of methods are very practical, useful stuff.\r\n14:20\r\nUh, is that about the feature importance.\r\n14:28\r\nSo basically you want to work on to answer the question that is let's say which which feature.\r\n14:34\r\nIf I have the features together here. So after this building this classifier.\r\n14:40\r\nSo which feature will be most responsible for the for the good classification result.\r\n14:46\r\nRight. It helps you to interpret the model interpret the data.\r\n14:52\r\nRight. So when you for example, when you use a kind of a data set to classify, uh, to classify the medical diagnosis, right.\r\n14:57\r\nYou want to see that out. Which symptoms basically determines the this disease.\r\n15:09\r\nRight. So this is related to this feature importance uh feature importance evaluation is quite important.\r\n15:14\r\nSo we sometimes we call the attribution basically we attribute attribute to which feature is mostly responsible for the result.\r\n15:21\r\nBut output. Right. Very generic way to do that.\r\n15:29\r\nYou can think about it when you perturb the if you think about this, you have the kind of out function here.\r\n15:33\r\nYou learn it here right. This either is the classifier or the regressor here.\r\n15:39\r\nSo when you think about the weight of features, more important things will be more important than others.\r\n15:44\r\nSo what we will do here is we perturb the data with perturb this current data points by a little bit.\r\n15:52\r\nIt's right to see what the you know what the output will be here if I perturb the dimension here.\r\n15:58\r\nFor example, I perturb this third dimension here a little bit, then my output will change dramatically.\r\n16:09\r\nThis will naturally tell us this feature is quite important. Does that make sense.\r\n16:17\r\nRight. So this we call the attribution. So if you think you think about the year more you know more high level.\r\n16:23\r\nwith this is actually the gradient. You can directly evaluate to the partial gradient of this function with respect to x here, right?\r\n16:29\r\nBecause even when this third goes to the limit to zero, this is equivalent to the gradient partial derivative right.\r\n16:38\r\nSo. You can think about this attribution can boil down to very simple as the.\r\n16:48\r\nThis coefficient in linear models. Here for example you can read about this linear regression model.\r\n16:59\r\nSo linear regression model is that you have this transpose x here right.\r\n17:06\r\nOkay. When you compute the partial derivative of this output with respect to x is it's a w right.\r\n17:11\r\nSo this is the reason why we're using linear models like logistic regression.\r\n17:21\r\nLike Uh uh, like linear regression, you know that.\r\n17:26\r\nSo you can just compute the magnitude of each dimension of the W here to see how this, how the corresponding feature is important to the output.\r\n17:29\r\nRight. Okay. Also this is quite a natural for any black box models like neural networks.\r\n17:41\r\nYou can just directly evaluate the neural networks output with respect to the input.\r\n17:48\r\nRight. To see which tokens of your input most responsible to the large language models output.\r\n17:53\r\nOkay. You can just compute the gradient there.\r\n18:01\r\nRight. To see that. So the machine learning there's a very important research direction quite conserved in society even in\r\n18:05\r\nthe in the practical practical application is called interpretability analysis or called explainable AI.\r\n18:16\r\nYou basically want to interpret interpret which features which input.\r\n18:24\r\nOne side is which feature is more important to the output. Right.\r\n18:29\r\nSo the the most straightforward way to evaluate the gradient top out here.\r\n18:33\r\nRight. Okay. So uh but for but for for this parametric model is a very easy for you to evaluate this one.\r\n18:39\r\nRight. So evaluate the gradient very easily.\r\n18:49\r\nBut for you know, for some non-parametric stuff like trees like uh, like a sample model is not easy for you to evaluate the gradient here.\r\n18:52\r\nSo we can we then have other other different ways to doing that.\r\n19:02\r\nRight. So uh, so for the random forest, there are two ways.\r\n19:06\r\nOne is called the mean decrease mean decrease in impurity called MDI.\r\n19:12\r\nAnother way is the permutation importance. Most of the two methods two current here is quite straightforward actually.\r\n19:17\r\nSo let's look at the first one. So uh, I mean decrease in impurity.\r\n19:24\r\nSo we can just evaluate the way you build the random forest. Build each tree.\r\n19:31\r\nRight. So when you think about the one feature, right, when you split,\r\n19:35\r\nsplit this feature into two in decision tree, it must induce some decrease of the impurity.\r\n19:40\r\nRight. Because there's a procedure for you to build each decision tree here.\r\n19:49\r\nThen we can see that if you use this feature for a single tree here,\r\n19:54\r\nif you use this feature to split the what, what's the magnitude of the impurity, you can decrease.\r\n19:58\r\nRight. If this feature if this if this feature can decrease the impurity dramatically.\r\n20:04\r\nThis basically means this feature is quite important for you to split.\r\n20:10\r\nRight. So then we can average out the tree, average all the trees across the random forests to compute this feature importance, right.\r\n20:14\r\nIt's quite straightforward. Okay. Uh, yeah.\r\n20:25\r\nUh. Some advantages for this one is it's very fast to compute.\r\n20:32\r\nRight. Because it's just when you build a decision tree, it's just a naturally by by-product by-product of the training process.\r\n20:37\r\nAnd, uh, but sometimes it's, uh, biased because for some features, for some features, it has more cutting, uh, cardinality here.\r\n20:46\r\nUh, it might, might have some bias because you think about some features.\r\n20:57\r\nIf for example here this features uh, this features is a categorical.\r\n21:04\r\nFor example, if this is a cosmic features like one, two, three, two, uh, very large Am features here.\r\n21:10\r\nRight. So but for these features, it's just the binary One, right?\r\n21:16\r\nSo then if you split this one, so might be decrease the purity quite dramatically.\r\n21:21\r\nFor the others not very much. So it's kind of tends to be quite a bias here.\r\n21:27\r\nOkay. Uh. Yes.\r\n21:32\r\nNot helping for the unseen data. Right. So this is just some disadvantages here.\r\n21:37\r\nSo another method to call the permutation importance. Uh.\r\n21:43\r\nIt is also quite, you know, quite straightforward. If I, if this feature, if this column a feature is quite important.\r\n21:49\r\nRight. If I just swap the features with others, permute the feature with others, it should reduce the classification accuracy dramatically.\r\n22:01\r\nRight. So. You can use this measure to to measure the importance of the feature importance as well.\r\n22:13\r\nRight. Okay. So yeah.\r\n22:22\r\nSo you just train random forest and calculate the baseline score. Right.\r\n22:26\r\nSo for each feature you randomly shuffle the values of the column shuffle swap with others.\r\n22:30\r\nSo I shuffle the values a column of data, then make the prediction with the software data to compute the score right.\r\n22:36\r\nOkay. So if the then the importance of the feature G is the job in the score, right?\r\n22:45\r\nThis is a difference between the original one and the shuffled dataset okay.\r\n22:54\r\nDoes that make sense. It's kind of a different way to evaluate the feature importance right.\r\n23:03\r\nSo I think in lab you have just the you don't have to program by yourself,\r\n23:08\r\nbut you can uh you should know that there's a parameter in your random forest classifier that you can specify to obtain the feature importance.\r\n23:14\r\nOkay, so. It's titled reliable and less bias MDL here.\r\n23:26\r\nCan any fitted models. Right. So because this is this is sampling of the features.\r\n23:34\r\nAnd not just cannot just be applied to random forest.\r\n23:41\r\nIt can be anything right. You can also apply it to you know to parametric models.\r\n23:45\r\nRight. So but it's just low right.\r\n23:50\r\nBecause every time when you swap the features or suffer the features, you need to refit the model again.\r\n23:54\r\nOkay. To do that. To do that. Right. So yeah.\r\n24:01\r\nOkay. Then for example, I'll give you some very simple visualisations that you use some for the iris dataset to classify the flowers.\r\n24:06\r\nThen they have four different features. For example, if you use a random forest to do it, do it.\r\n24:17\r\nThen you can query the query the feature importance by ranking here.\r\n24:24\r\nRight. So you can see that that's the the petal.\r\n24:29\r\nWhy it is that the petal lens is the most responsible most important features from for the correct classification.\r\n24:33\r\nThe classification of the flowers. Yeah. Okay.\r\n24:41\r\nUh any questions? Okay."
+				}
+			],
+			"details": "That's the reality. What does that mean for.\r\n0:03\r\nMy two boys. You know.\r\n0:13\r\nThree. Two. Three. Yeah. So that's something.\r\n0:16\r\nThat. I need to get.\r\n0:26\r\nAnd then I got up. All.\r\n1:06\r\nThe time? Yeah. That time?\r\n1:14\r\nYeah. Did you treat.\r\n1:23\r\nIt like that? I have no idea what you're talking about.\r\n1:42\r\nYeah. Well, if you can always help me.\r\n1:49\r\nI am. So.\r\n1:53\r\nWednesday. November 15th, 2014.\r\n2:14\r\nUh, hello. So let's start.\r\n2:29\r\nUh, because I don't know why there is no microphone here.\r\n2:33\r\nSo I don't know whether the students in the back of the lecture room are wise or not.\r\n2:38\r\nGood. Okay, so we continue from last lecture about this bootstrap.\r\n2:45\r\nRight. So the bootstrap is a very uh, is an important process for the enduring ensemble method.\r\n2:51\r\nBasically, have you to, uh, have you sampling, you know, independent.\r\n2:59\r\nNot independent. Okay. Sampling multiple, you know, multiple data set from an original data set with replacement.\r\n3:05\r\nOkay. So it's it's the it's the possible that it's in the sample data set.\r\n3:15\r\nThere might be some replicated data points. Right. Because it's a sample with replacement.\r\n3:22\r\nOkay. So, uh, a very well, well known and very popular ensemble method called the Random Forest.\r\n3:29\r\nSo, uh, according to the name, right?\r\n3:39\r\nThe random forest, you can, you can, you can imagine.\r\n3:44\r\nRight. What's the basically Bayes classifier Bayesian model.\r\n3:48\r\nThe for the ensemble method is the is the decision tree because the multiple trees form the forest, right?\r\n3:52\r\nSo the because the the random because that we randomly sample the data set.\r\n3:59\r\nAdditionally, for random forest, besides the random sample of the data set,\r\n4:05\r\nwe also randomly sample the subsets of the features to form the base classifier based each tree classifier.\r\n4:10\r\nSo this is a. This is the idea of the random forest as the.\r\n4:19\r\nBecause the goal here is we want to. We want the each base classifier, like each decision tree here to be much, much dependent from each other.\r\n4:25\r\nOtherwise, you know this kind of assemble to assemble method to reduce the variance.\r\n4:38\r\nIt doesn't make so much sense, right? If you if every Bayes classifier like decision tree is just the same to an extreme right,\r\n4:43\r\nthen There's you cannot reduce the variance basically say so we want the diversity of this group of the assemble classifiers.\r\n4:51\r\nDoes that make sense. Right. Every Bayes classifier should be should be very different from each other.\r\n5:03\r\nSo we want to the goal here is we want to decorate the trees between each other right.\r\n5:11\r\nSo one way to one way to decorate the tree is that we can randomly sample dataset because each tree fitted to with the different data set right.\r\n5:17\r\nAnother way to achieve that also the random forest use here is that we randomly sample the subsets of the features.\r\n5:26\r\nOkay. So you can think about this look like here right. So we have this kind of original data set look denoted by this matrix.\r\n5:35\r\nSo you can think about it. This is a it has n n n rows.\r\n5:44\r\nHere's the number of data points. So it also has.\r\n5:48\r\nIt also has D columns with the features. Right. This is basically x.\r\n5:56\r\nHow all the original data is that you have here.\r\n6:00\r\nSo what's the back end doing here is we randomly sample the data, set sample results right to form different dataset.\r\n6:03\r\nWhat Random Forest does is additionally that besides randomly sample rows we also randomly sample the columns.\r\n6:12\r\nOkay, so for each tree here we randomly sample the subsets of the features.\r\n6:23\r\nFor example, for the first tree we might only sample the the second.\r\n6:28\r\nThe third columns the features to fit the tree for the second tree.\r\n6:34\r\nFor another tree we might only sample the the the first and the last column of the features.\r\n6:40\r\nDoes that make sense from two dimensional one?\r\n6:48\r\nIs the row and its column to decorate decorated the fitted trees?\r\n6:53\r\nOkay, so that is uh uh, that's the random forest algorithm, right?\r\n6:59\r\nSo you first create a create a bootstrapped samples from data set random sample rows like a bagging.\r\n7:06\r\nThen the for each sample you grow a decision tree. This here we randomly sample a small subset of the subset.\r\n7:12\r\nThen you just sample M features out of the D features and find the best split among these features.\r\n7:20\r\nOkay. Yeah. Uh, statistically, why this?\r\n7:29\r\nYou know, the variance, the variance of this sample method can be reduced.\r\n7:37\r\nThe variance is really depends on the the independence between each classifier.\r\n7:41\r\nSo suppose you all your final classifier look like this one.\r\n7:47\r\nIt's a it's a assembled classifier I use.\r\n7:51\r\nMaybe I can use M here I already used, so maybe uh m one number.\r\n7:57\r\nMaybe I'll use a t I sample t I fitted t trees.\r\n8:05\r\nAnd so this is a the final classifier should be the average of the teachers T two is three.\r\n8:10\r\nSo you can think about it. So this is h t x here right.\r\n8:20\r\nOkay. If we compute the variance evaluate the variance of this sample the classifier.\r\n8:26\r\nRight. It should be the variance between you know Use this.\r\n8:36\r\nUse this formula right here. Right. If the if the you know, its its decision tree.\r\n8:46\r\nHere depends its other quite a lot. This variation cannot be reduced quite dramatically here.\r\n8:52\r\nOkay. So that's the key point here right.\r\n8:59\r\nOkay. So. The basic idea as I said here is a more diverse list of better examples.\r\n9:03\r\nRight. So you can try that.\r\n9:12\r\nI think you already already uh, if you have time to do the lab to try the random forest in your lab questions, you should be some data, right?\r\n9:15\r\nSo when you increase the number of trees. Right. So to a very, very large number,\r\n9:27\r\nactually the performance variable saturated will be saturated because then that's exactly so many independent retrieves.\r\n9:34\r\nOkay. So how do you evaluate the performance of the random forest.\r\n9:43\r\nSo we call this out of the bag error of error here.\r\n9:50\r\nSo because we randomly sample the bootstrap this data set right.\r\n9:56\r\nThere must be some data set. Some must be some data point some missing and not sample.\r\n10:01\r\nRight. So consider about the probability of a specific data point not picking in the single draw.\r\n10:07\r\nSo this is probability right. Because you replacement sample sampling.\r\n10:17\r\nBasically probability is one over n here.\r\n10:22\r\nSo this probability one one minus one over n is basically not picking not being picked for particular data points.\r\n10:25\r\nRight. So you think about the n data point you sample n times.\r\n10:34\r\nSo the. So the probability of it not being peaked in n if the n bootstrap data set is this number.\r\n10:39\r\nRight. Okay. So we can let the n go goes to infinity.\r\n10:48\r\nSo this is actually this is a very classic very you know very classic limited number computation.\r\n10:57\r\nYou know in your calculus class right. I think in the first several classes of the calculus calculus you will learn what is the limit.\r\n11:05\r\nRight. So this is a very classic beautiful result of the limit here.\r\n11:15\r\nIf n goes to infinity. So this number goes to natural exponent here.\r\n11:22\r\nOkay. So this number is around 0.368.\r\n11:31\r\nThis probability here. So the basic thing, if you if the number of results are quite large tends to infinity.\r\n11:37\r\nIt has. Nearly 37% of the data points not being picked by by this design but this bootstrap data set right.\r\n11:45\r\nSo we call this leftover data set all called out of out of the back samples.\r\n11:58\r\nThen we can use this out by example to evaluate the performance of the random forest.\r\n12:05\r\nRight. Okay. Because you can think about this out back data sample is a kind of a validation set.\r\n12:11\r\nRight. Because you already the data set you already selected, you can think about the training set.\r\n12:17\r\nThis outer bag of samples is a validation. So we can use this validation set to evaluate the performance of the random forest okay.\r\n12:25\r\nHow do we do it. Right. So for each data point, I here for each column is a row here.\r\n12:35\r\nBasically, in the origin training dataset we can find the trees that didn't use this dataset.\r\n12:40\r\nData samples I here in the training that is we call this OB trace.\r\n12:47\r\nThen we can let this is some sample of the of trees to make a prediction for this particular data point and not being selected.\r\n12:55\r\nRight. So this is then you average out the total number of incorrect predictions made by this one.\r\n13:01\r\nThen divide it in. So this is how we call the O of errors of random forest.\r\n13:09\r\nIt's a very underestimate, uh, very, you know, unbiased estimate of the validation error of the random forest.\r\n13:17\r\nAnd it claims it comes quite a naturally and straightforward way.\r\n13:24\r\nSo when you use your in the Python implementation of the sklearn packages.\r\n13:29\r\nIt is very easy for you to to query this error I think.\r\n13:36\r\nYeah. So in the lab question,\r\n13:40\r\nI think there is a question that led you to plot the OOB error along the number of number of trees right in the for the random forest.\r\n13:42\r\nSo yeah. Okay. See that? Okay. Uh, does that make sense about the OOB stuff?\r\n13:51\r\nRight. Okay. So another thing.\r\n14:02\r\nSo when we talk about this, uh, classifier, either the, you know, either the, uh, uh, for example,\r\n14:09\r\nlogistic regression and the ensemble method, all these kind of methods are very practical, useful stuff.\r\n14:20\r\nUh, is that about the feature importance.\r\n14:28\r\nSo basically you want to work on to answer the question that is let's say which which feature.\r\n14:34\r\nIf I have the features together here. So after this building this classifier.\r\n14:40\r\nSo which feature will be most responsible for the for the good classification result.\r\n14:46\r\nRight. It helps you to interpret the model interpret the data.\r\n14:52\r\nRight. So when you for example, when you use a kind of a data set to classify, uh, to classify the medical diagnosis, right.\r\n14:57\r\nYou want to see that out. Which symptoms basically determines the this disease.\r\n15:09\r\nRight. So this is related to this feature importance uh feature importance evaluation is quite important.\r\n15:14\r\nSo we sometimes we call the attribution basically we attribute attribute to which feature is mostly responsible for the result.\r\n15:21\r\nBut output. Right. Very generic way to do that.\r\n15:29\r\nYou can think about it when you perturb the if you think about this, you have the kind of out function here.\r\n15:33\r\nYou learn it here right. This either is the classifier or the regressor here.\r\n15:39\r\nSo when you think about the weight of features, more important things will be more important than others.\r\n15:44\r\nSo what we will do here is we perturb the data with perturb this current data points by a little bit.\r\n15:52\r\nIt's right to see what the you know what the output will be here if I perturb the dimension here.\r\n15:58\r\nFor example, I perturb this third dimension here a little bit, then my output will change dramatically.\r\n16:09\r\nThis will naturally tell us this feature is quite important. Does that make sense.\r\n16:17\r\nRight. So this we call the attribution. So if you think you think about the year more you know more high level.\r\n16:23\r\nwith this is actually the gradient. You can directly evaluate to the partial gradient of this function with respect to x here, right?\r\n16:29\r\nBecause even when this third goes to the limit to zero, this is equivalent to the gradient partial derivative right.\r\n16:38\r\nSo. You can think about this attribution can boil down to very simple as the.\r\n16:48\r\nThis coefficient in linear models. Here for example you can read about this linear regression model.\r\n16:59\r\nSo linear regression model is that you have this transpose x here right.\r\n17:06\r\nOkay. When you compute the partial derivative of this output with respect to x is it's a w right.\r\n17:11\r\nSo this is the reason why we're using linear models like logistic regression.\r\n17:21\r\nLike Uh uh, like linear regression, you know that.\r\n17:26\r\nSo you can just compute the magnitude of each dimension of the W here to see how this, how the corresponding feature is important to the output.\r\n17:29\r\nRight. Okay. Also this is quite a natural for any black box models like neural networks.\r\n17:41\r\nYou can just directly evaluate the neural networks output with respect to the input.\r\n17:48\r\nRight. To see which tokens of your input most responsible to the large language models output.\r\n17:53\r\nOkay. You can just compute the gradient there.\r\n18:01\r\nRight. To see that. So the machine learning there's a very important research direction quite conserved in society even in\r\n18:05\r\nthe in the practical practical application is called interpretability analysis or called explainable AI.\r\n18:16\r\nYou basically want to interpret interpret which features which input.\r\n18:24\r\nOne side is which feature is more important to the output. Right.\r\n18:29\r\nSo the the most straightforward way to evaluate the gradient top out here.\r\n18:33\r\nRight. Okay. So uh but for but for for this parametric model is a very easy for you to evaluate this one.\r\n18:39\r\nRight. So evaluate the gradient very easily.\r\n18:49\r\nBut for you know, for some non-parametric stuff like trees like uh, like a sample model is not easy for you to evaluate the gradient here.\r\n18:52\r\nSo we can we then have other other different ways to doing that.\r\n19:02\r\nRight. So uh, so for the random forest, there are two ways.\r\n19:06\r\nOne is called the mean decrease mean decrease in impurity called MDI.\r\n19:12\r\nAnother way is the permutation importance. Most of the two methods two current here is quite straightforward actually.\r\n19:17\r\nSo let's look at the first one. So uh, I mean decrease in impurity.\r\n19:24\r\nSo we can just evaluate the way you build the random forest. Build each tree.\r\n19:31\r\nRight. So when you think about the one feature, right, when you split,\r\n19:35\r\nsplit this feature into two in decision tree, it must induce some decrease of the impurity.\r\n19:40\r\nRight. Because there's a procedure for you to build each decision tree here.\r\n19:49\r\nThen we can see that if you use this feature for a single tree here,\r\n19:54\r\nif you use this feature to split the what, what's the magnitude of the impurity, you can decrease.\r\n19:58\r\nRight. If this feature if this if this feature can decrease the impurity dramatically.\r\n20:04\r\nThis basically means this feature is quite important for you to split.\r\n20:10\r\nRight. So then we can average out the tree, average all the trees across the random forests to compute this feature importance, right.\r\n20:14\r\nIt's quite straightforward. Okay. Uh, yeah.\r\n20:25\r\nUh. Some advantages for this one is it's very fast to compute.\r\n20:32\r\nRight. Because it's just when you build a decision tree, it's just a naturally by by-product by-product of the training process.\r\n20:37\r\nAnd, uh, but sometimes it's, uh, biased because for some features, for some features, it has more cutting, uh, cardinality here.\r\n20:46\r\nUh, it might, might have some bias because you think about some features.\r\n20:57\r\nIf for example here this features uh, this features is a categorical.\r\n21:04\r\nFor example, if this is a cosmic features like one, two, three, two, uh, very large Am features here.\r\n21:10\r\nRight. So but for these features, it's just the binary One, right?\r\n21:16\r\nSo then if you split this one, so might be decrease the purity quite dramatically.\r\n21:21\r\nFor the others not very much. So it's kind of tends to be quite a bias here.\r\n21:27\r\nOkay. Uh. Yes.\r\n21:32\r\nNot helping for the unseen data. Right. So this is just some disadvantages here.\r\n21:37\r\nSo another method to call the permutation importance. Uh.\r\n21:43\r\nIt is also quite, you know, quite straightforward. If I, if this feature, if this column a feature is quite important.\r\n21:49\r\nRight. If I just swap the features with others, permute the feature with others, it should reduce the classification accuracy dramatically.\r\n22:01\r\nRight. So. You can use this measure to to measure the importance of the feature importance as well.\r\n22:13\r\nRight. Okay. So yeah.\r\n22:22\r\nSo you just train random forest and calculate the baseline score. Right.\r\n22:26\r\nSo for each feature you randomly shuffle the values of the column shuffle swap with others.\r\n22:30\r\nSo I shuffle the values a column of data, then make the prediction with the software data to compute the score right.\r\n22:36\r\nOkay. So if the then the importance of the feature G is the job in the score, right?\r\n22:45\r\nThis is a difference between the original one and the shuffled dataset okay.\r\n22:54\r\nDoes that make sense. It's kind of a different way to evaluate the feature importance right.\r\n23:03\r\nSo I think in lab you have just the you don't have to program by yourself,\r\n23:08\r\nbut you can uh you should know that there's a parameter in your random forest classifier that you can specify to obtain the feature importance.\r\n23:14\r\nOkay, so. It's titled reliable and less bias MDL here.\r\n23:26\r\nCan any fitted models. Right. So because this is this is sampling of the features.\r\n23:34\r\nAnd not just cannot just be applied to random forest.\r\n23:41\r\nIt can be anything right. You can also apply it to you know to parametric models.\r\n23:45\r\nRight. So but it's just low right.\r\n23:50\r\nBecause every time when you swap the features or suffer the features, you need to refit the model again.\r\n23:54\r\nOkay. To do that. To do that. Right. So yeah.\r\n24:01\r\nOkay. Then for example, I'll give you some very simple visualisations that you use some for the iris dataset to classify the flowers.\r\n24:06\r\nThen they have four different features. For example, if you use a random forest to do it, do it.\r\n24:17\r\nThen you can query the query the feature importance by ranking here.\r\n24:24\r\nRight. So you can see that that's the the petal.\r\n24:29\r\nWhy it is that the petal lens is the most responsible most important features from for the correct classification.\r\n24:33\r\nThe classification of the flowers. Yeah. Okay.\r\n24:41\r\nUh any questions? Okay.",
+			"isError": false,
+			"durationMs": 11,
+			"timestamp": 1798905182262,
+			"id": "msg_myelpiux_bf3c468b"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01S1F3eW76wuHbkmQANXMBpA",
+					"name": "pdf",
+					"arguments": {
+						"path": "C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf",
+						"question": "Give a complete, slide-by-slide brief of this lecture: course and topic, the stated learning goals, every definition, theorem, equation (in LaTeX), algorithm, diagram (describe what it shows), worked example with its numbers, and conclusions. Note the order of ideas, which concepts are assumed as prerequisites from earlier lectures, and any notation conventions. Cite page numbers for everything."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905182264,
+			"cliContextWindow": 1000000,
+			"durationMs": 10,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_1a673ee8"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01S1F3eW76wuHbkmQANXMBpA",
+			"toolName": "pdf",
+			"content": [
+				{
+					"type": "text",
+					"text": "Dispatched (job job_myelp64u_3a589a7c). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages."
+				}
+			],
+			"details": "Dispatched (job job_myelp64u_3a589a7c). This call is fire-and-forget: continue your turn and keep teaching — do not wait, poll, or mention waiting. The document brief arrives as a new message when ready; weave it into the lesson and cite its pages.",
+			"isError": false,
+			"durationMs": 30,
+			"timestamp": 1798905182304,
+			"id": "msg_myelpiux_9306a134"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01WHCdkyV4UxEeCS29XjrzxK",
+					"name": "list_sessions",
+					"arguments": {}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905182305,
+			"cliContextWindow": 1000000,
+			"durationMs": 4,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_6b8552ee"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01WHCdkyV4UxEeCS29XjrzxK",
+			"toolName": "list_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "10 session(s) in the knowledge graph, most recent first:\n1. Ensemble Learning and Bagging (chat, 25 propositions, born 2026-12-27T21:29:48.946Z, last active 2026-12-28T18:31:37.855Z) — id: chat_my6d35oy_db1a3efe\n2. Foundational Nonparametric Models (chat, 43 propositions, born 2026-12-26T18:28:43.813Z, last active 2026-12-27T21:29:16.058Z) — id: chat_my4r6ffp_e5d66e1a\n3. Logistic Regression (chat, 73 propositions, born 2026-12-15T22:15:26.629Z, last active 2026-12-26T18:21:11.969Z) — id: chat_mxp9fm3p_a4bfcd62\n4. MLEs, Linear Regression and Learning Theory (chat, 47 propositions, born 2026-12-10T15:54:07.079Z, last active 2026-12-15T22:01:46.773Z) — id: chat_mxhqlysn_446eb995\n5. Group Operators (chat, 15 propositions, born 2026-12-03T19:21:02.412Z, last active 2026-12-13T16:00:02.302Z) — id: chat_mx7xx3v0_14160ab8\n6. Point Operators (chat, 35 propositions, born 2026-12-02T15:17:42.054Z, last active 2026-12-03T19:11:00.770Z) — id: chat_mx69sbhi_c71b627b\n7. Image Sampling (chat, 19 propositions, born 2026-11-25T19:31:42.828Z, last active 2026-12-01T22:18:10.675Z) — id: chat_mwwis0oc_7b92a9a9\n8. Image Formation (chat, 44 propositions, born 2026-11-24T22:16:42.780Z, last active 2026-11-25T16:44:39.137Z) — id: chat_mwv98cv0_f5cfea08\n9. Robotics Transformation 2D (chat, 23 propositions, born 2026-11-17T20:18:52.345Z, last active 2026-11-24T21:44:24.689Z) — id: chat_mwl4xum1_0661bcab\n10. Robotics Terminology (chat, 43 propositions, born 2026-11-16T21:40:25.689Z, last active 2026-11-17T20:03:18.680Z) — id: chat_mwjsevo9_0a624d70"
+				}
+			],
+			"details": "10 session(s) in the knowledge graph, most recent first:\n1. Ensemble Learning and Bagging (chat, 25 propositions, born 2026-12-27T21:29:48.946Z, last active 2026-12-28T18:31:37.855Z) — id: chat_my6d35oy_db1a3efe\n2. Foundational Nonparametric Models (chat, 43 propositions, born 2026-12-26T18:28:43.813Z, last active 2026-12-27T21:29:16.058Z) — id: chat_my4r6ffp_e5d66e1a\n3. Logistic Regression (chat, 73 propositions, born 2026-12-15T22:15:26.629Z, last active 2026-12-26T18:21:11.969Z) — id: chat_mxp9fm3p_a4bfcd62\n4. MLEs, Linear Regression and Learning Theory (chat, 47 propositions, born 2026-12-10T15:54:07.079Z, last active 2026-12-15T22:01:46.773Z) — id: chat_mxhqlysn_446eb995\n5. Group Operators (chat, 15 propositions, born 2026-12-03T19:21:02.412Z, last active 2026-12-13T16:00:02.302Z) — id: chat_mx7xx3v0_14160ab8\n6. Point Operators (chat, 35 propositions, born 2026-12-02T15:17:42.054Z, last active 2026-12-03T19:11:00.770Z) — id: chat_mx69sbhi_c71b627b\n7. Image Sampling (chat, 19 propositions, born 2026-11-25T19:31:42.828Z, last active 2026-12-01T22:18:10.675Z) — id: chat_mwwis0oc_7b92a9a9\n8. Image Formation (chat, 44 propositions, born 2026-11-24T22:16:42.780Z, last active 2026-11-25T16:44:39.137Z) — id: chat_mwv98cv0_f5cfea08\n9. Robotics Transformation 2D (chat, 23 propositions, born 2026-11-17T20:18:52.345Z, last active 2026-11-24T21:44:24.689Z) — id: chat_mwl4xum1_0661bcab\n10. Robotics Terminology (chat, 43 propositions, born 2026-11-16T21:40:25.689Z, last active 2026-11-17T20:03:18.680Z) — id: chat_mwjsevo9_0a624d70",
+			"isError": false,
+			"durationMs": 23,
+			"timestamp": 1798905182332,
+			"id": "msg_myelpiux_a31a7425"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_016eG2wWKQoq5LULxSRmVWkx",
+					"name": "list_propositions",
+					"arguments": {
+						"session": "chat_my6d35oy_db1a3efe"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 628,
+				"cacheRead": 15806,
+				"cacheWrite": 7156,
+				"totalTokens": 23592,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905182333,
+			"cliContextWindow": 400000,
+			"durationMs": 5325,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_9356d840"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_016eG2wWKQoq5LULxSRmVWkx",
+			"toolName": "list_propositions",
+			"content": [
+				{
+					"type": "text",
+					"text": "25 proposition(s) covered in this session:\n- Decorrelation lowers the variance floor\n- Prune a single tree\n- Alternatives to bootstrap fail\n- Error of an averaged ensemble\n- Best single model need not be best ensemble member\n- Tree depth trades bias against variance\n- Shared and own wobble decomposition\n- Bagging\n- Bootstrap sample\n- Choosing m in random forests\n- Variance of an average of correlated models\n- Averaging leaves bias, removes variance to a floor\n- Averaging needs low-bias models\n- Diagnosing flat ensemble error\n- Threshold split chosen by impurity decrease\n- Dominant feature root frequency m/D\n- Bagged trees remain correlated\n- Splits divide rows, not features\n- Averaging independent models\n- Bias-variance split of a prediction\n- Re-splitting binary versus count features\n- Random forest\n- Use deep unpruned trees in ensembles\n- Bagging helps in proportion to variance\n- Per-node feature draw scored on local rows"
+				}
+			],
+			"details": "25 proposition(s) covered in this session:\n- Decorrelation lowers the variance floor\n- Prune a single tree\n- Alternatives to bootstrap fail\n- Error of an averaged ensemble\n- Best single model need not be best ensemble member\n- Tree depth trades bias against variance\n- Shared and own wobble decomposition\n- Bagging\n- Bootstrap sample\n- Choosing m in random forests\n- Variance of an average of correlated models\n- Averaging leaves bias, removes variance to a floor\n- Averaging needs low-bias models\n- Diagnosing flat ensemble error\n- Threshold split chosen by impurity decrease\n- Dominant feature root frequency m/D\n- Bagged trees remain correlated\n- Splits divide rows, not features\n- Averaging independent models\n- Bias-variance split of a prediction\n- Re-splitting binary versus count features\n- Random forest\n- Use deep unpruned trees in ensembles\n- Bagging helps in proportion to variance\n- Per-node feature draw scored on local rows",
+			"isError": false,
+			"durationMs": 1,
+			"timestamp": 1798905187660,
+			"id": "msg_myelpiux_02c866ca"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01U27EZPx5JWUZZZeWmd4kvk",
+					"name": "list_propositions",
+					"arguments": {
+						"session": "chat_my4r6ffp_e5d66e1a"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905187661,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_911867c0"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01U27EZPx5JWUZZZeWmd4kvk",
+			"toolName": "list_propositions",
+			"content": [
+				{
+					"type": "text",
+					"text": "43 proposition(s) covered in this session:\n- Large k gives high bias\n- Trees partition space into axis-aligned boxes\n- Parametric vs nonparametric trade-offs\n- Small k gives low bias\n- Tree cuts are axis-aligned and branch-local\n- 1-NN training accuracy is 100%\n- Data requirement grows exponentially with dimension\n- CART algorithm (greedy top-down growth)\n- Exhaustive greedy split search\n- Stopping rules for tree growth\n- Impurity decrease / information gain\n- Splitting off a small pure child barely helps\n- Misclassification-error impurity\n- Variance can rise again at very large k\n- Node impurity\n- Balanced checkerboard: every root split has zero gain\n- Gini and entropy versus error rate\n- Maximum impurity is the even split over all classes\n- k-nearest neighbours rule\n- Greedy splitting can miss the best tree\n- Distance and scaling in kNN\n- Gini impurity\n- Tree decision boundaries are axis-parallel\n- Entropy of K equally likely classes\n- Variance depends on single-point influence\n- Larger k smooths the boundary\n- Trees approximate diagonals by staircases\n- Consistency is not correctness\n- Side length needed for a fixed data fraction\n- Entropy impurity\n- Weighted impurity of a split\n- Classifier as decision rule\n- k=1 boundary is jagged\n- Curse of dimensionality (local neighbourhoods vanish)\n- Fraction of points equals fraction of volume\n- k equals N gives majority class\n- Bias-variance trade-off\n- Parametric model\n- High-dimensional 10% neighbourhoods must overlap\n- Instance-based learning\n- Decision tree (CART)\n- Pure node needs no split\n- Nonparametric model"
+				}
+			],
+			"details": "43 proposition(s) covered in this session:\n- Large k gives high bias\n- Trees partition space into axis-aligned boxes\n- Parametric vs nonparametric trade-offs\n- Small k gives low bias\n- Tree cuts are axis-aligned and branch-local\n- 1-NN training accuracy is 100%\n- Data requirement grows exponentially with dimension\n- CART algorithm (greedy top-down growth)\n- Exhaustive greedy split search\n- Stopping rules for tree growth\n- Impurity decrease / information gain\n- Splitting off a small pure child barely helps\n- Misclassification-error impurity\n- Variance can rise again at very large k\n- Node impurity\n- Balanced checkerboard: every root split has zero gain\n- Gini and entropy versus error rate\n- Maximum impurity is the even split over all classes\n- k-nearest neighbours rule\n- Greedy splitting can miss the best tree\n- Distance and scaling in kNN\n- Gini impurity\n- Tree decision boundaries are axis-parallel\n- Entropy of K equally likely classes\n- Variance depends on single-point influence\n- Larger k smooths the boundary\n- Trees approximate diagonals by staircases\n- Consistency is not correctness\n- Side length needed for a fixed data fraction\n- Entropy impurity\n- Weighted impurity of a split\n- Classifier as decision rule\n- k=1 boundary is jagged\n- Curse of dimensionality (local neighbourhoods vanish)\n- Fraction of points equals fraction of volume\n- k equals N gives majority class\n- Bias-variance trade-off\n- Parametric model\n- High-dimensional 10% neighbourhoods must overlap\n- Instance-based learning\n- Decision tree (CART)\n- Pure node needs no split\n- Nonparametric model",
+			"isError": false,
+			"durationMs": 1,
+			"timestamp": 1798905187668,
+			"id": "msg_myelpiux_f5a32f3f"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_019gZvR1GKUHARXhsabuzaTQ",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT a.message_index, substr(q.text,1,350) AS question, substr(a.text,1,500) AS answer, substr(a.choices_json,1,300) AS choices, substr(a.thinking,1,500) AS thinking, a.correct, a.dont_know, a.confidence FROM events a JOIN events q ON q.session_id=a.session_id AND q.message_index=a.pose_message_index AND q.part_index=a.pose_part_index WHERE a.kind='answer' AND a.session_id='chat_my6d35oy_db1a3efe' ORDER BY a.message_index, a.part_index LIMIT 60"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905187669,
+			"cliContextWindow": 400000,
+			"durationMs": 4,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_3aa7dee3"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_019gZvR1GKUHARXhsabuzaTQ",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"message_index\",\"question\",\"answer\",\"choices\",\"thinking\",\"correct\",\"dont_know\",\"confidence\"],\"rows\":[[10,\"What are you aiming for with this lecture?\",null,\"[{\\\"label\\\":\\\"Understand it well enough to pass an exam on it (Recommended)\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,null,0,null],[18,\"You train $500$ deep decision trees, each on its own bootstrap sample of the same dataset, and predict by majority vote (bagging). One feature is very strong, so almost every tree splits on it at the root, and the $500$ trees come out nearly identical. Compared with a single deep tree, what happens to the ensemble's test error?\",null,null,null,null,1,null],[20,\"You have $B$ models that are **independent** of each other. Each one's prediction at a fixed input $x_0$ has the same bias $b$ and the same variance $\\\\sigma^2$. You predict with their average. What are the bias and variance of the average at $x_0$?\",null,\"[{\\\"label\\\":\\\"Bias $b / B$, variance $\\\\\\\\sigma^2$\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,100],[22,\"The true value at $x_0$ is $5$. You have $4$ independent models. Across retraining, each one's predictions scatter randomly around $8$, so each overshoots by $3$ on average. You average the $4$ models' predictions. Around what value does the averaged prediction scatter, and how wide is that scatter compared with a single model's?\",null,\"[{\\\"label\\\":\\\"Around $8$, narrower scatter\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,30],[24,\"You have $N$ data points. You draw $N$ times **with replacement**, each draw picking one of the $N$ points uniformly at random. What is the probability that one particular point, say point #1, is **never** drawn?\",null,\"[{\\\"label\\\":\\\"$\\\\\\\\left(\\\\\\\\frac{1}{N}\\\\\\\\right)^N$\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,0,0,100],[26,\"A trained decision tree predicts $\\\\hat y = f(x)$, where $x = (x_1, x_2)$. Take a typical input $x$ that is not exactly on a split threshold. You nudge $x_1$ by a tiny amount $\\\\delta$. What is $\\\\dfrac{\\\\partial f}{\\\\partial x_1}$ at that point?\",null,\"[{\\\"label\\\":\\\"The impurity decrease of the split on $x_1$\\\",\\\"index\\\":2,\\\"letter\\\":\\\"B\\\"}]\",null,0,0,50],[28,\"You have $3$ data points. You draw $3$ times **with replacement**, and each draw picks one of the $3$ points uniformly at random. What is the probability that point #1 is **never** drawn?\",null,\"[{\\\"label\\\":\\\"$\\\\\\\\frac{8}{27}$\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,90],[30,\"A tree's root splits on $x_1 \\\\le 3$. Both children are leaves: the left leaf predicts $10$ and the right leaf predicts $20$. An input has $x_1 = 1$, and you change it to $x_1 = 1.01$. How does the tree's prediction change?\",null,\"[{\\\"label\\\":\\\"It rises by $0.01$ times the impurity decrease of the split\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,30],[32,\"In the last question, you chose \\\"rises by 0.01 times the impurity decrease.\\\" In a sentence or two, what were you thinking? How do you picture a trained tree turning an input $x$ into a prediction?\",\"It follows the tree until it reaches a leaf that determines the class\",null,null,null,0,null],[46,\"The truth at $x_0$ is $f(x_0) = 10$. Four retrains of a model predict $6,\\\\ 14,\\\\ 6,\\\\ 14$. Split each prediction into truth $+$ offset $+$ wobble. What are the offset $b$ and the four wobbles?\",null,\"[{\\\"label\\\":\\\"$b = 0$; wobbles $-4,\\\\\\\\ +4,\\\\\\\\ -4,\\\\\\\\ +4$\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,1,0,100],[50,\"Each model is $4 + 3 + \\\\varepsilon$. Each wobble $\\\\varepsilon_A$ and $\\\\varepsilon_B$ is $+2$ or $-2$ with equal chance, independently of the other. What happens to the **offset** and the **wobble** of the averaged prediction $\\\\frac{\\\\hat f_A + \\\\hat f_B}{2}$?\",null,\"[{\\\"label\\\":\\\"Offset stays $3$; the wobble stays $\\\\\\\\pm 2$\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,100],[56,\"You have $4$ **independent** models. Each has offset $b = 3$ and variance $\\\\sigma^2 = 16$ at $x_0$. You predict with their average. What are the offset and variance of the average?\",null,\"[{\\\"label\\\":\\\"Offset $3$, variance $4$\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,50],[61,\"Keep **sigma** $= 2$ (so $\\\\sigma^2 = 4$) and set **rho** $= 0.9$. The models now mostly wobble *together*: $90\\\\%$ of each model's wobble is shared by all of them, and only the remainder is independent. Before you move **B**, predict roughly what the variance of the average will be at $B = 500$.\",null,\"[{\\\"label\\\":\\\"About $4$\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,0],[65,\"Each model has variance $\\\\sigma^2 = 10$. You can build one of two ensembles:\\n\\n- **X:** $100$ models with pairwise correlation $\\\\rho = 0.5$\\n- **Y:** $10$ models with pairwise correlation $\\\\rho = 0.1$\\n\\nWhich ensemble's average has the lower variance, and roughly what are the two variances?\",null,\"[{\\\"label\\\":\\\"Y: about $1.9$, against about $5.05$ for X\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,1,0,100],[69,\"You'll average hundreds of decision trees. Based on what averaging does to bias and to variance, which kind of tree should each ensemble member be?\",null,\"[{\\\"label\\\":\\\"Medium-depth trees pruned by cross-validation, which balance bias and variance\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",\"I would expect the bias to be the same and the variance to drop.\",0,0,0],[73,\"A colleague averages $500$ depth-1 trees (stumps), each trained on different data. The ensemble's test error is almost the same as one stump's, and its training error is also high. Which change will help most?\",null,\"[{\\\"label\\\":\\\"Grow each tree much deeper\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,100],[77,\"You have one dataset of $N = 1{,}000$ points and want $B = 100$ deep trees that are different from one another. Which way of creating the $100$ training sets works best?\",null,\"[{\\\"label\\\":\\\"Split the data into $100$ disjoint chunks of $10$ points and train one tree per chunk\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,30],[81,\"The dataset is the $5$ points $\\\\{1, 2, 3, 4, 5\\\\}$. Which of these could be a bootstrap sample of it? Select **all** that are possible.\",null,\"[{\\\"label\\\":\\\"$\\\\\\\\{4, 4, 4, 4, 4\\\\\\\\}$\\\",\\\"index\\\":2},{\\\"label\\\":\\\"$\\\\\\\\{1, 2, 3, 4, 5\\\\\\\\}$\\\",\\\"index\\\":4},{\\\"label\\\":\\\"$\\\\\\\\{1, 1, 3, 4, 5\\\\\\\\}$\\\",\\\"index\\\":5}]\",null,1,0,100],[85,\"You bag $100$ models of one type on bootstrap samples of the same $N = 10{,}000$ points. You do this once with deep decision trees and once with ordinary linear regression. Which one does bagging improve more, compared with a single model of the same type?\",null,\"[{\\\"label\\\":\\\"Deep trees improve a lot; linear regression barely changes\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,1,0,70],[89,\"You bag deep trees on a dataset where one feature is far more predictive than the rest. Test error falls quickly up to about $50$ trees and then stays flat at $200$, $500$ and $1{,}000$ trees. It is still well above the training error. What is the main source of the remaining test error?\",null,\"[{\\\"label\\\":\\\"The bias of the deep trees, which averaging cannot remove\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,0,0,100],[95,\"Two bagged ensembles. Each one's test error stopped improving after about $50$ members and stays flat up to $1{,}000$.\\n\\n| ensemble | members | training error | test error |\\n| :---: | :--- | :---: | :---: |\\n| $P$ | depth-2 trees | $24\\\\%$ | $26\\\\%$ |\\n| $Q$ | deep, unpruned trees | $1\\\\%$ | $18\\\\%$ |\\n\\nWhat limits each ensemble, and what would fix it?\",null,\"[{\\\"label\\\":\\\"$P$: bias, so use deeper trees. $Q$: correlation floor $\\\\\\\\rho\\\\\\\\sigma^2$, so make the trees less alike.\\\",\\\"index\\\":2,\\\"letter\\\":\\\"B\\\"}]\",null,1,0,90],[101,\"You want to lower $\\\\rho$ between the bagged trees, but each tree has to stay **deep** (low bias) and keep a **full-sized** bootstrap sample. What change to how each tree is grown would do that?\",null,\"[{\\\"label\\\":\\\"At each split, search for the best split among a random subset of $m < D$ features, drawn fresh at every node\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,0],[105,\"A random forest has $D = 20$ features and uses $m = 5$. Feature $X_1$ is far stronger than any other feature: whenever $X_1$ is among a node's candidates, it gives the best split. About what fraction of the forest's trees split on $X_1$ at the root?\",null,null,null,null,1,null],[113,\"A random forest uses $m = 2$. At one node the impurity decreases would be:\\n\\n| | $X_1$ | $X_2$ | $X_3$ | $X_4$ |\\n| :--- | :---: | :---: | :---: | :---: |\\n| impurity decrease | $0.40$ | $0.06$ | $0.20$ | $0.11$ |\\n\\nThe node's random draw is $\\\\{X_2, X_4\\\\}$. What does the node split on?\",null,\"[{\\\"label\\\":\\\"$X_4$\\\",\\\"index\\\":2,\\\"letter\\\":\\\"B\\\"}]\",null,1,0,100],[118,\"A random forest has $D = 30$ features and uses $m = 6$. Feature $X_1$ gives the best split whenever it is among a node's candidates. About what fraction of the trees split on $X_1$ at the root?\",null,\"[{\\\"label\\\":\\\"About $20\\\\\\\\%$\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,1,0,100],[122,\"In the tree above, the root asked \\\"$X_1 \\\\ge 2$?\\\" Suppose the right child (emails $4$–$8$) had drawn $\\\\{X_1, X_3\\\\}$ instead. Which statement is correct?\",null,\"[{\\\"label\\\":\\\"It can only split on $X_3$, because the parent already used $X_1$\\\",\\\"index\\\":4,\\\"letter\\\":\\\"D\\\"}]\",null,0,0,100],[126,\"Your data has **two** features, $x$ and $z$. The label depends only on $x$:\\n\\n- $x < 1$: ham\\n- $1 \\\\le x < 4$: spam\\n- $x \\\\ge 4$: ham\\n\\n$z$ is pure noise. You grow one decision tree with numeric thresholds and no random feature draws. What is the smallest tree that classifies this data perfectly?\",null,\"[{\\\"label\\\":\\\"Root \\\\\\\"$x \\\\\\\\ge 1$?\\\\\\\", then on the yes branch \\\\\\\"$x \\\\\\\\ge 4$?\\\\\\\"\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,1,0,100],[130,\"A dataset has $N = 10$ points. A bootstrap sample makes $10$ draws, each choosing one of the $10$ points uniformly at random, with replacement. What is the probability that point #1 is **never** chosen?\",null,\"[{\\\"label\\\":\\\"$(0.9)^{10} \\\\\\\\approx 0.35$\\\",\\\"index\\\":1,\\\"letter\\\":\\\"A\\\"}]\",null,1,0,100],[134,\"A dataset has $N$ points and you draw a bootstrap sample of size $N$. What is the probability that point #1 appears in the sample **at least once**?\",null,\"[{\\\"label\\\":\\\"$N \\\\\\\\cdot \\\\\\\\frac{1}{N} = 1$\\\",\\\"index\\\":3,\\\"letter\\\":\\\"C\\\"}]\",null,0,0,30],[138,\"A dataset has $N = 4$ points. You draw a bootstrap sample of $4$ points with replacement. What is the probability that point #1 appears in it **at least once**?\",null,\"[{\\\"label\\\":\\\"$1 - \\\\\\\\left(\\\\\\\\frac34\\\\\\\\right)^4 \\\\\\\\approx 0.68$\\\",\\\"index\\\":2,\\\"letter\\\":\\\"B\\\"}]\",null,1,0,100]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":11,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"message_index",
+					"question",
+					"answer",
+					"choices",
+					"thinking",
+					"correct",
+					"dont_know",
+					"confidence"
+				],
+				"rows": [
+					[
+						10,
+						"What are you aiming for with this lecture?",
+						null,
+						"[{\"label\":\"Understand it well enough to pass an exam on it (Recommended)\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						null,
+						0,
+						null
+					],
+					[
+						18,
+						"You train $500$ deep decision trees, each on its own bootstrap sample of the same dataset, and predict by majority vote (bagging). One feature is very strong, so almost every tree splits on it at the root, and the $500$ trees come out nearly identical. Compared with a single deep tree, what happens to the ensemble's test error?",
+						null,
+						null,
+						null,
+						null,
+						1,
+						null
+					],
+					[
+						20,
+						"You have $B$ models that are **independent** of each other. Each one's prediction at a fixed input $x_0$ has the same bias $b$ and the same variance $\\sigma^2$. You predict with their average. What are the bias and variance of the average at $x_0$?",
+						null,
+						"[{\"label\":\"Bias $b / B$, variance $\\\\sigma^2$\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						100
+					],
+					[
+						22,
+						"The true value at $x_0$ is $5$. You have $4$ independent models. Across retraining, each one's predictions scatter randomly around $8$, so each overshoots by $3$ on average. You average the $4$ models' predictions. Around what value does the averaged prediction scatter, and how wide is that scatter compared with a single model's?",
+						null,
+						"[{\"label\":\"Around $8$, narrower scatter\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						30
+					],
+					[
+						24,
+						"You have $N$ data points. You draw $N$ times **with replacement**, each draw picking one of the $N$ points uniformly at random. What is the probability that one particular point, say point #1, is **never** drawn?",
+						null,
+						"[{\"label\":\"$\\\\left(\\\\frac{1}{N}\\\\right)^N$\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						0,
+						0,
+						100
+					],
+					[
+						26,
+						"A trained decision tree predicts $\\hat y = f(x)$, where $x = (x_1, x_2)$. Take a typical input $x$ that is not exactly on a split threshold. You nudge $x_1$ by a tiny amount $\\delta$. What is $\\dfrac{\\partial f}{\\partial x_1}$ at that point?",
+						null,
+						"[{\"label\":\"The impurity decrease of the split on $x_1$\",\"index\":2,\"letter\":\"B\"}]",
+						null,
+						0,
+						0,
+						50
+					],
+					[
+						28,
+						"You have $3$ data points. You draw $3$ times **with replacement**, and each draw picks one of the $3$ points uniformly at random. What is the probability that point #1 is **never** drawn?",
+						null,
+						"[{\"label\":\"$\\\\frac{8}{27}$\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						90
+					],
+					[
+						30,
+						"A tree's root splits on $x_1 \\le 3$. Both children are leaves: the left leaf predicts $10$ and the right leaf predicts $20$. An input has $x_1 = 1$, and you change it to $x_1 = 1.01$. How does the tree's prediction change?",
+						null,
+						"[{\"label\":\"It rises by $0.01$ times the impurity decrease of the split\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						30
+					],
+					[
+						32,
+						"In the last question, you chose \"rises by 0.01 times the impurity decrease.\" In a sentence or two, what were you thinking? How do you picture a trained tree turning an input $x$ into a prediction?",
+						"It follows the tree until it reaches a leaf that determines the class",
+						null,
+						null,
+						null,
+						0,
+						null
+					],
+					[
+						46,
+						"The truth at $x_0$ is $f(x_0) = 10$. Four retrains of a model predict $6,\\ 14,\\ 6,\\ 14$. Split each prediction into truth $+$ offset $+$ wobble. What are the offset $b$ and the four wobbles?",
+						null,
+						"[{\"label\":\"$b = 0$; wobbles $-4,\\\\ +4,\\\\ -4,\\\\ +4$\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						50,
+						"Each model is $4 + 3 + \\varepsilon$. Each wobble $\\varepsilon_A$ and $\\varepsilon_B$ is $+2$ or $-2$ with equal chance, independently of the other. What happens to the **offset** and the **wobble** of the averaged prediction $\\frac{\\hat f_A + \\hat f_B}{2}$?",
+						null,
+						"[{\"label\":\"Offset stays $3$; the wobble stays $\\\\pm 2$\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						100
+					],
+					[
+						56,
+						"You have $4$ **independent** models. Each has offset $b = 3$ and variance $\\sigma^2 = 16$ at $x_0$. You predict with their average. What are the offset and variance of the average?",
+						null,
+						"[{\"label\":\"Offset $3$, variance $4$\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						50
+					],
+					[
+						61,
+						"Keep **sigma** $= 2$ (so $\\sigma^2 = 4$) and set **rho** $= 0.9$. The models now mostly wobble *together*: $90\\%$ of each model's wobble is shared by all of them, and only the remainder is independent. Before you move **B**, predict roughly what the variance of the average will be at $B = 500$.",
+						null,
+						"[{\"label\":\"About $4$\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						0
+					],
+					[
+						65,
+						"Each model has variance $\\sigma^2 = 10$. You can build one of two ensembles:\n\n- **X:** $100$ models with pairwise correlation $\\rho = 0.5$\n- **Y:** $10$ models with pairwise correlation $\\rho = 0.1$\n\nWhich ensemble's average has the lower variance, and roughly what are the two variances?",
+						null,
+						"[{\"label\":\"Y: about $1.9$, against about $5.05$ for X\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						69,
+						"You'll average hundreds of decision trees. Based on what averaging does to bias and to variance, which kind of tree should each ensemble member be?",
+						null,
+						"[{\"label\":\"Medium-depth trees pruned by cross-validation, which balance bias and variance\",\"index\":3,\"letter\":\"C\"}]",
+						"I would expect the bias to be the same and the variance to drop.",
+						0,
+						0,
+						0
+					],
+					[
+						73,
+						"A colleague averages $500$ depth-1 trees (stumps), each trained on different data. The ensemble's test error is almost the same as one stump's, and its training error is also high. Which change will help most?",
+						null,
+						"[{\"label\":\"Grow each tree much deeper\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						77,
+						"You have one dataset of $N = 1{,}000$ points and want $B = 100$ deep trees that are different from one another. Which way of creating the $100$ training sets works best?",
+						null,
+						"[{\"label\":\"Split the data into $100$ disjoint chunks of $10$ points and train one tree per chunk\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						30
+					],
+					[
+						81,
+						"The dataset is the $5$ points $\\{1, 2, 3, 4, 5\\}$. Which of these could be a bootstrap sample of it? Select **all** that are possible.",
+						null,
+						"[{\"label\":\"$\\\\{4, 4, 4, 4, 4\\\\}$\",\"index\":2},{\"label\":\"$\\\\{1, 2, 3, 4, 5\\\\}$\",\"index\":4},{\"label\":\"$\\\\{1, 1, 3, 4, 5\\\\}$\",\"index\":5}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						85,
+						"You bag $100$ models of one type on bootstrap samples of the same $N = 10{,}000$ points. You do this once with deep decision trees and once with ordinary linear regression. Which one does bagging improve more, compared with a single model of the same type?",
+						null,
+						"[{\"label\":\"Deep trees improve a lot; linear regression barely changes\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						1,
+						0,
+						70
+					],
+					[
+						89,
+						"You bag deep trees on a dataset where one feature is far more predictive than the rest. Test error falls quickly up to about $50$ trees and then stays flat at $200$, $500$ and $1{,}000$ trees. It is still well above the training error. What is the main source of the remaining test error?",
+						null,
+						"[{\"label\":\"The bias of the deep trees, which averaging cannot remove\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						0,
+						0,
+						100
+					],
+					[
+						95,
+						"Two bagged ensembles. Each one's test error stopped improving after about $50$ members and stays flat up to $1{,}000$.\n\n| ensemble | members | training error | test error |\n| :---: | :--- | :---: | :---: |\n| $P$ | depth-2 trees | $24\\%$ | $26\\%$ |\n| $Q$ | deep, unpruned trees | $1\\%$ | $18\\%$ |\n\nWhat limits each ensemble, and what would fix it?",
+						null,
+						"[{\"label\":\"$P$: bias, so use deeper trees. $Q$: correlation floor $\\\\rho\\\\sigma^2$, so make the trees less alike.\",\"index\":2,\"letter\":\"B\"}]",
+						null,
+						1,
+						0,
+						90
+					],
+					[
+						101,
+						"You want to lower $\\rho$ between the bagged trees, but each tree has to stay **deep** (low bias) and keep a **full-sized** bootstrap sample. What change to how each tree is grown would do that?",
+						null,
+						"[{\"label\":\"At each split, search for the best split among a random subset of $m < D$ features, drawn fresh at every node\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						0
+					],
+					[
+						105,
+						"A random forest has $D = 20$ features and uses $m = 5$. Feature $X_1$ is far stronger than any other feature: whenever $X_1$ is among a node's candidates, it gives the best split. About what fraction of the forest's trees split on $X_1$ at the root?",
+						null,
+						null,
+						null,
+						null,
+						1,
+						null
+					],
+					[
+						113,
+						"A random forest uses $m = 2$. At one node the impurity decreases would be:\n\n| | $X_1$ | $X_2$ | $X_3$ | $X_4$ |\n| :--- | :---: | :---: | :---: | :---: |\n| impurity decrease | $0.40$ | $0.06$ | $0.20$ | $0.11$ |\n\nThe node's random draw is $\\{X_2, X_4\\}$. What does the node split on?",
+						null,
+						"[{\"label\":\"$X_4$\",\"index\":2,\"letter\":\"B\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						118,
+						"A random forest has $D = 30$ features and uses $m = 6$. Feature $X_1$ gives the best split whenever it is among a node's candidates. About what fraction of the trees split on $X_1$ at the root?",
+						null,
+						"[{\"label\":\"About $20\\\\%$\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						122,
+						"In the tree above, the root asked \"$X_1 \\ge 2$?\" Suppose the right child (emails $4$–$8$) had drawn $\\{X_1, X_3\\}$ instead. Which statement is correct?",
+						null,
+						"[{\"label\":\"It can only split on $X_3$, because the parent already used $X_1$\",\"index\":4,\"letter\":\"D\"}]",
+						null,
+						0,
+						0,
+						100
+					],
+					[
+						126,
+						"Your data has **two** features, $x$ and $z$. The label depends only on $x$:\n\n- $x < 1$: ham\n- $1 \\le x < 4$: spam\n- $x \\ge 4$: ham\n\n$z$ is pure noise. You grow one decision tree with numeric thresholds and no random feature draws. What is the smallest tree that classifies this data perfectly?",
+						null,
+						"[{\"label\":\"Root \\\"$x \\\\ge 1$?\\\", then on the yes branch \\\"$x \\\\ge 4$?\\\"\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						130,
+						"A dataset has $N = 10$ points. A bootstrap sample makes $10$ draws, each choosing one of the $10$ points uniformly at random, with replacement. What is the probability that point #1 is **never** chosen?",
+						null,
+						"[{\"label\":\"$(0.9)^{10} \\\\approx 0.35$\",\"index\":1,\"letter\":\"A\"}]",
+						null,
+						1,
+						0,
+						100
+					],
+					[
+						134,
+						"A dataset has $N$ points and you draw a bootstrap sample of size $N$. What is the probability that point #1 appears in the sample **at least once**?",
+						null,
+						"[{\"label\":\"$N \\\\cdot \\\\frac{1}{N} = 1$\",\"index\":3,\"letter\":\"C\"}]",
+						null,
+						0,
+						0,
+						30
+					],
+					[
+						138,
+						"A dataset has $N = 4$ points. You draw a bootstrap sample of $4$ points with replacement. What is the probability that point #1 appears in it **at least once**?",
+						null,
+						"[{\"label\":\"$1 - \\\\left(\\\\frac34\\\\right)^4 \\\\approx 0.68$\",\"index\":2,\"letter\":\"B\"}]",
+						null,
+						1,
+						0,
+						100
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": false,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 11,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"durationMs": 124,
+			"timestamp": 1798905187798,
+			"id": "msg_myelpiux_5fefdb27"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01JS9uLceta8vcLQfvL4MGvS",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT session_id,message_index,substr(text,1,700) AS t FROM events WHERE kind='learner_text' AND session_id IN ('chat_my6d35oy_db1a3efe','chat_my4r6ffp_e5d66e1a') ORDER BY session_id,message_index LIMIT 40"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905187799,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_5ca4e840"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01JS9uLceta8vcLQfvL4MGvS",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"session_id\",\"message_index\",\"t\"],\"rows\":[[\"chat_my4r6ffp_e5d66e1a\",0,\"`C:\\\\Users\\\\iftee\\\\Downloads\\\\week4_lecture1.pdf`Teach me this lecture\"],[\"chat_my4r6ffp_e5d66e1a\",41,\"The plan is good\"],[\"chat_my4r6ffp_e5d66e1a\",158,\"I forgot to minus\"],[\"chat_my6d35oy_db1a3efe\",0,\"`C:\\\\Users\\\\iftee\\\\Downloads\\\\week4_lecture2.pdf`Teach me this lecture\"],[\"chat_my6d35oy_db1a3efe\",42,\"Approved\"]],\"truncated\":{\"rows\":false,\"cells\":false,\"bytes\":false},\"coverage\":{\"sessions\":11,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"session_id",
+					"message_index",
+					"t"
+				],
+				"rows": [
+					[
+						"chat_my4r6ffp_e5d66e1a",
+						0,
+						"`C:\\Users\\iftee\\Downloads\\week4_lecture1.pdf`Teach me this lecture"
+					],
+					[
+						"chat_my4r6ffp_e5d66e1a",
+						41,
+						"The plan is good"
+					],
+					[
+						"chat_my4r6ffp_e5d66e1a",
+						158,
+						"I forgot to minus"
+					],
+					[
+						"chat_my6d35oy_db1a3efe",
+						0,
+						"`C:\\Users\\iftee\\Downloads\\week4_lecture2.pdf`Teach me this lecture"
+					],
+					[
+						"chat_my6d35oy_db1a3efe",
+						42,
+						"Approved"
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": false,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 11,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"durationMs": 137,
+			"timestamp": 1798905187941,
+			"id": "msg_myelpiux_0f537722"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01Ebg3i1NW76oTjBgZLgHrRL",
+					"name": "query_sessions",
+					"arguments": {
+						"sql": "SELECT message_index, kind, substr(text,1,2500) AS t FROM events WHERE session_id='chat_my6d35oy_db1a3efe' AND kind='tutor_text' AND (message_index BETWEEN 11 AND 45 OR message_index>=128) ORDER BY message_index,part_index"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 322,
+				"cacheRead": 22962,
+				"cacheWrite": 6781,
+				"totalTokens": 30067,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905187943,
+			"cliContextWindow": 400000,
+			"durationMs": 3253,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_7bf87387"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01Ebg3i1NW76oTjBgZLgHrRL",
+			"toolName": "query_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"columns\":[\"message_index\",\"kind\",\"t\"],\"rows\":[[11,\"tutor_text\",\"Noted: exam-level understanding. I'm reading the lecture now. Once I have its contents I'll ask a few questions to find where to start.\"],[13,\"tutor_text\",\"Waiting for the lecture brief.\"],[38,\"tutor_text\",{\"textPrefix\":\"## The plan\\n\\n**Scope:** your PDF starts at slide 14 (the first 13 slides are missing), so this plan covers what you gave me: bagging, random forests, OOB error, and feature importance (PDF pp. 1–18).\\n\\n### Where your answers put the starting point\\nThe idea the whole lecture rests on is **why averaging many models helps**, and that's where your answers had the biggest gap. You had it reversed: you thought averaging divides the bias and leaves the variance alone, when it's the other way round. You also weren't sure what happens when the models being averaged are near-copies of each other. Bagging and random forests are both answers to that question, so we build it first.\\n\\n### The order and the reasons for it\\n1. **Averaging, from the definition of variance.** Start with what variance is: how much a model's prediction wobbles when you retrain it on a different dataset. Two consequences follow:\\n   - Error that every model shares survives averaging.\\n   - Wobble that differs from model to model partly cancels.\\n   - From there, see why near-identical models cancel almost nothing.\\n2. **The lecture's ideas, each as a fix for a problem.**\\n   - Deep trees are low-bias, high-variance models, which makes them ideal for averaging.\\n   - Averaging needs many datasets and you only have one. That leads to the bootstrap, and then to bagging.\\n   - Bagged trees still come out too similar. That leads to random forests choosing each split from a random subset of features.\\n3. **OOB error, as a side effect of the bootstrap.** You already handle one draw with replacement (you got $8/27$). We extend that to the ~37% of points each tree never sees, then use those left-out points as a free test set.\\n4. **Feature importance.** It starts from a distinction you were missing. Two things are easy to confuse:\\n   - what the tree **recorded during training**, such as impurity decreases;\\n   - what the tree **does to an input**, which is send it to a leaf and output that leaf's answer.\\n\\n   Keeping them apart explains two things: why gradients are zero\",\"omittedBytes\":454}],[40,\"tutor_text\",{\"textPrefix\":\"The plan covers bagging, random forests, out-of-bag (OOB) error and feature importance, from PDF pages 1–18. Your PDF starts at slide 14, so the first 13 slides of the lecture are missing and aren't covered.\\n\\n**Where we start.** Everything in the lecture rests on why averaging many models helps, and that's where your answers were weakest. You had it reversed: averaging leaves the bias where it is and shrinks the variance, not the other way round. So we begin from what variance means (how much a model's prediction changes when you retrain it on different data). From that we work out what averaging cancels, and why near-identical models cancel almost nothing.\\n\\n**The order after that:**\\n1. **Bagging and random forests.** Each one fixes a problem:\\n   - Deep trees have low bias and high variance, which makes them good to average.\\n   - Averaging needs many datasets but you have one, which is why you resample it (the bootstrap) and train a tree on each resample (bagging).\\n   - Bagged trees still come out too similar, which is why a random forest picks each split from a random subset of features.\\n2. **OOB error.** This builds on the one-draw probability you already got right ($8/27$). About 37% of points never appear in a given tree's resample, and they act as a free test set.\\n3. **Feature importance.** This starts from a distinction your answers mixed up: what a tree recorded during training (such as impurity decreases) versus what it does to an input (send it to a leaf and output that leaf's answer). That distinction explains why gradients are zero for a forest. It also drives the exam comparison between the two methods:\\n   - **MDI** (mean decrease in impurity) reads the training record.\\n   - **Permutation importance** tests the fitted model on the OOB data.\\n\\n**I'll check three things before relying on them:**\\n- the variance rules for averages, which I'll build from scratch;\\n- the limit $(1-1/N)^N \\\\to e^{-1}$, which I'll show with numbers;\\n- weighted impurity decrease, which you've done before.\\n\\nThe map beside this m\",\"omittedBytes\":173}],[43,\"tutor_text\",\"## What variance is\\n\\nStart with something that is always true: **a trained model's prediction depends on the training set it happened to get.** Retrain the same kind of model on a different dataset from the same source and its prediction at a fixed input $x_0$ changes.\\n\\nSo picture a thought experiment. Draw a fresh training set, train, and record the prediction at $x_0$. Repeat many times. The recorded predictions form a **cloud of numbers**. The true value $f(x_0)$ sits somewhere relative to that cloud.\\n\\nEvery single prediction can be split into three parts:\\n\\n$$\\n\\\\hat f(x_0) \\\\;=\\\\; \\\\underbrace{f(x_0)}_{\\\\text{truth}} \\\\;+\\\\; \\\\underbrace{b}_{\\\\text{offset: same on every retrain}} \\\\;+\\\\; \\\\underbrace{\\\\varepsilon}_{\\\\text{wobble: different on every retrain}}\\n$$\\n\\n- The **offset** $b$ is the distance from the truth to the *centre* of the cloud. That's the **bias**. It belongs to the model type, so it's identical on every retrain.\\n- The **wobble** $\\\\varepsilon$ is how far *this particular* run lands from the centre. It's positive on some runs and negative on others, and it averages to $0$ across runs. Its typical size, measured as $\\\\mathrm{Var}(\\\\varepsilon) = \\\\sigma^2$, is the **variance**.\\n\\n> [!IMPORTANT]\\n> Bias is the part of the error that is the **same** on every retrain. Variance measures the part that **changes** from retrain to retrain.\\n\\n### Example\\n\\nThe truth is $f(x_0) = 4$. Four retrains predict $9, 5, 9, 5$.\\n- Centre of the cloud: $7$. So the offset is $b = 7 - 4 = 3$ on every run.\\n- Wobbles: $9 - 7 = +2$, $\\\\;5 - 7 = -2$, $\\\\;+2$, $\\\\;-2$. They average to $0$.\\n\\nEach prediction is $4 + 3 + (\\\\pm 2)$. The next step uses this split to see what averaging does to each part.\"],[131,\"tutor_text\",\"## The general formula\\n\\nThat's correct. The same two steps work for any $N$:\\n\\n1. **One draw:** point #1 is chosen with probability $\\\\frac{1}{N}$, so it is **missed** with probability $1 - \\\\frac{1}{N}$.\\n2. **All $N$ draws:** the draws are independent, so the probabilities multiply. Missing it every time has probability\\n\\n$$\\nP(\\\\text{point \\\\#1 never chosen}) = \\\\left(1 - \\\\frac{1}{N}\\\\right)^{N}\\n$$\\n\\nIn the probe you picked $\\\\left(\\\\frac{1}{N}\\\\right)^N$. That's the probability of the opposite extreme, where point #1 is chosen on **every** draw. For \\\"never chosen\\\", the quantity you multiply is the per-draw **miss** probability, $1 - \\\\frac1N$.\\n\\nEvery point is equally likely to be chosen, so the same probability applies to each one. That makes $\\\\left(1 - \\\\frac1N\\\\right)^N$ the expected **fraction** of the dataset that a bootstrap sample leaves out. With $N = 10$ it's about $35\\\\%$.\"],[135,\"tutor_text\",\"## Why you can't add the per-draw probabilities\\n\\nYou answered $N \\\\cdot \\\\frac1N = 1$, at 30% confidence. If that were right, every point would be in every bootstrap sample, but you already know samples leave points out (the $\\\\{1,1,3,4,5\\\\}$ example dropped point $2$). Something in the addition must be wrong.\\n\\n### List every outcome for $N = 2$\\nPoints $\\\\{A, B\\\\}$, two draws. There are four equally likely outcomes:\\n\\n| draw 1 | draw 2 | does $A$ appear? |\\n| :---: | :---: | :---: |\\n| $A$ | $A$ | yes |\\n| $A$ | $B$ | yes |\\n| $B$ | $A$ | yes |\\n| $B$ | $B$ | **no** |\\n\\n$A$ appears in $3$ of the $4$, so $P(\\\\text{at least once}) = \\\\frac34$.\\n\\nAdding gives $\\\\frac12 + \\\\frac12 = 1$. The extra $\\\\frac14$ comes from the $AA$ row: \\\"$A$ on draw 1\\\" and \\\"$A$ on draw 2\\\" both count that row, so it is counted **twice**. Adding probabilities only works for events that can't happen together, and these can.\\n\\nWhat $N \\\\cdot \\\\frac1N = 1$ does correctly give is the **expected number of times** $A$ is drawn: $2 \\\\times 1$ in the $AA$ row, $1$ in each middle row, $0$ in $BB$, so the average is $\\\\frac{2+1+1+0}{4} = 1$. On average a point is drawn once, but that average combines samples where it's drawn twice with samples where it's never drawn.\\n\\n### Do it through the complement\\n\\\"At least once\\\" fails only when **every** draw misses. That event is a single row, and its probability is a product:\\n\\n$$\\nP(\\\\text{at least once}) = 1 - P(\\\\text{never}) = 1 - \\\\left(1 - \\\\tfrac1N\\\\right)^N\\n$$\\n\\nFor $N = 2$: $1 - \\\\left(\\\\tfrac12\\\\right)^2 = 1 - \\\\tfrac14 = \\\\tfrac34$, which matches the table.\\n\\n> [!IMPORTANT]\\n> For \\\"at least once\\\" over several independent tries, compute \\\"never\\\", which is a product of miss probabilities, and subtract it from $1$. Don't add the per-try probabilities: they overlap.\"],[139,\"tutor_text\",\"That's correct: $1 - \\\\left(\\\\frac34\\\\right)^4 \\\\approx 0.68$, worked out through the complement.\\n\\n## How the left-out fraction changes as $N$ grows\\n\\nYou now have the fraction of points a bootstrap sample leaves out, $\\\\left(1 - \\\\frac1N\\\\right)^N$. Real datasets have thousands of points, so the next question is what this fraction does as $N$ gets large. Two effects work against each other:\\n- Each draw misses a given point more often, because $1 - \\\\frac1N$ gets closer to $1$.\\n- There are more draws, because the exponent $N$ grows.\"]],\"truncated\":{\"rows\":false,\"cells\":true,\"bytes\":false},\"coverage\":{\"sessions\":11,\"skipped\":0,\"complete\":true}}"
+				}
+			],
+			"details": {
+				"columns": [
+					"message_index",
+					"kind",
+					"t"
+				],
+				"rows": [
+					[
+						11,
+						"tutor_text",
+						"Noted: exam-level understanding. I'm reading the lecture now. Once I have its contents I'll ask a few questions to find where to start."
+					],
+					[
+						13,
+						"tutor_text",
+						"Waiting for the lecture brief."
+					],
+					[
+						38,
+						"tutor_text",
+						{
+							"textPrefix": "## The plan\n\n**Scope:** your PDF starts at slide 14 (the first 13 slides are missing), so this plan covers what you gave me: bagging, random forests, OOB error, and feature importance (PDF pp. 1–18).\n\n### Where your answers put the starting point\nThe idea the whole lecture rests on is **why averaging many models helps**, and that's where your answers had the biggest gap. You had it reversed: you thought averaging divides the bias and leaves the variance alone, when it's the other way round. You also weren't sure what happens when the models being averaged are near-copies of each other. Bagging and random forests are both answers to that question, so we build it first.\n\n### The order and the reasons for it\n1. **Averaging, from the definition of variance.** Start with what variance is: how much a model's prediction wobbles when you retrain it on a different dataset. Two consequences follow:\n   - Error that every model shares survives averaging.\n   - Wobble that differs from model to model partly cancels.\n   - From there, see why near-identical models cancel almost nothing.\n2. **The lecture's ideas, each as a fix for a problem.**\n   - Deep trees are low-bias, high-variance models, which makes them ideal for averaging.\n   - Averaging needs many datasets and you only have one. That leads to the bootstrap, and then to bagging.\n   - Bagged trees still come out too similar. That leads to random forests choosing each split from a random subset of features.\n3. **OOB error, as a side effect of the bootstrap.** You already handle one draw with replacement (you got $8/27$). We extend that to the ~37% of points each tree never sees, then use those left-out points as a free test set.\n4. **Feature importance.** It starts from a distinction you were missing. Two things are easy to confuse:\n   - what the tree **recorded during training**, such as impurity decreases;\n   - what the tree **does to an input**, which is send it to a leaf and output that leaf's answer.\n\n   Keeping them apart explains two things: why gradients are zero",
+							"omittedBytes": 454
+						}
+					],
+					[
+						40,
+						"tutor_text",
+						{
+							"textPrefix": "The plan covers bagging, random forests, out-of-bag (OOB) error and feature importance, from PDF pages 1–18. Your PDF starts at slide 14, so the first 13 slides of the lecture are missing and aren't covered.\n\n**Where we start.** Everything in the lecture rests on why averaging many models helps, and that's where your answers were weakest. You had it reversed: averaging leaves the bias where it is and shrinks the variance, not the other way round. So we begin from what variance means (how much a model's prediction changes when you retrain it on different data). From that we work out what averaging cancels, and why near-identical models cancel almost nothing.\n\n**The order after that:**\n1. **Bagging and random forests.** Each one fixes a problem:\n   - Deep trees have low bias and high variance, which makes them good to average.\n   - Averaging needs many datasets but you have one, which is why you resample it (the bootstrap) and train a tree on each resample (bagging).\n   - Bagged trees still come out too similar, which is why a random forest picks each split from a random subset of features.\n2. **OOB error.** This builds on the one-draw probability you already got right ($8/27$). About 37% of points never appear in a given tree's resample, and they act as a free test set.\n3. **Feature importance.** This starts from a distinction your answers mixed up: what a tree recorded during training (such as impurity decreases) versus what it does to an input (send it to a leaf and output that leaf's answer). That distinction explains why gradients are zero for a forest. It also drives the exam comparison between the two methods:\n   - **MDI** (mean decrease in impurity) reads the training record.\n   - **Permutation importance** tests the fitted model on the OOB data.\n\n**I'll check three things before relying on them:**\n- the variance rules for averages, which I'll build from scratch;\n- the limit $(1-1/N)^N \\to e^{-1}$, which I'll show with numbers;\n- weighted impurity decrease, which you've done before.\n\nThe map beside this m",
+							"omittedBytes": 173
+						}
+					],
+					[
+						43,
+						"tutor_text",
+						"## What variance is\n\nStart with something that is always true: **a trained model's prediction depends on the training set it happened to get.** Retrain the same kind of model on a different dataset from the same source and its prediction at a fixed input $x_0$ changes.\n\nSo picture a thought experiment. Draw a fresh training set, train, and record the prediction at $x_0$. Repeat many times. The recorded predictions form a **cloud of numbers**. The true value $f(x_0)$ sits somewhere relative to that cloud.\n\nEvery single prediction can be split into three parts:\n\n$$\n\\hat f(x_0) \\;=\\; \\underbrace{f(x_0)}_{\\text{truth}} \\;+\\; \\underbrace{b}_{\\text{offset: same on every retrain}} \\;+\\; \\underbrace{\\varepsilon}_{\\text{wobble: different on every retrain}}\n$$\n\n- The **offset** $b$ is the distance from the truth to the *centre* of the cloud. That's the **bias**. It belongs to the model type, so it's identical on every retrain.\n- The **wobble** $\\varepsilon$ is how far *this particular* run lands from the centre. It's positive on some runs and negative on others, and it averages to $0$ across runs. Its typical size, measured as $\\mathrm{Var}(\\varepsilon) = \\sigma^2$, is the **variance**.\n\n> [!IMPORTANT]\n> Bias is the part of the error that is the **same** on every retrain. Variance measures the part that **changes** from retrain to retrain.\n\n### Example\n\nThe truth is $f(x_0) = 4$. Four retrains predict $9, 5, 9, 5$.\n- Centre of the cloud: $7$. So the offset is $b = 7 - 4 = 3$ on every run.\n- Wobbles: $9 - 7 = +2$, $\\;5 - 7 = -2$, $\\;+2$, $\\;-2$. They average to $0$.\n\nEach prediction is $4 + 3 + (\\pm 2)$. The next step uses this split to see what averaging does to each part."
+					],
+					[
+						131,
+						"tutor_text",
+						"## The general formula\n\nThat's correct. The same two steps work for any $N$:\n\n1. **One draw:** point #1 is chosen with probability $\\frac{1}{N}$, so it is **missed** with probability $1 - \\frac{1}{N}$.\n2. **All $N$ draws:** the draws are independent, so the probabilities multiply. Missing it every time has probability\n\n$$\nP(\\text{point \\#1 never chosen}) = \\left(1 - \\frac{1}{N}\\right)^{N}\n$$\n\nIn the probe you picked $\\left(\\frac{1}{N}\\right)^N$. That's the probability of the opposite extreme, where point #1 is chosen on **every** draw. For \"never chosen\", the quantity you multiply is the per-draw **miss** probability, $1 - \\frac1N$.\n\nEvery point is equally likely to be chosen, so the same probability applies to each one. That makes $\\left(1 - \\frac1N\\right)^N$ the expected **fraction** of the dataset that a bootstrap sample leaves out. With $N = 10$ it's about $35\\%$."
+					],
+					[
+						135,
+						"tutor_text",
+						"## Why you can't add the per-draw probabilities\n\nYou answered $N \\cdot \\frac1N = 1$, at 30% confidence. If that were right, every point would be in every bootstrap sample, but you already know samples leave points out (the $\\{1,1,3,4,5\\}$ example dropped point $2$). Something in the addition must be wrong.\n\n### List every outcome for $N = 2$\nPoints $\\{A, B\\}$, two draws. There are four equally likely outcomes:\n\n| draw 1 | draw 2 | does $A$ appear? |\n| :---: | :---: | :---: |\n| $A$ | $A$ | yes |\n| $A$ | $B$ | yes |\n| $B$ | $A$ | yes |\n| $B$ | $B$ | **no** |\n\n$A$ appears in $3$ of the $4$, so $P(\\text{at least once}) = \\frac34$.\n\nAdding gives $\\frac12 + \\frac12 = 1$. The extra $\\frac14$ comes from the $AA$ row: \"$A$ on draw 1\" and \"$A$ on draw 2\" both count that row, so it is counted **twice**. Adding probabilities only works for events that can't happen together, and these can.\n\nWhat $N \\cdot \\frac1N = 1$ does correctly give is the **expected number of times** $A$ is drawn: $2 \\times 1$ in the $AA$ row, $1$ in each middle row, $0$ in $BB$, so the average is $\\frac{2+1+1+0}{4} = 1$. On average a point is drawn once, but that average combines samples where it's drawn twice with samples where it's never drawn.\n\n### Do it through the complement\n\"At least once\" fails only when **every** draw misses. That event is a single row, and its probability is a product:\n\n$$\nP(\\text{at least once}) = 1 - P(\\text{never}) = 1 - \\left(1 - \\tfrac1N\\right)^N\n$$\n\nFor $N = 2$: $1 - \\left(\\tfrac12\\right)^2 = 1 - \\tfrac14 = \\tfrac34$, which matches the table.\n\n> [!IMPORTANT]\n> For \"at least once\" over several independent tries, compute \"never\", which is a product of miss probabilities, and subtract it from $1$. Don't add the per-try probabilities: they overlap."
+					],
+					[
+						139,
+						"tutor_text",
+						"That's correct: $1 - \\left(\\frac34\\right)^4 \\approx 0.68$, worked out through the complement.\n\n## How the left-out fraction changes as $N$ grows\n\nYou now have the fraction of points a bootstrap sample leaves out, $\\left(1 - \\frac1N\\right)^N$. Real datasets have thousands of points, so the next question is what this fraction does as $N$ gets large. Two effects work against each other:\n- Each draw misses a given point more often, because $1 - \\frac1N$ gets closer to $1$.\n- There are more draws, because the exponent $N$ grows."
+					]
+				],
+				"truncated": {
+					"rows": false,
+					"cells": true,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 11,
+					"skipped": 0,
+					"complete": true
+				}
+			},
+			"isError": false,
+			"durationMs": 85,
+			"timestamp": 1798905191281,
+			"id": "msg_myelpiux_3d221629"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01YZryK9JMUcGkqhyfHjQQp3",
+					"name": "grep_sessions",
+					"arguments": {
+						"pattern": "out-of-bag|OOB|permutation importance|feature importance|MDI",
+						"ignoreCase": true,
+						"limit": 30
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905191282,
+			"cliContextWindow": 400000,
+			"durationMs": 5,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_9cdb63d2"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01YZryK9JMUcGkqhyfHjQQp3",
+			"toolName": "grep_sessions",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"hits\":[{\"table\":\"events\",\"session_id\":\"chat_my6d35oy_db1a3efe\",\"message_index\":26,\"part_index\":0,\"kind\":\"answer\",\"field\":\"reveal_text\",\"title\":\"Ensemble Learning and Bagging\",\"snippet\":\"A tree splits the input space into axis-aligned boxes and predicts a constant in each box. A tiny nudge that doesn't cross a threshold keeps $x$ in the same box, so the prediction doesn't change and the derivative is $0$. The function jumps only on the box boundaries, which take up zero volume. This means gradient-based attribution tells you nothing about a tree or a forest, which is why the lecture uses MDI and permutation importance for forests instead.\",\"offset\":409},{\"table\":\"events\",\"session_id\":\"chat_my6d35oy_db1a3efe\",\"message_index\":38,\"part_index\":1,\"kind\":\"tutor_text\",\"field\":\"text\",\"title\":\"Ensemble Learning and Bagging\",\"snippet\":\"## The plan\\n\\n**Scope:** your PDF starts at slide 14 (the first 13 slides are missing), so this plan covers what you gave me: bagging, random forests, OOB error, and feature importance (PDF pp. 1–18).\\n\\n### Where your answers put the starting point\\nThe idea the whole lecture rests on is **why averaging many models helps**, and that's where your answers had the biggest gap. You had it reversed: you thought averaging divides the bias and leaves the variance alone, when it's the other way round. You \",\"offset\":151},{\"table\":\"events\",\"session_id\":\"chat_my6d35oy_db1a3efe\",\"message_index\":40,\"part_index\":0,\"kind\":\"tutor_text\",\"field\":\"text\",\"title\":\"Ensemble Learning and Bagging\",\"snippet\":\"The plan covers bagging, random forests, out-of-bag (OOB) error and feature importance, from PDF pages 1–18. Your PDF starts at slide 14, so the first 13 slides of the lecture are missing and aren't covered.\\n\\n**Where we start.** Everything in the lecture rests on why averaging many models helps, and that's where your answers were weakest. You had it reversed: averaging leaves the bias where it is and shrinks the variance, not the other way round. So we begin from what variance means (how much a \",\"offset\":42}],\"truncated\":{\"hits\":false,\"excerpts\":true,\"bytes\":false},\"coverage\":{\"sessions\":11,\"skipped\":0,\"complete\":true,\"scanFinished\":true}}"
+				}
+			],
+			"details": {
+				"hits": [
+					{
+						"table": "events",
+						"session_id": "chat_my6d35oy_db1a3efe",
+						"message_index": 26,
+						"part_index": 0,
+						"kind": "answer",
+						"field": "reveal_text",
+						"title": "Ensemble Learning and Bagging",
+						"snippet": "A tree splits the input space into axis-aligned boxes and predicts a constant in each box. A tiny nudge that doesn't cross a threshold keeps $x$ in the same box, so the prediction doesn't change and the derivative is $0$. The function jumps only on the box boundaries, which take up zero volume. This means gradient-based attribution tells you nothing about a tree or a forest, which is why the lecture uses MDI and permutation importance for forests instead.",
+						"offset": 409
+					},
+					{
+						"table": "events",
+						"session_id": "chat_my6d35oy_db1a3efe",
+						"message_index": 38,
+						"part_index": 1,
+						"kind": "tutor_text",
+						"field": "text",
+						"title": "Ensemble Learning and Bagging",
+						"snippet": "## The plan\n\n**Scope:** your PDF starts at slide 14 (the first 13 slides are missing), so this plan covers what you gave me: bagging, random forests, OOB error, and feature importance (PDF pp. 1–18).\n\n### Where your answers put the starting point\nThe idea the whole lecture rests on is **why averaging many models helps**, and that's where your answers had the biggest gap. You had it reversed: you thought averaging divides the bias and leaves the variance alone, when it's the other way round. You ",
+						"offset": 151
+					},
+					{
+						"table": "events",
+						"session_id": "chat_my6d35oy_db1a3efe",
+						"message_index": 40,
+						"part_index": 0,
+						"kind": "tutor_text",
+						"field": "text",
+						"title": "Ensemble Learning and Bagging",
+						"snippet": "The plan covers bagging, random forests, out-of-bag (OOB) error and feature importance, from PDF pages 1–18. Your PDF starts at slide 14, so the first 13 slides of the lecture are missing and aren't covered.\n\n**Where we start.** Everything in the lecture rests on why averaging many models helps, and that's where your answers were weakest. You had it reversed: averaging leaves the bias where it is and shrinks the variance, not the other way round. So we begin from what variance means (how much a ",
+						"offset": 42
+					}
+				],
+				"truncated": {
+					"hits": false,
+					"excerpts": true,
+					"bytes": false
+				},
+				"coverage": {
+					"sessions": 11,
+					"skipped": 0,
+					"complete": true,
+					"scanFinished": true
+				}
+			},
+			"isError": false,
+			"durationMs": 76,
+			"timestamp": 1798905191364,
+			"id": "msg_myelpiux_5cf2d91d"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_014cvtUBD39AbHmbWcP8JBgr",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "I read the captions and checked our earlier session on this same PDF.\n\n| Lecture part | In the captions | Earlier session (27–28 Dec) |\n| :--- | :---: | :---: |\n| Averaging, bagging, bootstrap | brief recap | covered |\n| Random forests | yes | covered |\n| Out-of-bag (OOB) error | yes | stopped partway, at $\\left(1-\\frac1N\\right)^N$ for large $N$ |\n| Feature importance: gradients, MDI, permutation | yes | not reached |\n\nThe captions are auto-generated and garbled in places, so I'll check them against the slides, which are still being read."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 840,
+				"cacheRead": 29743,
+				"cacheWrite": 5032,
+				"totalTokens": 35617,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905191365,
+			"cliContextWindow": 400000,
+			"durationMs": 7395,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_bf7b0ce3"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_014cvtUBD39AbHmbWcP8JBgr",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798905198761,
+			"id": "msg_myelpiux_487e56c2"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_01S16FGBFUxPbkj4rvpd5w6u",
+					"name": "ask_user_question",
+					"arguments": {
+						"question": "How much of the lecture should this session cover?",
+						"details": "Last time your goal was exam-level understanding. I'll assume that still holds unless you say otherwise under \"Other\".",
+						"options": [
+							{
+								"label": "Continue from where we stopped (Recommended)",
+								"value": "continue",
+								"description": "Quick check that random forests stuck, then OOB error and feature importance"
+							},
+							{
+								"label": "The whole lecture again from the start",
+								"value": "full",
+								"description": "Rebuild averaging, bagging and random forests, then the new parts"
+							},
+							{
+								"label": "Only what the lecturer says in the captions",
+								"value": "captions",
+								"description": "Follow the recording in order: random forests, OOB error, feature importance"
+							}
+						]
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905198763,
+			"cliContextWindow": 400000,
+			"durationMs": 12,
+			"thinkingLevel": "high",
+			"id": "msg_myelpiux_3ac7356d"
+		},
+		{
+			"id": "msg_myelpqpr_afa03eae",
+			"role": "toolResult",
+			"toolCallId": "toolu_01S16FGBFUxPbkj4rvpd5w6u",
+			"toolName": "ask_user_question",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"ask\",\"optionOrder\":{\"A\":1,\"B\":2,\"C\":3},\"answers\":[{\"index\":2,\"label\":\"The whole lecture again from the start\",\"letter\":\"B\"}]}"
+				}
+			],
+			"details": {
+				"kind": "ask",
+				"tool": "ask_user_question",
+				"questionText": "How much of the lecture should this session cover?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Continue from where we stopped (Recommended)"
+					},
+					{
+						"index": 2,
+						"label": "The whole lecture again from the start"
+					},
+					{
+						"index": 3,
+						"label": "Only what the lecturer says in the captions"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 2,
+					"C": 3
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "The whole lecture again from the start",
+						"value": "full",
+						"index": 2
+					}
+				],
+				"answeredAt": "2027-01-02T15:53:28.945Z"
+			},
+			"isError": false,
+			"timestamp": 1798905208959
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01CrZSQ2agjvHfr6Shp6ryB6",
+					"name": "probe",
+					"arguments": {
+						"question": "You train two ensembles of $500$ deep trees on the same data, which has one very strong feature.\\n\\n- **Bagging:** every split searches all $D = 16$ features.\\n- **Random forest:** every split searches a random $m = 4$ of them.\\n\\nThe random forest gets the lower test error. Which change is responsible for the improvement?",
+						"details": "If you can, say in the thinking field how that change lowers the error.",
+						"options": [
+							{
+								"label": "Each single tree becomes more accurate",
+								"value": "accurate"
+							},
+							{
+								"label": "The average of the trees has lower bias",
+								"value": "bias"
+							},
+							{
+								"label": "The trees' errors become less alike",
+								"value": "decorrelate"
+							},
+							{
+								"label": "Each single tree has lower variance",
+								"value": "treevar"
+							}
+						],
+						"explanation": "With all $16$ features available, almost every bagged tree splits on the strong feature first, so the trees make similar errors. Averaging can't cancel an error the trees share. Limiting each split to $4$ random features makes the trees differ, so more of their variance cancels:\\n$$\\n\\\\mathrm{Var}(\\\\text{average}) = \\\\rho\\\\sigma^2 + \\\\frac{1-\\\\rho}{B}\\\\sigma^2\\n$$\\nA smaller correlation $\\\\rho$ lowers the first term, which no number of trees $B$ can remove. Each single tree usually gets slightly **worse**, because it often can't use the best feature, and averaging doesn't reduce bias.",
+						"correctAnswer": "decorrelate"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 960,
+				"cacheRead": 34775,
+				"cacheWrite": 999,
+				"totalTokens": 36736,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798905208976,
+			"cliContextWindow": 400000,
+			"durationMs": 9351,
+			"thinkingLevel": "high",
+			"id": "msg_myelpxy0_35a33c69"
+		}
+	],
+	"version": 2,
+	"settings": {
+		"model": {
+			"provider": "claude-code",
+			"id": "opus"
+		},
+		"thinkingLevel": "high"
+	},
+	"turns": [
+		{
+			"id": "43498498-717b-4839-8fdb-31a72608ab72",
+			"messageId": "msg_myelpiux_8a8b8a5f",
+			"at": "2027-01-02T15:53:18.786Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 339,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 15806,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 628,
+					"cacheReadTokens": 15806,
+					"cacheWriteTokens": 7156,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 322,
+					"cacheReadTokens": 22962,
+					"cacheWriteTokens": 6781,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 2,
+					"outputTokens": 840,
+					"cacheReadTokens": 29743,
+					"cacheWriteTokens": 5032,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "893d9c29-5f44-49ea-9fdc-6070cff13f22",
+			"messageId": "msg_myelpxy0_35a33c69",
+			"at": "2027-01-02T15:53:38.384Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 960,
+					"cacheReadTokens": 34775,
+					"cacheWriteTokens": 999,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		}
+	]
+}
