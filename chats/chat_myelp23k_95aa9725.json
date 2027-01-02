@@ -2,7 +2,7 @@
 	"id": "chat_myelp23k_95aa9725",
 	"title": "Ensemble Learning and Bagging",
 	"createdAt": "2027-01-02T15:52:57.056Z",
-	"updatedAt": "2027-01-02T16:59:26.440Z",
+	"updatedAt": "2027-01-02T17:04:23.232Z",
 	"messages": [
 		{
 			"id": "msg_myelp27k_d35e3bec",
@@ -5522,6 +5522,222 @@
 			"durationMs": 5,
 			"thinkingLevel": "high",
 			"id": "msg_myeo2kbr_1da80c6d"
+		},
+		{
+			"id": "msg_myeo8fjm_99f17048",
+			"role": "toolResult",
+			"toolCallId": "toolu_01T1wHqPgJgMcnCtTQWE3e79",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":3,\"C\":2,\"D\":4},\"answers\":[{\"index\":3,\"label\":\"About $37\\\\%$\",\"letter\":\"C\"}],\"correct\":true,\"confidence\":100}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "predict",
+				"questionText": "With $N = 10$ points, a bootstrap sample misses about $35\\%$ of them. With $N = 1{,}000{,}000$ points and $1{,}000{,}000$ draws, about what fraction does it miss?",
+				"options": [
+					{
+						"index": 1,
+						"label": "Almost $0\\%$"
+					},
+					{
+						"index": 2,
+						"label": "About $63\\%$"
+					},
+					{
+						"index": 3,
+						"label": "About $37\\%$"
+					},
+					{
+						"index": 4,
+						"label": "Almost $100\\%$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 3,
+					"C": 2,
+					"D": 4
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "About $37\\%$",
+						"value": "correct",
+						"index": 3
+					}
+				],
+				"answeredAt": "2027-01-02T17:04:00.161Z",
+				"correctIndices": [
+					3
+				],
+				"explanation": "The two effects balance, and the fraction settles at a fixed value:\n\n| $N$ | $\\left(1 - \\frac1N\\right)^N$ |\n| :---: | :---: |\n| $10$ | $0.349$ |\n| $100$ | $0.366$ |\n| $1{,}000$ | $0.368$ |\n| $1{,}000{,}000$ | $0.368$ |\n\nThe limit is $e^{-1} \\approx 0.368$, so about $37\\%$ of the points are missed. The other $63\\%$ is the fraction that appears **at least once**.",
+				"correct": true,
+				"confidence": 100
+			},
+			"isError": false,
+			"timestamp": 1798909440178
+		},
+		{
+			"id": "exchange_side_msg_myeo2kbr_bf46c3ad_update_1",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_myeo2kbr_bf46c3ad\n\nLearner:\nHow is the amount of draws determined?\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_myeo2kbr_bf46c3ad",
+				"updates": [
+					{
+						"id": "ask_a8961e82fdfba4e28ab0e30cc8572d9b",
+						"role": "user",
+						"text": "How is the amount of draws determined?",
+						"at": "2027-01-02T17:03:02.217Z",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798909382217
+		},
+		{
+			"id": "exchange_side_msg_myeo2kbr_bf46c3ad_update_2",
+			"role": "custom",
+			"customType": "side-question",
+			"content": "Recorded learner–helper conversation update\nConversation: side_msg_myeo2kbr_bf46c3ad\n\nHelper:\nIt's a choice, and the standard bootstrap sets it equal to the size of your dataset: $N$ data points, so $N$ draws. That keeps each tree's training set as big as the original, which is why the exponent in $\\left(1-\\frac1N\\right)^N$ is the same $N$ as in $\\frac1N$.\n\nEnd of recorded learner–helper conversation update.",
+			"details": {
+				"threadId": "side_msg_myeo2kbr_bf46c3ad",
+				"updates": [
+					{
+						"id": "msg_myeo76u2_026409cb",
+						"role": "assistant",
+						"text": "It's a choice, and the standard bootstrap sets it equal to the size of your dataset: $N$ data points, so $N$ draws. That keeps each tree's training set as big as the original, which is why the exponent in $\\left(1-\\frac1N\\right)^N$ is the same $N$ as in $\\frac1N$.",
+						"at": "2027-01-02T17:03:04.462Z",
+						"model": "claude-code:opus",
+						"requestId": "ask_a8961e82fdfba4e28ab0e30cc8572d9b",
+						"append": false
+					}
+				]
+			},
+			"display": false,
+			"timestamp": 1798909384462
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": ""
+				},
+				{
+					"type": "toolCall",
+					"id": "toolu_01NakKzLmB3WLcUu94zdHvAa",
+					"name": "send_to_user",
+					"arguments": {
+						"message": "Right, about $37\\%$. The two effects balance, so the fraction settles at a fixed value instead of heading to $0$ or $1$:\n\n| $N$ | $10$ | $100$ | $1{,}000$ | $1{,}000{,}000$ |\n| :--- | :---: | :---: | :---: | :---: |\n| fraction missed, $\\left(1-\\frac1N\\right)^N$ | $0.349$ | $0.366$ | $0.368$ | $0.368$ |\n\n## Where $0.368$ comes from\n\nSlide p. 8 states the limit without a reason. The reason is one approximation: for a small number $x$, $1 - x \\approx e^{-x}$. For example, $1 - 0.001 = 0.999$, and $e^{-0.001} \\approx 0.9990005$.\n\nWith $N$ large, $\\frac1N$ is small, so each draw misses email #1 with probability about $e^{-1/N}$. Multiply $N$ of those together:\n\n$$\n\\left(1 - \\frac1N\\right)^N \\approx \\left(e^{-1/N}\\right)^N = e^{-1} \\approx 0.368\n$$\n\nThe $N$ in the exponent cancels the $N$ in $\\frac1N$, which is why the size of the dataset stops mattering. This depends on making exactly $N$ draws, the choice you asked about on the side. With $2N$ draws, the fraction missed would be $e^{-2} \\approx 0.135$ instead.\n\n> [!IMPORTANT]\n> Each tree's bootstrap sample misses about $37\\%$ of the data points. Those are that tree's **out-of-bag (OOB)** points. The other $63\\%$ or so appear at least once and are **in-bag**.\n\nEvery tree draws its own sample, so each tree has its **own** set of out-of-bag points. An email that tree 1 missed may well be in tree 2's sample."
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 2,
+				"output": 2552,
+				"cacheRead": 24085,
+				"cacheWrite": 52134,
+				"totalTokens": 78773,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798909440260,
+			"cliContextWindow": 1000000,
+			"durationMs": 22943,
+			"thinkingLevel": "high",
+			"id": "msg_myeo8xbz_b4c32b51"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "toolu_01NakKzLmB3WLcUu94zdHvAa",
+			"toolName": "send_to_user",
+			"content": [
+				{
+					"type": "text",
+					"text": "Message received for display."
+				}
+			],
+			"details": "Message received for display.",
+			"isError": false,
+			"durationMs": 0,
+			"timestamp": 1798909463203,
+			"id": "msg_myeo8xbz_d2482ac7"
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "toolu_019AtmShsiSK9YVK1iGUZjXs",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "left-out",
+						"question": "A forest has $500$ trees, each trained on its own bootstrap sample of the same $2{,}000$ emails.\n\n- About how many **emails** did tree 1 never see?\n- About how many **trees** never saw email #1?",
+						"details": "For the second part, ask what the chance is that any one tree missed email #1. Put your two calculations in the thinking field.",
+						"options": [
+							{
+								"label": "$740$ emails; $315$ trees",
+								"value": "treesflipped"
+							},
+							{
+								"label": "$1{,}260$ emails; $315$ trees",
+								"value": "bothflipped"
+							},
+							{
+								"label": "$740$ emails; $185$ trees",
+								"value": "correct"
+							},
+							{
+								"label": "$1{,}260$ emails; $185$ trees",
+								"value": "emailsflipped"
+							}
+						],
+						"explanation": "The same $37\\%$ answers both parts, because it is the chance that one particular tree misses one particular email.\n\n- **Across the emails, for tree 1:** $0.37 \\times 2{,}000 = 740$ emails never seen.\n- **Across the trees, for email #1:** $0.37 \\times 500 = 185$ trees that never saw it.\n\nThe numbers $1{,}260$ and $315$ use $63\\%$, which counts the emails tree 1 **did** see and the trees that **did** see email #1.",
+						"correctAnswer": "correct"
+					}
+				}
+			],
+			"api": "claude-code-cli",
+			"provider": "claude-code",
+			"model": "opus",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"totalTokens": 0,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1798909463208,
+			"cliContextWindow": 1000000,
+			"durationMs": 20,
+			"thinkingLevel": "high",
+			"id": "msg_myeo8xbz_32314da5"
 		}
 	],
 	"version": 2,
@@ -6204,6 +6420,46 @@
 					"reasoningTokens": 0
 				}
 			]
+		},
+		{
+			"id": "msg_myeo76u2_026409cb",
+			"messageId": "msg_myeo76u2_026409cb",
+			"at": "2027-01-02T17:03:04.462Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 105,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 23001,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
+		},
+		{
+			"id": "50c240e3-f09e-4284-8302-95208ab19533",
+			"messageId": "msg_myeo8xbz_b4c32b51",
+			"at": "2027-01-02T17:04:23.283Z",
+			"model": "claude-code:opus",
+			"steps": [
+				{
+					"inputTokens": 2,
+					"outputTokens": 2552,
+					"cacheReadTokens": 24085,
+					"cacheWriteTokens": 52134,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				},
+				{
+					"inputTokens": 0,
+					"outputTokens": 0,
+					"cacheReadTokens": 0,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 0
+				}
+			]
 		}
 	],
 	"tree": {
@@ -6447,6 +6703,35 @@
 					]
 				}
 			}
+		}
+	],
+	"sideChats": [
+		{
+			"id": "side_msg_myeo2kbr_bf46c3ad",
+			"anchor": {
+				"messageId": "msg_myeo2kbr_bf46c3ad",
+				"partId": "msg_myeo2kbr_bf46c3ad-t0",
+				"blockIndex": 0,
+				"blockText": "Correct: a fresh draw at every node, and a feature used by the parent can be used again. That completes how a forest is **built**. Next is how to **test** one, and the test comes free with the bootstrap.\n\n## The points a tree never sees\n\nEach bootstrap sample repeats some points, so it must miss others. How many does it miss? Follow one point, say email #1, through the $N$ draws:\n\n1. **One draw** picks email #1 with probability $\\frac1N$, so it misses it with probability $1 - \\frac1N$.\n2. **All $N$ draws** are independent, so the chance that every one of them misses is the product:\n\n$$\nP(\\text{email \\#1 never drawn}) = \\left(1 - \\frac1N\\right)^N\n$$\n\nThe same holds for every email, so this is also the fraction of the dataset you expect a tree to miss. Last session you worked out $N = 10$: $(0.9)^{10} \\approx 0.35$, or about $35\\%$.\n\nReal datasets are much larger, and a larger $N$ pulls in two directions:\n\n- each draw is **more** likely to miss email #1, since $1 - \\frac1N$ gets closer to $1$\n- there are **more** draws, so more chances to pick it"
+			},
+			"open": true,
+			"createdAt": "2027-01-02T17:03:02.217Z",
+			"messages": [
+				{
+					"id": "ask_a8961e82fdfba4e28ab0e30cc8572d9b",
+					"role": "user",
+					"text": "How is the amount of draws determined?",
+					"at": "2027-01-02T17:03:02.217Z"
+				},
+				{
+					"id": "msg_myeo76u2_026409cb",
+					"role": "assistant",
+					"text": "It's a choice, and the standard bootstrap sets it equal to the size of your dataset: $N$ data points, so $N$ draws. That keeps each tree's training set as big as the original, which is why the exponent in $\\left(1-\\frac1N\\right)^N$ is the same $N$ as in $\\frac1N$.",
+					"at": "2027-01-02T17:03:04.462Z",
+					"model": "claude-code:opus",
+					"requestId": "ask_a8961e82fdfba4e28ab0e30cc8572d9b"
+				}
+			]
 		}
 	]
 }
